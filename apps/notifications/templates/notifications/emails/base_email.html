@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{% block title %}Equinox Finance{% endblock %}</title>
+    <style>
+        /* v3.72: comprehensive mobile media queries. Targets ≤600px first
+           (general phone) and ≤420px (compact phones like iPhone SE). Forces
+           !important everywhere because Gmail/Outlook ignore inline styles
+           selectively and we need these to win. Also stacks the 3-cell
+           "trust badges" row in free_trial_expired.html into a single column
+           via class hooks (.yc-stack-cell / .yc-stack-table). */
+        @media only screen and (max-width: 600px) {
+            .yc-outer-cell { padding: 16px 6px !important; }
+            .yc-header-cell { padding: 22px 18px !important; }
+            .yc-body-cell { padding: 24px 20px 20px 20px !important; }
+            .yc-footer-cell { padding: 18px 20px !important; }
+            .yc-logo { width: 140px !important; max-width: 140px !important; height: auto !important; }
+            /* Headings + body text resize for mobile readability. */
+            .yc-h1 { font-size: 22px !important; line-height: 1.3 !important; margin: 0 0 14px 0 !important; }
+            .yc-p { font-size: 15px !important; line-height: 1.6 !important; }
+            /* Hero price scales down so it doesn't overflow narrow viewports. */
+            .yc-price { font-size: 36px !important; line-height: 1.05 !important; }
+            /* CTA button: full-width tap target on mobile. */
+            .yc-cta {
+                display: block !important;
+                width: auto !important;
+                padding: 16px 22px !important;
+                font-size: 16px !important;
+                text-align: center !important;
+            }
+            /* Stack the 3-cell trust-badges row vertically on mobile. */
+            .yc-stack-table { width: 100% !important; }
+            .yc-stack-cell {
+                display: block !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                padding: 10px 4px !important;
+                text-align: center !important;
+            }
+            /* Tighten generic cards (eyebrow + body) on mobile. */
+            .yc-card-cell { padding: 18px 18px !important; }
+        }
+        @media only screen and (max-width: 420px) {
+            .yc-outer-cell { padding: 12px 4px !important; }
+            .yc-header-cell { padding: 18px 14px !important; }
+            .yc-body-cell { padding: 20px 16px 16px 16px !important; }
+            .yc-footer-cell { padding: 16px 16px !important; }
+            .yc-logo { width: 120px !important; max-width: 120px !important; }
+            .yc-h1 { font-size: 20px !important; }
+            .yc-p { font-size: 14px !important; }
+            .yc-price { font-size: 32px !important; }
+            .yc-cta { padding: 14px 18px !important; font-size: 15px !important; }
+        }
+        /* Anti-zoom on iOS for the body text. */
+        body { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+        /* Reset link color so Apple Mail / Outlook don't auto-style phone-like strings. */
+        a { text-decoration: none; }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+    <!-- Outer wrapper table -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8fafc;">
+        <tr>
+            <td align="center" class="yc-outer-cell" style="padding: 40px 16px;">
+                <!-- Main content table (600px max) -->
+                <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; width: 100%; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.07);">
+
+                    <!-- Header with logo (inline cid:logo so it renders in every client) -->
+                    <tr>
+                        <td class="yc-header-cell" style="background: #ffffff; border-bottom: 3px solid #10b981; padding: 28px 40px; text-align: center;">
+                            <img src="cid:logo" alt="Equinox Finance" width="160" border="0" class="yc-logo" style="display: inline-block; max-width: 160px; height: auto; border: 0; outline: none; text-decoration: none;">
+                        </td>
+                    </tr>
+
+                    <!-- Body content -->
+                    <tr>
+                        <td class="yc-body-cell" style="padding: 40px 40px 32px 40px;">
+                            {% block content %}{% endblock %}
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td class="yc-footer-cell" style="background-color: #0f172a; padding: 24px 40px; text-align: center;">
+                            <p style="color: #94a3b8; font-size: 14px; margin: 0 0 8px 0;">
+                                &copy; {{ current_year }} Equinox Finance. Todos los derechos reservados.
+                            </p>
+                            <p style="color: #64748b; font-size: 13px; margin: 0;">
+                                <a href="{{ site_url }}" style="color: #34d399; text-decoration: none;">equinoxfinance.mx</a>
+                                &nbsp;|&nbsp;
+                                <a href="mailto:admin@equinoxfinance.mx" style="color: #34d399; text-decoration: none;">admin@equinoxfinance.mx</a>
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

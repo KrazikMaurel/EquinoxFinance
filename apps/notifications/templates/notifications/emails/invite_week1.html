@@ -1,0 +1,122 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Tu idea sigue aquí - Equinox Finance{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 20px 0;">
+    &iexcl;Hola, {{ first_name }}!
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 16px 0;">
+    Hace una semana te registraste en Equinox Finance y quer&iacute;a escribirte personalmente.
+    S&eacute; que la vida est&aacute; ocupada, pero hay algo que no quiero que pase desapercibido:
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 24px 0;">
+    <strong>Tu idea millonaria ya no necesita un programador.</strong> La IA es el puente
+    que convierte tu visi&oacute;n en una soluci&oacute;n real. Y est&aacute; dividiendo al
+    mundo en dos: los que construyen con ella y los que solo esperan.
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 24px 0;">
+    D&eacute;jame mostrarte lo que vas a poder construir al terminar el curso:
+</p>
+
+<!-- Benefit 1 -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 20px;">
+    <tr>
+        <td style="width: 40px; vertical-align: top; padding-top: 2px;">
+            <span style="font-size: 22px;">&#128202;</span>
+        </td>
+        <td>
+            <p style="color: #0f172a; font-size: 17px; font-weight: 700; margin: 0 0 6px 0;">
+                Tableros financieros y reportes que t&uacute; controlas
+            </p>
+            <p style="color: #475569; font-size: 15px; line-height: 1.6; margin: 0;">
+                Visualiza tus datos, presenta resultados a tu equipo o a tus clientes y deja
+                de esperar a que alguien m&aacute;s te los entregue.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<!-- Benefit 2 -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 20px;">
+    <tr>
+        <td style="width: 40px; vertical-align: top; padding-top: 2px;">
+            <span style="font-size: 22px;">&#127760;</span>
+        </td>
+        <td>
+            <p style="color: #0f172a; font-size: 17px; font-weight: 700; margin: 0 0 6px 0;">
+                Conciliaciones y presupuestos automatizados
+            </p>
+            <p style="color: #475569; font-size: 15px; line-height: 1.6; margin: 0;">
+                Tu marca, tu contenido, tu cat&aacute;logo. Listo para mostrar al mundo sin
+                contratar a un programador.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<!-- Benefit 3 -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 20px;">
+    <tr>
+        <td style="width: 40px; vertical-align: top; padding-top: 2px;">
+            <span style="font-size: 22px;">&#9889;</span>
+        </td>
+        <td>
+            <p style="color: #0f172a; font-size: 17px; font-weight: 700; margin: 0 0 6px 0;">
+                Automatizaciones que te devuelven tu tiempo
+            </p>
+            <p style="color: #475569; font-size: 15px; line-height: 1.6; margin: 0;">
+                Reportes, correos, seguimiento de tareas. La IA construye los flujos contigo
+                Imagina qu&eacute; har&iacute;as con 5 o 10 horas extra cada semana.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<!-- Benefit 4 -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 28px;">
+    <tr>
+        <td style="width: 40px; vertical-align: top; padding-top: 2px;">
+            <span style="font-size: 22px;">&#128640;</span>
+        </td>
+        <td>
+            <p style="color: #0f172a; font-size: 17px; font-weight: 700; margin: 0 0 6px 0;">
+                Te conviertes en quien crea, no en quien espera
+            </p>
+            <p style="color: #475569; font-size: 15px; line-height: 1.6; margin: 0;">
+                Freelance, mejores puestos, proyectos propios, ingresos extra. S&eacute; el
+                dueño de las finanzas que mueven tu negocio.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 24px 0;">
+    Tu cuenta ya est&aacute; creada. Solo falta dar el siguiente paso para acceder al curso
+    completo (10 lecciones del certificado, m&aacute;s Trabajo profesional y Herramientas
+    reales) y al Asistente de IA que construye contigo en cada lecci&oacute;n.
+</p>
+
+<!-- CTA Button -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 8px 0 24px 0;">
+            <a href="{{ checkout_url }}" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; font-size: 18px; font-weight: 700; text-decoration: none; padding: 16px 40px; border-radius: 12px;">
+                &iexcl;Empieza a dominar tus finanzas! &#8594;
+            </a>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 8px 0;">
+    &iexcl;&Aacute;nimo, {{ first_name }}! El mejor momento para empezar a crear es ahora.
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 24px 0 0 0;">
+    Un saludo,<br>
+    El equipo de Equinox Finance
+</p>
+{% endblock %}

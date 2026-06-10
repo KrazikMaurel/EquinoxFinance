@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Imagen · Estudio de Marketing · Equinox Finance{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <div class="bg-gradient-to-br from-accent-600 via-orange-600 to-red-600 text-white relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <a href="{% url 'marketing:image_studio' %}" class="inline-flex items-center gap-2 text-orange-100 hover:text-white text-base font-semibold mb-4 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+                Volver
+            </a>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="inline-flex items-center bg-white/15 backdrop-blur-sm rounded-full px-3 py-1 text-base font-semibold">{{ image.get_platform_display }}</span>
+                <span class="inline-flex items-center bg-white/15 backdrop-blur-sm rounded-full px-3 py-1 text-base">{{ image.get_purpose_display }}</span>
+                {% if image.used_ai_image %}<span class="inline-flex items-center bg-emerald-400/20 text-emerald-100 rounded-full px-3 py-1 text-base font-semibold">Nano Banana</span>{% else %}<span class="inline-flex items-center bg-white/15 rounded-full px-3 py-1 text-base">Plantilla de marca</span>{% endif %}
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold">{{ image.headline|default:image.topic }}</h1>
+        </div>
+    </div>
+
+    {% include 'administration/_admin_nav.html' with active='marketing' %}
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
+
+        {% if messages %}
+        <div class="space-y-2">
+            {% for message in messages %}
+            <div class="rounded-xl px-4 py-3 text-base font-medium border {% if message.tags == 'error' %}bg-red-50 border-red-200 text-red-900{% else %}bg-green-50 border-green-200 text-green-900{% endif %}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+            {% if image.image %}
+            <div class="flex justify-center bg-slate-100 rounded-xl p-4 mb-5">
+                <img src="{{ image.image.url }}" alt="{{ image.headline }}" class="max-w-full h-auto rounded-lg shadow-md" style="max-height: 70vh;">
+            </div>
+            {% else %}
+            <p class="text-slate-500 text-base mb-5">La imagen no está disponible.</p>
+            {% endif %}
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="{% url 'marketing:image_download' pk=image.pk %}" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white font-bold rounded-xl shadow-md shadow-accent-500/30 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-6L12 15m0 0l4.5-4.5M12 15V3"/></svg>
+                    Descargar imagen ({{ image.width }}x{{ image.height }})
+                </a>
+                <form method="post" action="{% url 'marketing:delete_image' pk=image.pk %}" onsubmit="return confirm('¿Eliminar esta imagen? No se puede deshacer.');">
+                    {% csrf_token %}
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-white border-2 border-red-300 hover:border-red-400 text-red-700 font-bold rounded-xl shadow-sm hover:shadow-md transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                        Eliminar
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+            <h2 class="text-base font-bold text-accent-700 uppercase tracking-wide mb-3">Texto de la imagen</h2>
+            <dl class="space-y-2">
+                <div><dt class="text-base text-slate-500">Titular</dt><dd class="text-slate-900 text-base md:text-lg font-semibold">{{ image.headline }}</dd></div>
+                {% if image.subtext %}<div><dt class="text-base text-slate-500">Apoyo</dt><dd class="text-slate-700 text-base md:text-lg">{{ image.subtext }}</dd></div>{% endif %}
+                {% if image.cta %}<div><dt class="text-base text-slate-500">CTA</dt><dd class="text-accent-700 text-base md:text-lg font-bold">{{ image.cta }}</dd></div>{% endif %}
+            </dl>
+        </div>
+    </div>
+</div>
+{% endblock %}

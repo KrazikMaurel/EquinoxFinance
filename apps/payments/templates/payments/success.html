@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+
+{% block title %}Pago Exitoso - Equinox Finance{% endblock %}
+
+{% block extra_head %}
+<style>
+    @keyframes celebrate {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+    @keyframes checkmark {
+        0% { stroke-dashoffset: 100; }
+        100% { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes confetti {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+    .animate-celebrate { animation: celebrate 2s ease-in-out infinite; }
+    .animate-checkmark { animation: checkmark 0.8s ease-out forwards; stroke-dasharray: 100; stroke-dashoffset: 100; }
+    .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+    .animation-delay-100 { animation-delay: 0.1s; }
+    .animation-delay-200 { animation-delay: 0.2s; }
+    .animation-delay-300 { animation-delay: 0.3s; }
+    .animation-delay-400 { animation-delay: 0.4s; }
+    .confetti-piece {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        animation: confetti 3s ease-out infinite;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-green-50 via-white to-brand-50 relative overflow-hidden">
+    <!-- Decorative Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-green-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-brand-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent-100/20 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-4 py-6 sm:py-10 md:py-16 relative z-10">
+        <!-- Success Header with Animation -->
+        <div class="text-center mb-6 sm:mb-8 md:mb-12 opacity-0 animate-fade-in-up">
+            <!-- Animated Success Icon -->
+            <div class="relative inline-block mb-6">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto shadow-2xl shadow-green-500/40 animate-celebrate">
+                    <svg class="w-14 h-14 sm:w-16 sm:h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path class="animate-checkmark" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <!-- Decorative rings -->
+                <div class="absolute inset-0 -m-3 border-4 border-green-200 rounded-full animate-ping opacity-20"></div>
+                <div class="absolute inset-0 -m-1 border-2 border-green-300 rounded-full"></div>
+            </div>
+
+            <span class="inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-base font-bold px-6 py-3 rounded-full mb-6 shadow-lg shadow-green-500/30">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                PAGO EXITOSO
+            </span>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">
+                ¡Bienvenid@!
+            </h1>
+            <p class="text-slate-600 text-lg sm:text-xl max-w-md mx-auto">
+                Gracias por suscribirte. Tu acceso completo a Equinox Finance ya está activo. Puedes administrar o cancelar tu plan cuando quieras desde tu perfil.
+            </p>
+        </div>
+
+        <!-- Purchase Confirmation Card -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden mb-6 opacity-0 animate-fade-in-up animation-delay-100">
+            <div class="bg-gradient-to-r from-green-500 to-emerald-500 p-4 sm:p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-white font-bold text-base sm:text-lg">Confirmación de Compra</h2>
+                            <p class="text-green-100 text-base sm:text-base">Tu recibo fue enviado por correo</p>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <p class="text-white/80 text-base uppercase tracking-wide">Total pagado</p>
+                        <p class="text-white font-bold text-xl sm:text-2xl">$599 MXN</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-6">
+                <div class="flex items-start gap-4 p-3 sm:p-4 bg-green-50 rounded-xl border border-green-100">
+                    <div class="icon-glass w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-bold text-slate-900 text-base sm:text-lg">Equinox Finance · Acceso completo al curso</h3>
+                        <p class="text-slate-600 text-base mt-1 leading-snug">Curso con certificado, Trabajo profesional y Herramientas reales.</p>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span class="inline-flex items-center gap-1.5 text-base font-medium text-green-700 bg-green-100 px-2.5 py-1 rounded-full border border-green-200">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                Activo ahora
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-base font-medium text-brand-700 bg-brand-100 px-2.5 py-1 rounded-full border border-brand-200">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Sin expiración
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-base font-medium text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full border border-purple-200">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/>
+                                </svg>
+                                Equinox Finance IA 24/7
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Steps Card: mirrors the dashboard's "El camino Equinox Finance" 3-stage banner. -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden mb-6 opacity-0 animate-fade-in-up animation-delay-200">
+            <div class="p-4 sm:p-6 border-b border-slate-100">
+                <h2 class="font-bold text-slate-900 text-lg sm:text-xl flex items-center gap-2">
+                    <div class="icon-glass w-9 h-9 bg-gradient-to-br from-brand-500 to-brand-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                    </div>
+                    El camino Equinox Finance
+                </h2>
+                <p class="text-slate-500 text-base mt-1.5 ml-12">3 etapas para dominar la creación de software con IA</p>
+            </div>
+
+            <div class="p-4 sm:p-6">
+                <div class="space-y-3 sm:space-y-4">
+                    <!-- Stage 1: Course (1..10) -->
+                    <div class="group flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-gradient-to-r from-brand-50 to-white rounded-xl border border-brand-100 hover:border-brand-300 hover:shadow-md transition-all duration-300">
+                        <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-base flex-shrink-0 shadow-lg shadow-brand-500/30 group-hover:scale-110 transition-transform">
+                            1
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-base sm:text-base group-hover:text-brand-700 transition-colors">Curso (10 lecciones del certificado)</h3>
+                            <p class="text-slate-500 text-base sm:text-base mt-1 leading-snug">Fundamentos + Proyectos reales, en orden, una a la vez. Termínalas y obtén tu certificado.</p>
+                        </div>
+                        <div class="hidden sm:flex w-8 h-8 bg-brand-100 rounded-full items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2: Trabajo profesional -->
+                    <div class="group flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-gradient-to-r from-indigo-50 to-white rounded-xl border border-indigo-100 hover:border-indigo-300 hover:shadow-md transition-all duration-300">
+                        <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-indigo-500 via-blue-600 to-cyan-600 rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-base flex-shrink-0 shadow-lg shadow-indigo-500/30 group-hover:scale-110 transition-transform">
+                            2
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-base sm:text-base group-hover:text-indigo-700 transition-colors">Trabajo profesional</h3>
+                            <p class="text-slate-500 text-base sm:text-base mt-1 leading-snug">Seguridad y control de versiones. Lo que separa un experimento de un proyecto serio.</p>
+                        </div>
+                        <div class="hidden sm:flex w-8 h-8 bg-indigo-100 rounded-full items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3: Herramientas reales -->
+                    <div class="group flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-gradient-to-r from-purple-50 to-white rounded-xl border border-purple-100 hover:border-purple-300 hover:shadow-md transition-all duration-300">
+                        <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-purple-500 via-fuchsia-500 to-pink-500 rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-base flex-shrink-0 shadow-lg shadow-purple-500/30 group-hover:scale-110 transition-transform">
+                            3
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-base sm:text-base group-hover:text-purple-700 transition-colors">Herramientas reales</h3>
+                            <p class="text-slate-500 text-base sm:text-base mt-1 leading-snug">Catálogo abierto de ejemplos prácticos. Aplica todo lo aprendido al proyecto que tú elijas.</p>
+                        </div>
+                        <div class="hidden sm:flex w-8 h-8 bg-purple-100 rounded-full items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                            <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="opacity-0 animate-fade-in-up animation-delay-300">
+            <a href="{% url 'content:dashboard' %}" class="group w-full bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white py-4 sm:py-5 rounded-xl sm:rounded-2xl font-bold text-base sm:text-lg transition-all shadow-xl shadow-brand-600/30 hover:shadow-2xl hover:shadow-brand-600/40 hover:scale-[1.02] flex items-center justify-center gap-3">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                <span>Comenzar Mi Curso Ahora</span>
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Trust badges removed in v3.08 to reduce visual noise. The purchase confirmation
+             card + "El camino Equinox Finance" 3-stage card already establish all the trust signals
+             a post-purchase user needs (account active, journey ahead). -->
+
+        <!-- Help Section -->
+        <div class="mt-6 text-center opacity-0 animate-fade-in-up animation-delay-400">
+            <p class="text-slate-500 text-base">
+                ¿Tienes preguntas? Escríbenos a
+                <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 hover:text-brand-700 font-semibold hover:underline">admin@equinoxfinance.mx</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

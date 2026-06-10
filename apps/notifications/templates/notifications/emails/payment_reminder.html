@@ -1,0 +1,54 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Completa tu inscripci&oacute;n - Equinox Finance{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0;">
+    {{ first_name }}, tu cuenta est&aacute; lista &#128640;
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+    Notamos que creaste tu cuenta en Equinox Finance pero a&uacute;n no has completado tu
+    inscripci&oacute;n. <strong>Tu idea millonaria ya no necesita un programador.</strong>
+    Solo falta el paso que te conecta con la IA que la va a construir contigo.
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
+    Con un solo pago de <strong>{{ course_price }} MXN</strong> obtendr&aacute;s acceso de
+    por vida al curso completo (10 lecciones del certificado, Trabajo profesional y
+    Herramientas reales), al asistente de IA personalizado y a tu certificado de finalizaci&oacute;n.
+    Vas a estructurar, conciliar y automatizar tus finanzas con reportes y tableros reales.
+</p>
+
+<!-- Urgency box -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #fff7ed; border-left: 4px solid #f97316; border-radius: 0 12px 12px 0; margin-bottom: 24px;">
+    <tr>
+        <td style="padding: 20px 24px;">
+            <p style="color: #9a3412; font-size: 16px; font-weight: 600; margin: 0 0 8px 0;">
+                &#9888;&#65039; Deja de pelear con Excel y toma el control de tus finanzas
+            </p>
+            <p style="color: #c2410c; font-size: 15px; margin: 0; line-height: 1.5;">
+                La IA es el puente que convierte tu visi&oacute;n en una soluci&oacute;n real.
+                S&eacute; el dueño de las finanzas que mueven tu negocio.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<!-- CTA Button -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 8px 0 24px 0;">
+            <a href="{{ checkout_url }}" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; font-size: 18px; font-weight: 700; text-decoration: none; padding: 16px 40px; border-radius: 12px;">
+                &iexcl;Empieza a dominar tus finanzas hoy!
+            </a>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #64748b; font-size: 14px; line-height: 1.5; margin: 0; text-align: center;">
+    Si ya realizaste tu pago, puedes ignorar este correo.
+    Para cualquier duda, escr&iacute;benos a
+    <a href="mailto:admin@equinoxfinance.mx" style="color: #10b981; text-decoration: none;">admin@equinoxfinance.mx</a>
+</p>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Imágenes · Estudio de Marketing · Equinox Finance{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <div class="bg-gradient-to-br from-accent-600 via-orange-600 to-red-600 text-white relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <div class="flex items-center gap-4 mb-2">
+                <div class="icon-glass w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm shadow-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold">Imágenes para redes</h1>
+                    <p class="text-orange-100 text-base sm:text-lg">Crea una imagen atractiva con un CTA, lista para Instagram, LinkedIn o WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'administration/_admin_nav.html' with active='marketing' %}
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        {% include 'marketing/_studio_nav.html' with studio_active='images' %}
+
+        {% if messages %}
+        <div class="space-y-2 mb-6">
+            {% for message in messages %}
+            <div class="rounded-xl px-4 py-3 text-base font-medium border
+                {% if message.tags == 'success' %}bg-green-50 border-green-200 text-green-900
+                {% elif message.tags == 'warning' %}bg-amber-50 border-amber-200 text-amber-900
+                {% elif message.tags == 'error' %}bg-red-50 border-red-200 text-red-900
+                {% else %}bg-blue-50 border-blue-200 text-blue-900{% endif %}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form method="post" action="{% url 'marketing:image_generate' %}" class="lg:col-span-2 bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7 space-y-5">
+                {% csrf_token %}
+                <div>
+                    <label for="topic" class="block text-base font-bold text-slate-900 mb-2">Mensaje o tema de la imagen</label>
+                    <textarea id="topic" name="topic" rows="2" required placeholder="Ej: aprende a crear tu propio software con IA"
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-accent-500 focus:border-accent-500 resize-none text-base"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label for="purpose" class="block text-base font-bold text-slate-900 mb-2">Propósito</label>
+                        <select id="purpose" name="purpose" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-accent-500 focus:border-accent-500 text-base bg-white">
+                            {% for value, label in image_purposes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="platform" class="block text-base font-bold text-slate-900 mb-2">Plataforma</label>
+                        <select id="platform" name="platform" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-accent-500 focus:border-accent-500 text-base bg-white">
+                            {% for value, label in image_platforms %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="theme" class="block text-base font-bold text-slate-900 mb-2">Color</label>
+                        <select id="theme" name="theme" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-accent-500 focus:border-accent-500 text-base bg-white">
+                            {% for value, label in image_themes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="style" class="block text-base font-bold text-slate-900 mb-2">Estilo</label>
+                        <select id="style" name="style" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-accent-500 focus:border-accent-500 text-base bg-white">
+                            {% for value, label in image_styles %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="extra_instructions" class="block text-base font-bold text-slate-900 mb-2">Instrucciones adicionales <span class="text-slate-400 font-normal">(opcional)</span></label>
+                    <textarea id="extra_instructions" name="extra_instructions" rows="2" placeholder="Ej: que se vea para emprendedores, menciona la prueba gratis"
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-accent-500 focus:border-accent-500 resize-none text-base"></textarea>
+                </div>
+                <div>
+                    <label for="use_ai_background" class="flex items-start gap-3 cursor-pointer select-none">
+                        <input type="checkbox" id="use_ai_background" name="use_ai_background" value="1"
+                            class="mt-1 h-5 w-5 rounded border-slate-300 text-accent-600 focus:ring-accent-500">
+                        <span class="text-base text-slate-700">
+                            <span class="font-bold text-slate-900">Fondo con IA (Gemini)</span>
+                            <span class="block text-sm text-slate-500">Agrega un fondo generado con IA detrás del diseño. Más visual, tarda un poco más.</span>
+                        </span>
+                    </label>
+                </div>
+                <button type="submit" {% if not config.is_enabled or budget.generation_limit_reached or budget.token_budget_reached %}disabled{% endif %}
+                    class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 disabled:from-slate-300 disabled:to-slate-300 disabled:cursor-not-allowed text-white font-bold text-lg rounded-xl shadow-lg shadow-accent-500/30 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                    Generar imagen
+                </button>
+                <p class="text-base text-slate-500">La imagen se crea con el motor de marca (diseño HTML on-brand). Si activas el fondo con IA, Gemini agrega una imagen de fondo. Siempre queda lista para descargar.</p>
+            </form>
+
+            <aside class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+                <h2 class="text-lg font-bold text-slate-900 mb-4">Imágenes recientes</h2>
+                {% if recent_images %}
+                <div class="grid grid-cols-2 gap-3">
+                    {% for img in recent_images %}
+                    <a href="{% url 'marketing:image_detail' pk=img.pk %}" class="block rounded-xl overflow-hidden border border-slate-200 hover:border-accent-300 hover:shadow-md transition-all">
+                        {% if img.image %}<img src="{{ img.image.url }}" alt="{{ img.headline }}" class="w-full h-auto aspect-square object-cover">{% endif %}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-slate-500 text-base">Aún no hay imágenes. Genera la primera.</p>
+                {% endif %}
+            </aside>
+        </div>
+    </div>
+</div>
+{% endblock %}

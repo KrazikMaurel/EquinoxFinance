@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Quiz - {{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+        <nav class="mb-4">
+            <ol class="flex items-center gap-2 text-base">
+                <li><a href="{% url 'content:dashboard' %}" class="text-slate-600 hover:text-brand-600">Mi Curso</a></li>
+                <li class="text-slate-400">/</li>
+                <li><a href="{% url 'content:lesson_detail' slug=lesson.slug %}" class="text-slate-600 hover:text-brand-600">Lección {{ lesson.number }}</a></li>
+                <li class="text-slate-400">/</li>
+                <li class="text-slate-900 font-medium">Quiz</li>
+            </ol>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">{{ quiz.title }}</h1>
+                <p class="text-slate-600">{{ quiz.description|default:"Responde todas las preguntas para evaluar tu conocimiento." }}</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-6 mt-4 text-base text-slate-500">
+            <span class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                {{ total_questions }} preguntas
+            </span>
+            <span class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                {{ quiz.pass_score }}% para aprobar
+            </span>
+            {% if quiz.time_limit_minutes > 0 %}
+            <span class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                {{ quiz.time_limit_minutes }} min
+            </span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form method="post" id="quiz-form">
+        {% csrf_token %}
+
+        {% for question in questions %}
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-4 question-card" data-question-id="{{ question.id }}">
+            <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-brand-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <span class="text-base font-bold text-brand-600">{{ forloop.counter }}</span>
+                </div>
+                <div class="flex-1">
+                    <p class="text-lg font-medium text-slate-900 mb-4">{{ question.text }}</p>
+
+                    {% if question.question_type == 'single' %}
+                    <!-- Single choice -->
+                    <div class="space-y-3">
+                        {% for answer in question.answers.all %}
+                        <label class="flex items-center gap-3 p-4 bg-slate-50 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors border border-transparent hover:border-slate-200 answer-option">
+                            <input type="radio" name="question_{{ question.id }}" value="{{ answer.id }}" class="w-4 h-4 text-brand-600 focus:ring-brand-500">
+                            <span class="text-slate-700">{{ answer.text }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <!-- Multiple choice -->
+                    <p class="text-base text-slate-500 mb-3">(Selecciona todas las que apliquen)</p>
+                    <div class="space-y-3">
+                        {% for answer in question.answers.all %}
+                        <label class="flex items-center gap-3 p-4 bg-slate-50 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors border border-transparent hover:border-slate-200 answer-option">
+                            <input type="checkbox" name="question_{{ question.id }}" value="{{ answer.id }}" class="w-4 h-4 text-brand-600 focus:ring-brand-500 rounded">
+                            <span class="text-slate-700">{{ answer.text }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="mt-3 text-base text-slate-400">
+                        {{ question.points }} punto{% if question.points != 1 %}s{% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Submit -->
+        <div class="flex flex-col sm:flex-row gap-4 mt-6">
+            <button type="submit" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Enviar Respuestas
+            </button>
+            <a href="{% url 'content:lesson_detail' slug=lesson.slug %}" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 py-3 px-6 rounded-lg font-semibold transition-colors text-center">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+<style>
+.answer-option:has(input:checked) {
+    background-color: rgb(239 246 255);
+    border-color: rgb(59 130 246);
+}
+</style>
+{% endblock %}

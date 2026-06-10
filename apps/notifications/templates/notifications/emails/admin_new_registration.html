@@ -1,0 +1,57 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Nuevo Usuario Registrado - Equinox Finance{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0;">
+    &#128100; Nuevo usuario registrado
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
+    Un nuevo usuario se ha registrado en la plataforma Equinox Finance.
+</p>
+
+<!-- User details table -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #ecfdf5; border-radius: 12px; margin-bottom: 24px;">
+    <tr>
+        <td style="padding: 24px;">
+            <h2 style="color: #065f46; font-size: 18px; font-weight: 600; margin: 0 0 16px 0;">
+                Detalles del nuevo usuario
+            </h2>
+            <table role="presentation" width="100%" cellpadding="4" cellspacing="0">
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; width: 140px;">Nombre:</td>
+                    <td style="color: #0f172a; font-size: 15px; font-weight: 600;">{{ user_name }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px;">Correo:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ user_email }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px;">Usuario:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ username }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px;">M&eacute;todo:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ registration_method }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px;">Fecha:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ registration_date|date:"d/m/Y H:i" }}</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<!-- Admin link -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 8px 0 16px 0;">
+            <a href="{{ admin_url }}" style="display: inline-block; background: #059669; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; padding: 12px 32px; border-radius: 10px;">
+                Ver en panel de administraci&oacute;n
+            </a>
+        </td>
+    </tr>
+</table>
+{% endblock %}

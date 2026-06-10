@@ -1,0 +1,91 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Recibimos tu solicitud de Prototipo · Equinox Finance{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0; line-height: 1.4;">
+    Hola {{ first_name }}, recibimos tu idea
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+    Gracias por compartir <strong style="color: #0f172a;">tu Prototipo</strong> con nosotros.
+    Tu solicitud llegó a nuestro equipo y la estamos revisando con detalle.
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
+    Te contactaremos por correo en menos de <strong style="color: #0f172a;">48 horas hábiles</strong>
+    con una cotización personalizada
+    {% if company %}para <strong style="color: #0f172a;">{{ company }}</strong>{% endif %}: alcance,
+    cronograma e inversión clara desde el primer día. Si necesitamos más contexto, te lo pediremos
+    antes de armar la propuesta.
+</p>
+
+<!-- Recap of what they submitted -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #ecfdf5; border-left: 4px solid #059669; border-radius: 0 12px 12px 0; margin: 0 0 24px 0;">
+    <tr>
+        <td style="padding: 20px 24px;">
+            <p style="color: #065f46; font-size: 13px; font-weight: 700; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                Resumen de tu solicitud
+            </p>
+            <table role="presentation" width="100%" cellpadding="4" cellspacing="0">
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; width: 160px; vertical-align: top;">Etapa actual:</td>
+                    <td style="color: #0f172a; font-size: 15px; font-weight: 600;">{{ inquiry_stage_display }}</td>
+                </tr>
+                {% if company %}
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; vertical-align: top;">Proyecto:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ company }}</td>
+                </tr>
+                {% endif %}
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; vertical-align: top;">Presupuesto:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ inquiry_budget_display }}</td>
+                </tr>
+                {% if inquiry_timeline_display %}
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; vertical-align: top;">Cu&aacute;ndo quieres lanzar:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ inquiry_timeline_display }}</td>
+                </tr>
+                {% endif %}
+            </table>
+        </td>
+    </tr>
+</table>
+
+<!-- ¿Qué sigue? — three-step timeline -->
+<h2 style="color: #064e3b; font-size: 18px; font-weight: 600; margin: 32px 0 16px 0;">
+    &iquest;Qu&eacute; sigue?
+</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin: 0 0 24px 0;">
+    <tr>
+        <td style="padding: 8px 0; vertical-align: top; width: 36px;">
+            <div style="width: 28px; height: 28px; background-color: #0f172a; color: #ffffff; border-radius: 50%; text-align: center; font-size: 13px; font-weight: 700; line-height: 28px;">1</div>
+        </td>
+        <td style="padding: 10px 0; color: #334155; font-size: 15px; line-height: 1.5;">
+            <strong style="color: #0f172a;">Revisamos tu idea.</strong> Alcance, stack e integraciones.
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 0; vertical-align: top;">
+            <div style="width: 28px; height: 28px; background-color: #0f172a; color: #ffffff; border-radius: 50%; text-align: center; font-size: 13px; font-weight: 700; line-height: 28px;">2</div>
+        </td>
+        <td style="padding: 10px 0; color: #334155; font-size: 15px; line-height: 1.5;">
+            <strong style="color: #0f172a;">Propuesta en 48 horas.</strong> PDF con inversión, entregables y cronograma.
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 0; vertical-align: top;">
+            <div style="width: 28px; height: 28px; background-color: #f97316; color: #ffffff; border-radius: 50%; text-align: center; font-size: 13px; font-weight: 700; line-height: 28px;">3</div>
+        </td>
+        <td style="padding: 10px 0; color: #334155; font-size: 15px; line-height: 1.5;">
+            <strong style="color: #0f172a;">Llamada de 30 minutos.</strong> Afinamos el alcance y arrancamos contigo.
+        </td>
+    </tr>
+</table>
+
+<p style="color: #64748b; font-size: 14px; line-height: 1.5; margin: 32px 0 0 0; text-align: center;">
+    &iquest;Tienes algo que agregar antes de la llamada? Responde a este correo o escr&iacute;benos directo a
+    <a href="mailto:admin@equinoxfinance.mx" style="color: #059669; text-decoration: none;">admin@equinoxfinance.mx</a>.
+</p>
+{% endblock %}

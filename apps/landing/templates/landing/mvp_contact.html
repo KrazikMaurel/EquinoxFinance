@@ -1,0 +1,395 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cuéntanos tu Prototipo · Equinox Finance{% endblock %}
+
+{% block content %}
+{% comment %}
+v3.66: Page refactored to mirror franchise_contact.html per franchise_desing.md
+§16 (contact-page conventions). Replaces the v3.55 single-column form layout
+with the canonical 2-column form-plus-trust-sidebar pattern. Same hero
+structure (slate-900 dark, accent + green pulse badges, 3-cell expectation
+strip), same 3-section form anatomy (Tu información / Tu proyecto / Tu idea),
+same 4-card trust column (¿Qué sigue? timeline, Sin compromiso, Antes de la
+llamada FAQ, direct email fallback). No gradients (except back-nav pill),
+no stroke-width=2. Form fields preserved verbatim so the existing inquiry
+tests pass unchanged.
+{% endcomment %}
+
+<div class="bg-slate-50">
+    <!-- ====================================================================
+         HERO (slate-900) per franchise_desing.md §16.2
+         ==================================================================== -->
+    <section class="bg-slate-900 text-white border-b border-slate-800 relative overflow-hidden">
+        <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-32 -right-24 w-96 h-96 bg-brand-500/15 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-32 -left-24 w-96 h-96 bg-accent-500/15 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 md:pt-10 md:pb-16 relative">
+            <a href="{% url 'landing:mvp' %}" class="group inline-flex items-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-5 py-2.5 rounded-full font-semibold text-base md:text-lg mb-8 transition-all shadow-lg shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-105">
+                <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Volver al Prototipo
+            </a>
+
+            <div class="max-w-3xl">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
+                    De idea a producto funcional. <span class="text-accent-400">Platícanos</span> qué traes en mente.
+                </h1>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                    <strong class="text-white">Founders, equipos internos y startups:</strong> digitalizamos tu negocio rápido y bien hecho.
+                </p>
+
+                <!-- Hero stat strip: 3 quick badges to set expectations (per franchise_desing.md §16.2). -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-8 max-w-2xl">
+                    <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                        <span class="flex-shrink-0 w-10 h-10 bg-brand-500/20 border border-brand-500/30 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
+                            </svg>
+                        </span>
+                        <div class="leading-tight">
+                            <p class="text-lg sm:text-xl font-bold text-white">3 min</p>
+                            <p class="text-base text-slate-400 leading-snug">para llenar la solicitud</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                        <span class="flex-shrink-0 w-10 h-10 bg-accent-500/20 border border-accent-500/30 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-accent-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                            </svg>
+                        </span>
+                        <div class="leading-tight">
+                            <p class="text-lg sm:text-xl font-bold text-white">48 hrs</p>
+                            <p class="text-base text-slate-400 leading-snug">para tu cotización</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                        <span class="flex-shrink-0 w-10 h-10 bg-green-500/20 border border-green-500/30 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
+                            </svg>
+                        </span>
+                        <div class="leading-tight">
+                            <p class="text-lg sm:text-xl font-bold text-white">30 min</p>
+                            <p class="text-base text-slate-400 leading-snug">de llamada para arrancar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT FORM (slate-50 page bg, white form card)
+         Two-column on lg+: form left (3/5), trust column right (2/5).
+         Mobile stacks vertically with the form first.
+         Per franchise_desing.md §16.3.
+         ==================================================================== -->
+    <section class="border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+
+            {% if form.non_field_errors or form.errors %}
+            <div class="mb-6 max-w-3xl mx-auto bg-red-50 border-2 border-red-200 rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+                    </svg>
+                    <div>
+                        <p class="text-base font-bold text-red-900 mb-1">Por favor revisa los siguientes campos:</p>
+                        <ul class="text-base text-red-800 list-disc pl-5 space-y-1">
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if messages %}
+            <div class="mb-6 max-w-3xl mx-auto space-y-2">
+                {% for message in messages %}
+                <div class="rounded-xl border-2 p-4 text-base {% if message.tags == 'error' %}bg-red-50 border-red-200 text-red-800{% else %}bg-amber-50 border-amber-200 text-amber-900{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="grid lg:grid-cols-5 gap-6 lg:gap-10">
+                <!-- ====================================================
+                     LEFT: form (3/5 on lg+)
+                     ==================================================== -->
+                <form method="post" action="{% url 'landing:mvp_contact' %}" class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-300/30 overflow-hidden">
+                    {% csrf_token %}
+
+                    <!-- Section 01 · Tu información -->
+                    <div class="p-6 md:p-8 border-b border-slate-100">
+                        <div class="flex items-start gap-3 mb-5">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-100 text-brand-700 text-base font-bold flex-shrink-0">01</span>
+                            <div>
+                                <p class="text-base font-bold uppercase tracking-wider text-brand-700">Tu información</p>
+                                <p class="text-base text-slate-500 mt-0.5">Para saber a quién le respondemos.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="{{ form.full_name.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                    Nombre completo <span class="text-red-500" aria-label="obligatorio">*</span>
+                                </label>
+                                {{ form.full_name }}
+                                {% if form.full_name.errors %}<p class="text-red-600 text-base mt-1">{{ form.full_name.errors.0 }}</p>{% endif %}
+                            </div>
+                            <div>
+                                <label for="{{ form.email.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                    Correo electrónico <span class="text-red-500" aria-label="obligatorio">*</span>
+                                </label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<p class="text-red-600 text-base mt-1">{{ form.email.errors.0 }}</p>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 02 · Tu proyecto (tinted) -->
+                    <div class="p-6 md:p-8 border-b border-slate-100 bg-slate-50/50">
+                        <div class="flex items-start gap-3 mb-5">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-100 text-brand-700 text-base font-bold flex-shrink-0">02</span>
+                            <div>
+                                <p class="text-base font-bold uppercase tracking-wider text-brand-700">Tu proyecto</p>
+                                <p class="text-base text-slate-500 mt-0.5">Opcional, pero nos ayuda a preparar mejor la propuesta.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="{{ form.company.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                        Proyecto o startup
+                                    </label>
+                                    {{ form.company }}
+                                </div>
+                                <div>
+                                    <label for="{{ form.phone.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                        Teléfono o WhatsApp
+                                    </label>
+                                    {{ form.phone }}
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="{{ form.stage.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                        Etapa actual
+                                    </label>
+                                    {{ form.stage }}
+                                </div>
+                                <div>
+                                    <label for="{{ form.budget.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                        Presupuesto
+                                    </label>
+                                    {{ form.budget }}
+                                </div>
+                                <div>
+                                    <label for="{{ form.timeline.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                        ¿Cuándo quieres lanzar?
+                                    </label>
+                                    {{ form.timeline }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 03 · Cuéntanos tu idea (contains submit) -->
+                    <div class="p-6 md:p-8">
+                        <div class="flex items-start gap-3 mb-5">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-100 text-brand-700 text-base font-bold flex-shrink-0">03</span>
+                            <div>
+                                <p class="text-base font-bold uppercase tracking-wider text-brand-700">Cuéntanos tu idea</p>
+                                <p class="text-base text-slate-500 mt-0.5">Mientras más detalle nos des, más precisa será la propuesta.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="{{ form.idea_summary.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                Tu idea <span class="text-red-500" aria-label="obligatorio">*</span>
+                            </label>
+                            {{ form.idea_summary }}
+                            {% if form.idea_summary.errors %}<p class="text-red-600 text-base mt-1">{{ form.idea_summary.errors.0 }}</p>{% endif %}
+                            <p class="text-base text-slate-500 mt-1.5">Qué hace tu producto, quiénes son los usuarios, alcance e integraciones.</p>
+                        </div>
+
+                        <!-- Privacy hint -->
+                        <p class="text-base text-slate-500 leading-relaxed mt-6">
+                            Al enviar este formulario aceptas nuestro
+                            <a href="{% url 'landing:privacy' %}" class="text-brand-600 hover:text-brand-700 underline font-semibold">Aviso de Privacidad</a>.
+                            Solo usamos tus datos para responder a esta solicitud.
+                        </p>
+
+                        <!-- Submit (§16.5: solid accent-500, never gradient) -->
+                        <button type="submit" class="group w-full inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-white font-bold text-base md:text-lg px-7 py-4 rounded-xl mt-6 transition-all shadow-xl shadow-accent-500/40 hover:shadow-2xl hover:shadow-accent-500/50 hover:scale-[1.01]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            Solicitar propuesta
+                        </button>
+                        <p class="text-center text-base text-slate-500 mt-3 flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                            Tu información está segura. Sin spam, nunca.
+                        </p>
+                    </div>
+                </form>
+
+                <!-- ====================================================
+                     RIGHT: trust column (2/5 on lg+) per franchise_desing.md
+                     §16.6
+                     ==================================================== -->
+                <div class="lg:col-span-2 space-y-5">
+                    <!-- ¿Qué sigue? vertical timeline with connecting line -->
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-md shadow-slate-200/40 p-6 md:p-7">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="icon-glass w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/30">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg md:text-xl font-bold text-slate-900 leading-snug">¿Qué sigue?</h2>
+                        </div>
+
+                        <ol class="relative space-y-5">
+                            <span aria-hidden="true" class="absolute left-4 top-2 bottom-2 w-px bg-slate-200"></span>
+                            <li class="relative flex items-start gap-4">
+                                <span class="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-slate-900 text-white text-base font-bold flex items-center justify-center ring-4 ring-white">1</span>
+                                <div>
+                                    <p class="text-base font-bold text-slate-900 leading-tight">Recibimos tu solicitud</p>
+                                    <p class="text-base text-slate-600 leading-snug mt-0.5">Te enviamos un correo de confirmación automático.</p>
+                                </div>
+                            </li>
+                            <li class="relative flex items-start gap-4">
+                                <span class="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-slate-900 text-white text-base font-bold flex items-center justify-center ring-4 ring-white">2</span>
+                                <div>
+                                    <p class="text-base font-bold text-slate-900 leading-tight">Propuesta en 48 horas</p>
+                                    <p class="text-base text-slate-600 leading-snug mt-0.5">PDF con inversión, entregables y cronograma.</p>
+                                </div>
+                            </li>
+                            <li class="relative flex items-start gap-4">
+                                <span class="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-accent-500 text-white text-base font-bold flex items-center justify-center ring-4 ring-white">3</span>
+                                <div>
+                                    <p class="text-base font-bold text-slate-900 leading-tight">Llamada de 30 minutos</p>
+                                    <p class="text-base text-slate-600 leading-snug mt-0.5">Afinamos el alcance y arrancamos contigo.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Sin compromiso (slate-900 trust card) -->
+                    <div class="bg-slate-900 text-white rounded-2xl border border-slate-800 p-6 md:p-7 relative overflow-hidden shadow-lg shadow-slate-300/40">
+                        <div aria-hidden="true" class="absolute -top-12 -right-12 w-40 h-40 bg-brand-500/15 rounded-full blur-3xl"></div>
+                        <div aria-hidden="true" class="absolute -bottom-12 -left-12 w-40 h-40 bg-accent-500/10 rounded-full blur-3xl"></div>
+
+                        <div class="relative">
+                            <div class="flex items-center gap-3 mb-5">
+                                <div class="w-10 h-10 bg-green-500/20 rounded-xl flex items-center justify-center border border-green-500/30">
+                                    <svg class="w-5 h-5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <h2 class="text-lg md:text-xl font-bold text-white leading-snug">Sin compromiso</h2>
+                            </div>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2.5 text-base text-slate-200">
+                                    <span class="icon-glass w-5 h-5 bg-green-500/20 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5 border border-green-500/30">
+                                        <svg class="w-3 h-3 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    Propuesta y llamada gratis
+                                </li>
+                                <li class="flex items-start gap-2.5 text-base text-slate-200">
+                                    <span class="icon-glass w-5 h-5 bg-green-500/20 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5 border border-green-500/30">
+                                        <svg class="w-3 h-3 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    Tu idea es 100% confidencial
+                                </li>
+                                <li class="flex items-start gap-2.5 text-base text-slate-200">
+                                    <span class="icon-glass w-5 h-5 bg-green-500/20 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5 border border-green-500/30">
+                                        <svg class="w-3 h-3 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    Inversión fija desde el primer día
+                                </li>
+                                <li class="flex items-start gap-2.5 text-base text-slate-200">
+                                    <span class="icon-glass w-5 h-5 bg-green-500/20 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5 border border-green-500/30">
+                                        <svg class="w-3 h-3 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    La propiedad intelectual es tuya
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- FAQ-lite mini-card: most common pre-meeting questions -->
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-md shadow-slate-200/40 p-6 md:p-7">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-brand-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-5 h-5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg md:text-xl font-bold text-slate-900 leading-snug">Antes de la llamada</h2>
+                        </div>
+                        <dl class="space-y-3">
+                            <div>
+                                <dt class="text-base font-semibold text-slate-900">¿Cuánto tarda en estar listo mi Prototipo?</dt>
+                                <dd class="text-base text-slate-600 leading-snug mt-0.5">Entre 3 y 8 semanas según el plan.</dd>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100">
+                                <dt class="text-base font-semibold text-slate-900">¿Quién paga el hosting y el dominio?</dt>
+                                <dd class="text-base text-slate-600 leading-snug mt-0.5">Tú, directamente con tu proveedor.</dd>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100">
+                                <dt class="text-base font-semibold text-slate-900">¿La propiedad intelectual es mía?</dt>
+                                <dd class="text-base text-slate-600 leading-snug mt-0.5">Sí, el código y la marca son 100% tuyos.</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    {# v3.69: email fallback visually upgraded per bugs.md #6 (no gradients). #}
+                    <div class="bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-xl shadow-slate-300/40 p-6 md:p-7 text-center relative overflow-hidden">
+                        <div aria-hidden="true" class="absolute -top-10 -right-10 w-32 h-32 bg-accent-500/15 rounded-full blur-3xl"></div>
+                        <div aria-hidden="true" class="absolute -bottom-10 -left-10 w-32 h-32 bg-brand-500/10 rounded-full blur-3xl"></div>
+                        <div class="relative">
+                            <div class="icon-glass w-14 h-14 mx-auto mb-4 bg-accent-500 rounded-2xl flex items-center justify-center shadow-lg shadow-accent-500/30">
+                                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                                </svg>
+                            </div>
+                            <p class="text-base font-semibold uppercase tracking-wider text-accent-300 mb-1">¿Prefieres escribirnos directo?</p>
+                            <h2 class="text-xl md:text-2xl font-bold text-white mb-4 leading-snug">Mándanos un correo</h2>
+                            <a href="mailto:admin@equinoxfinance.mx" class="inline-flex items-center justify-center gap-2 w-full bg-accent-500 hover:bg-accent-600 text-white font-bold text-base md:text-lg px-5 py-3 rounded-xl transition-all shadow-lg shadow-accent-500/30 hover:shadow-xl hover:shadow-accent-500/40 break-all">
+                                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                admin@equinoxfinance.mx
+                            </a>
+                            <p class="text-base text-slate-400 mt-3 flex items-center justify-center gap-1.5">
+                                <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Te respondemos el mismo día.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

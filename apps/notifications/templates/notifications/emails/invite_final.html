@@ -1,0 +1,115 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Último recordatorio - Equinox Finance{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 20px 0;">
+    {{ first_name }}, este es mi &uacute;ltimo mensaje.
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 16px 0;">
+    No quiero ser insistente, pero tampoco quiero que pierdas esta oportunidad sin al menos
+    saber lo que est&aacute; en juego.
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 16px 0;">
+    Hace unas semanas te registraste en Equinox Finance porque algo te llam&oacute; la atenci&oacute;n.
+    Tal vez fue la idea de tomar el control de tus finanzas, de crear tableros y reportes
+    sin depender de un programador, o de abrirte nuevas puertas profesionales.
+    <strong>Esa raz&oacute;n sigue siendo v&aacute;lida.</strong>
+</p>
+
+<!-- Urgency callout -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin: 24px 0;">
+    <tr>
+        <td style="background: linear-gradient(135deg, #064e3b 0%, #059669 100%); padding: 24px 28px; border-radius: 12px;">
+            <p style="color: #ffffff; font-size: 17px; font-weight: 700; margin: 0 0 12px 0; text-align: center;">
+                &#128161; Lo que vas a construir en Equinox Finance:
+            </p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="padding: 6px 0;">
+                        <p style="color: #d1fae5; font-size: 15px; margin: 0;">
+                            &#10003; Tableros interactivos para visualizar tus finanzas
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;">
+                        <p style="color: #d1fae5; font-size: 15px; margin: 0;">
+                            &#10003; Conciliaciones, presupuestos y reportes financieros
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;">
+                        <p style="color: #d1fae5; font-size: 15px; margin: 0;">
+                            &#10003; Automatizaciones de correos, reportes y tareas repetitivas
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;">
+                        <p style="color: #d1fae5; font-size: 15px; margin: 0;">
+                            &#10003; Mini-proyectos para vida diaria, trabajo y negocio
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;">
+                        <p style="color: #d1fae5; font-size: 15px; margin: 0;">
+                            &#10003; Un proyecto final corporativo real, construido por ti
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 16px 0;">
+    Aprender a automatizar tus finanzas con IA me cambi&oacute; la vida por completo. Pas&eacute; de tener
+    ideas en la cabeza a tener herramientas reales funcionando. Y quiero que t&uacute; tengas
+    esa misma ventaja: ser el dueño de las finanzas que mueven tu negocio.
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 24px 0;">
+    Tu cuenta sigue activa. Solo es cuesti&oacute;n de decidir empezar a crear.
+</p>
+
+<!-- CTA Button -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 8px 0 16px 0;">
+            <a href="{{ checkout_url }}" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; font-size: 18px; font-weight: 700; text-decoration: none; padding: 16px 40px; border-radius: 12px;">
+                Quiero empezar ahora &#8594;
+            </a>
+        </td>
+    </tr>
+</table>
+
+<!-- Price reminder -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 24px;">
+    <tr>
+        <td align="center">
+            <p style="color: #64748b; font-size: 15px; margin: 0;">
+                Pago &uacute;nico de <strong style="color: #0f172a;">{{ course_price }} MXN</strong>. Acceso de por vida.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #475569; font-size: 15px; line-height: 1.6; margin: 0 0 16px 0;">
+    Este es el &uacute;ltimo correo que te enviar&eacute; sobre esto. Si en alg&uacute;n momento
+    quieres regresar, tu cuenta estar&aacute; lista.
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 8px 0;">
+    Te deseo lo mejor, {{ first_name }}.
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.7; margin: 24px 0 0 0;">
+    Un saludo,<br>
+    El equipo de Equinox Finance
+</p>
+{% endblock %}

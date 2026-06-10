@@ -1,0 +1,80 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Nuevas lecciones disponibles en Equinox Finance{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0;">
+    &#127881; Hola {{ first_name }}, hay material nuevo en tu cuenta
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+    {% if lesson %}Acabamos de publicar una nueva lecci&oacute;n en Equinox Finance. Tu acceso de por vida
+    significa que aparece autom&aacute;ticamente en tu dashboard, sin pagar de nuevo.{% else %}Acabamos de publicar nuevas lecciones en Equinox Finance. Tu acceso de por vida significa que
+    todo lo nuevo aparece autom&aacute;ticamente en tu dashboard, sin pagar de nuevo.{% endif %}
+</p>
+
+<!-- What's new highlight box -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #ecfdf5; border-left: 4px solid #059669; border-radius: 0 12px 12px 0; margin: 24px 0;">
+    <tr>
+        <td style="padding: 20px 24px;">
+            <p style="color: #065f46; font-size: 14px; font-weight: 700; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                {% if lesson %}&#128218; Nueva lecci&oacute;n publicada{% else %}&#128218; Nuevo en Equinox Finance{% endif %}
+            </p>
+            <p style="color: #064e3b; font-size: 17px; font-weight: 600; margin: 0 0 4px 0;">
+                {{ announcement_title|default:"Nuevas lecciones publicadas" }}
+            </p>
+            <p style="color: #475569; font-size: 15px; line-height: 1.5; margin: 0;">
+                {{ announcement_body|default:"Visita tu dashboard para ver el nuevo contenido disponible." }}
+            </p>
+            {% if lesson %}
+            <p style="color: #64748b; font-size: 13px; margin: 12px 0 0 0;">
+                Duraci&oacute;n estimada: {{ lesson.estimated_duration }} minutos
+                &middot; Tipo: {{ lesson.get_lesson_type_display }}
+            </p>
+            {% endif %}
+        </td>
+    </tr>
+</table>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
+    Recuerda c&oacute;mo estructuramos el camino:
+</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 24px;">
+    <tr>
+        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+            <strong style="color: #0f172a;">Paso 1.</strong>
+            <span style="color: #475569;">10 lecciones del certificado para dominar los fundamentos.</span>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+            <strong style="color: #0f172a;">Paso 2.</strong>
+            <span style="color: #475569;">Trabajo profesional: seguridad y control de versiones.</span>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 12px 0;">
+            <strong style="color: #0f172a;">Paso 3.</strong>
+            <span style="color: #475569;">Herramientas reales: mini-proyectos para vida diaria, trabajo y negocio.</span>
+        </td>
+    </tr>
+</table>
+
+<!-- CTA Button -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 16px 0 24px 0;">
+            <a href="{% if lesson %}{{ lesson_url }}{% else %}{{ dashboard_url }}{% endif %}" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);">
+                {% if lesson %}Abrir la lecci&oacute;n &rarr;{% else %}Ver en mi dashboard &rarr;{% endif %}
+            </a>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #64748b; font-size: 14px; line-height: 1.5; margin: 24px 0 0 0; text-align: center;">
+    Si tienes preguntas sobre el nuevo contenido, escr&iacute;benos a
+    <a href="mailto:admin@equinoxfinance.mx" style="color: #059669; text-decoration: none;">admin@equinoxfinance.mx</a>
+    y te respondemos personalmente.
+</p>
+{% endblock %}

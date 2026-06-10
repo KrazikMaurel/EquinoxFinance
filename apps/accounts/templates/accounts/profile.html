@@ -1,0 +1,415 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    {# Hero Header (per §3 dark hero + §4.5 gradient text) #}
+    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 pt-6 sm:pt-10 pb-20 sm:pb-24 relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full pointer-events-none">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-20 right-20 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-brand-600/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
+                Mi
+                <span class="bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent">perfil</span>
+            </h1>
+            <p class="text-brand-200 font-medium mt-3 text-base sm:text-lg max-w-2xl">Gestiona tu cuenta y revisa tu progreso en el curso.</p>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16 relative z-10 pb-12">
+        <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+            {# Profile Card (sticky on desktop) #}
+            <div class="md:col-span-1">
+                <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 sm:p-6 md:sticky md:top-24">
+                    <div class="text-center">
+                        {# Avatar with fallback #}
+                        <div class="icon-glass w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xl shadow-accent-500/30 ring-4 ring-white">
+                            <span class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                                {% if user.first_name %}{{ user.first_name|slice:":1"|upper }}{% else %}{{ user.email|slice:":1"|upper }}{% endif %}{% if user.last_name %}{{ user.last_name|slice:":1"|upper }}{% endif %}
+                            </span>
+                        </div>
+                        {% if user.first_name or user.last_name %}
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 truncate">
+                            {{ user.first_name }} {{ user.last_name }}
+                        </h2>
+                        <p class="text-slate-500 text-base mt-1 truncate" title="{{ user.email }}">{{ user.email }}</p>
+                        {% else %}
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 truncate" title="{{ user.email }}">{{ user.email }}</h2>
+                        {% endif %}
+
+                        <div class="mt-5">
+                            {% if user.profile.has_paid %}
+                            <span class="inline-flex items-center gap-1.5 px-4 py-2 bg-green-100 text-green-700 rounded-full text-base font-semibold border border-green-200">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                                </svg>
+                                Acceso completo
+                            </span>
+                            {% else %}
+                            <span class="inline-flex items-center gap-1.5 px-4 py-2 bg-yellow-100 text-yellow-700 rounded-full text-base font-semibold border border-yellow-200">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+                                </svg>
+                                Sin acceso
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {# Help text for profile #}
+                    <div class="mt-6 p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                        <p class="text-base text-slate-600 flex items-start gap-2.5">
+                            <svg class="w-5 h-5 flex-shrink-0 mt-0.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+                            </svg>
+                            <span class="leading-relaxed">¿Necesitas cambiar tu información? Contacta a <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 hover:text-brand-700 font-semibold">admin@equinoxfinance.mx</a></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {# Right Column #}
+            <div class="md:col-span-2 space-y-5 sm:space-y-6">
+                {% if user.profile.has_paid %}
+                {# Progress Card (paid users only): course-scoped progress (1..10) #}
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-6">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="inline-flex items-center gap-2 bg-brand-100 text-brand-700 text-base font-bold px-4 py-1.5 rounded-full border border-brand-200">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+                            </svg>
+                            Mi progreso
+                        </span>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex items-end justify-between mb-3">
+                            <div>
+                                <p class="text-base text-slate-600 font-medium">Lecciones del curso completadas</p>
+                                <p class="text-3xl sm:text-4xl font-bold text-slate-900 mt-1">
+                                    {{ completed_lessons }}<span class="text-slate-400 text-2xl font-semibold">/{{ total_lessons }}</span>
+                                </p>
+                            </div>
+                            <span class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-brand-600 to-brand-700 bg-clip-text text-transparent">{{ progress_percentage|floatformat:0 }}%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3 sm:h-4 overflow-hidden">
+                            <div class="bg-gradient-to-r from-brand-500 to-brand-600 rounded-full h-3 sm:h-4 transition-all duration-500" style="width: {{ progress_percentage }}%"></div>
+                        </div>
+                        <p class="mt-3 text-base text-slate-500 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+                            </svg>
+                            <span>{{ progress_percentage|floatformat:0 }}% del curso completado · {{ certificate_lesson_count }} lecciones del certificado</span>
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="{% url 'content:dashboard' %}" class="group flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white py-3 px-4 rounded-xl font-semibold text-base transition-all shadow-xl shadow-brand-500/30 hover:shadow-brand-500/40 hover:scale-[1.02]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                            Ir al curso
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="{% url 'content:progress_summary' %}" class="group flex-1 inline-flex items-center justify-center gap-2 bg-white border-2 border-slate-200 hover:border-brand-300 hover:bg-slate-50 text-slate-700 py-3 px-4 rounded-xl font-semibold text-base transition-all">
+                            <svg class="w-5 h-5 text-slate-500 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                            Ver progreso detallado
+                        </a>
+                    </div>
+
+                    {# Manage subscription: opens the Stripe billing portal to change plan, update card or cancel. Only shown to users with a recurring subscription. #}
+                    {% if user.profile.stripe_subscription_id %}
+                    <form method="post" action="{% url 'payments:portal' %}" class="mt-3">
+                        {% csrf_token %}
+                        <button type="submit" class="group w-full inline-flex items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 border-2 border-slate-200 hover:border-brand-300 text-slate-700 py-3 px-4 rounded-xl font-semibold text-base transition-all">
+                            <svg class="w-5 h-5 text-slate-500 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8.25V18a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V8.25m-18 0V6a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 6v2.25m-18 0h18M5.25 12h4.5"/>
+                            </svg>
+                            Administrar suscripción
+                            {% if user.profile.subscription_plan %}<span class="text-slate-400 font-normal">· Plan {{ user.profile.get_subscription_plan_display }}</span>{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                {% else %}
+                {# Pre-purchase preview card: shows what the user will unlock instead of an empty 0/10 progress bar that's meaningless before paying. #}
+                <div class="bg-white rounded-2xl shadow-2xl border-2 border-brand-300 overflow-hidden">
+                    {# Pricing header: hero price block centered, savings chip + value prop on top. #}
+                    <div class="bg-gradient-to-br from-brand-700 via-brand-800 to-indigo-900 text-white p-6 sm:p-8 relative overflow-hidden">
+                        <div aria-hidden="true" class="absolute inset-0 opacity-10 pointer-events-none">
+                            <div class="absolute -top-6 -right-6 w-40 h-40 border border-white/30 rounded-full"></div>
+                            <div class="absolute -bottom-6 -left-6 w-28 h-28 border border-white/20 rounded-full"></div>
+                            <div class="absolute top-1/2 right-1/3 w-16 h-16 border border-white/10 rounded-full"></div>
+                        </div>
+                        <div class="relative text-center">
+                            {# Eyebrow: split into 2 mini-badges with their own icons. On mobile they wrap naturally side-by-side, then stack if very narrow. More visually distinct than a single long pill. #}
+                            <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+                                <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-white text-base font-bold px-3 py-1.5 rounded-full border border-white/30">
+                                    <svg class="w-4 h-4 flex-shrink-0 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    Suscripción mensual
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-white text-base font-bold px-3 py-1.5 rounded-full border border-white/30">
+                                    <svg class="w-4 h-4 flex-shrink-0 text-accent-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 7v5l3 3"/>
+                                    </svg>
+                                    Cancela cuando quieras
+                                </span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-2">Acceso completo a Equinox Finance</h3>
+                            <p class="text-brand-200 text-base sm:text-lg leading-relaxed mb-6 max-w-md mx-auto">Desbloquea las {{ certificate_lesson_count }} lecciones del certificado, el Trabajo profesional y las Herramientas reales.</p>
+
+                            {# HERO PRICE BLOCK: monthly subscription, two tiers selectable on the checkout page. #}
+                            <div class="flex flex-col items-center">
+                                <p class="text-brand-200 text-base sm:text-lg font-medium mb-1">Desde</p>
+                                <div class="flex items-baseline justify-center gap-2 leading-none">
+                                    <span class="text-6xl sm:text-7xl md:text-8xl font-extrabold text-white tracking-tight" style="text-shadow: 0 4px 20px rgba(0,0,0,0.25);">{{ subscription_basic_display }}</span>
+                                    <span class="text-2xl sm:text-3xl text-white/80 font-bold">{{ course_currency }} / mes</span>
+                                </div>
+                                <p class="text-brand-200 text-base sm:text-lg mt-3 flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                                    </svg>
+                                    Dos planes: Básico y Pro
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Feature mini-cards (byte-identical to index.html + checkout.html v3.04 markup). Each item: icon-glass chip + bold title + descriptive subtitle. #}
+                    <div class="p-5 sm:p-6">
+                        <ul class="space-y-2.5 sm:space-y-3 mb-6">
+                            <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-green-300 hover:bg-white hover:shadow-md transition-all">
+                                <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-green-500/30">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">De 0 a Pro en {{ certificate_lesson_count }} Lecciones</p>
+                                    <p class="text-slate-600 text-base mt-0.5 leading-snug">Empieza desde cero y termina con tu <strong class="text-slate-700">certificado digital descargable.</strong></p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-purple-300 hover:bg-white hover:shadow-md transition-all">
+                                <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-purple-500/30">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/></svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Laboratorio de Herramientas Digitales</p>
+                                    <p class="text-slate-600 text-base mt-0.5 leading-snug">Recetarios, invitaciones, catálogos y portafolios reales <strong class="text-slate-700">listos para regalar, vender o presumir</strong>. Terminas un mini-proyecto en cada sesión.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-brand-300 hover:bg-white hover:shadow-md transition-all">
+                                <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Equinox Finance IA · Asistente 24/7</p>
+                                    <p class="text-slate-600 text-base mt-0.5 leading-snug">Tu tutor personal disponible <strong class="text-slate-700">cuando te atores con una lección.</strong></p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-accent-300 hover:bg-white hover:shadow-md transition-all">
+                                <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-accent-500 to-accent-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-accent-500/30">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Librería de Recursos y Plantillas</p>
+                                    <p class="text-slate-600 text-base mt-0.5 leading-snug">Plantillas listas para <strong class="text-slate-700">copiar, adaptar y publicar</strong> en minutos.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-emerald-300 hover:bg-white hover:shadow-md transition-all">
+                                <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-500/30">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25zm0 2.25h.008v.008H12v-.008zm0 4.5h.008v.008H12v-.008z"/></svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Cancela cuando quieras</p>
+                                    <p class="text-slate-600 text-base mt-0.5 leading-snug">Suscripción mensual <strong class="text-slate-700">sin permanencia</strong>, con todas las actualizaciones futuras incluidas.</p>
+                                </div>
+                            </li>
+                        </ul>
+
+                        {# CTA: shorter label on mobile (just "Desbloquear curso"), full price on >=sm. Cart icon hidden on phones to keep the line on a single row. #}
+                        <a href="{% url 'payments:checkout' %}" class="group w-full inline-flex items-center justify-center gap-2 sm:gap-3 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white py-4 px-4 rounded-xl text-center font-bold text-base sm:text-lg transition-all shadow-xl shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-[1.02]">
+                            <svg class="hidden sm:inline-block w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+                            </svg>
+                            <span class="whitespace-nowrap">Elegir mi plan <span class="hidden sm:inline">· desde {{ subscription_basic_display }} {{ course_currency }}/mes</span></span>
+                            <svg class="w-4 h-4 flex-shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        {# Post-CTA reassurance: emerald-bordered mini-card emphasizing reversibility. Mobile-optimized: full-width, larger touch target, clearer visual weight. #}
+                        <div class="mt-3 flex items-center justify-center gap-2 text-base text-slate-600 bg-emerald-50 border border-emerald-200 rounded-xl py-2.5 px-3">
+                            <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                            </svg>
+                            <span class="text-center leading-snug"><strong class="text-emerald-800 font-semibold">Garantía de 7 días</strong>, devolución sin preguntas.</span>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {# Account Info #}
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-6">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="inline-flex items-center gap-2 bg-slate-100 text-slate-700 text-base font-bold px-4 py-1.5 rounded-full border border-slate-200">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                            </svg>
+                            Información de la cuenta
+                        </span>
+                    </div>
+
+                    <dl class="space-y-2">
+                        <div class="flex flex-wrap justify-between items-center gap-2 py-3 px-3 sm:px-4 rounded-xl border border-slate-100 hover:border-slate-200 hover:bg-slate-50 transition-all">
+                            <dt class="text-slate-600 text-base flex items-center gap-2">
+                                <svg class="w-5 h-5 text-brand-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                                </svg>
+                                Miembro desde
+                            </dt>
+                            <dd class="text-slate-900 font-semibold text-base">{{ user.date_joined|date:"d M, Y" }}</dd>
+                        </div>
+                        {% if user.profile.payment_date %}
+                        <div class="flex flex-wrap justify-between items-center gap-2 py-3 px-3 sm:px-4 rounded-xl border border-slate-100 hover:border-slate-200 hover:bg-slate-50 transition-all">
+                            <dt class="text-slate-600 text-base flex items-center gap-2">
+                                <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                                </svg>
+                                Fecha de compra
+                            </dt>
+                            <dd class="text-slate-900 font-semibold text-base">{{ user.profile.payment_date|date:"d M, Y" }}</dd>
+                        </div>
+                        {% endif %}
+                        <div class="flex flex-wrap justify-between items-center gap-2 py-3 px-3 sm:px-4 rounded-xl border border-slate-100 hover:border-slate-200 hover:bg-slate-50 transition-all">
+                            <dt class="text-slate-600 text-base flex items-center gap-2">
+                                <svg class="w-5 h-5 text-accent-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                                </svg>
+                                Mensajes IA hoy
+                            </dt>
+                            <dd class="text-slate-900 font-semibold text-base">
+                                <span class="{% if user.profile.ai_messages_today >= 50 %}text-red-600{% elif user.profile.ai_messages_today >= 40 %}text-yellow-600{% endif %}">{{ user.profile.ai_messages_today }}</span><span class="text-slate-400">/50</span>
+                            </dd>
+                        </div>
+                    </dl>
+
+                    {# Help text for AI messages #}
+                    <div class="mt-5 p-4 bg-brand-50 border border-brand-200 rounded-xl">
+                        <p class="text-base text-brand-700 flex items-start gap-2.5">
+                            <svg class="w-5 h-5 flex-shrink-0 mt-0.5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="leading-relaxed">El límite de mensajes IA se reinicia cada día a medianoche (UTC).</span>
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="mt-5 sm:mt-6 bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                    {# Colorful gradient-feel header band (uses solid colors stacked, not a gradient class — the design rules permit a solid brand band for emphasis) #}
+                    <div class="bg-brand-600 px-5 sm:px-7 py-5 sm:py-6 relative overflow-hidden">
+                        <div aria-hidden="true" class="absolute -top-12 -right-12 w-40 h-40 bg-accent-500/30 rounded-full blur-3xl"></div>
+                        <div aria-hidden="true" class="absolute -bottom-12 -left-12 w-40 h-40 bg-brand-400/30 rounded-full blur-3xl"></div>
+                        <div class="relative flex items-center gap-3 sm:gap-4">
+                            <div class="icon-glass w-12 h-12 sm:w-14 sm:h-14 bg-accent-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg shadow-accent-500/40">
+                                <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h2 class="text-white text-lg sm:text-xl font-bold leading-tight">Contactar al admin</h2>
+                                <p class="text-brand-100 text-base leading-snug mt-0.5">¿Duda, sugerencia o algo que celebrar? Cuéntanos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-7 space-y-5">
+                        {% if contact_form.non_field_errors %}
+                        <div class="rounded-xl border-2 border-red-200 bg-red-50 p-4">
+                            <p class="text-base font-bold text-red-900 mb-1">No pudimos enviar tu mensaje:</p>
+                            <ul class="list-disc pl-5 text-base text-red-800 space-y-1">
+                                {% for error in contact_form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <form method="post" action="{% url 'accounts:profile' %}" novalidate class="space-y-5">
+                            {% csrf_token %}
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="{{ contact_form.full_name.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                        Nombre <span class="text-red-500" aria-label="obligatorio">*</span>
+                                    </label>
+                                    {{ contact_form.full_name }}
+                                    {% if contact_form.full_name.errors %}<p class="text-red-600 text-base mt-1">{{ contact_form.full_name.errors.0 }}</p>{% endif %}
+                                </div>
+                                <div>
+                                    <label for="{{ contact_form.email.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                        Correo <span class="text-red-500" aria-label="obligatorio">*</span>
+                                    </label>
+                                    {{ contact_form.email }}
+                                    {% if contact_form.email.errors %}<p class="text-red-600 text-base mt-1">{{ contact_form.email.errors.0 }}</p>{% endif %}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="{{ contact_form.subject.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                    Asunto <span class="text-red-500" aria-label="obligatorio">*</span>
+                                </label>
+                                {{ contact_form.subject }}
+                                {% if contact_form.subject.errors %}<p class="text-red-600 text-base mt-1">{{ contact_form.subject.errors.0 }}</p>{% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ contact_form.message.id_for_label }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                    Mensaje <span class="text-red-500" aria-label="obligatorio">*</span>
+                                </label>
+                                {{ contact_form.message }}
+                                {% if contact_form.message.errors %}<p class="text-red-600 text-base mt-1">{{ contact_form.message.errors.0 }}</p>{% endif %}
+                            </div>
+
+                            {# v3.74: star rating widget (pure CSS, no JS). Radio inputs are visually hidden; the user clicks a star label and the [name="rating"]:checked ~ label trick paints stars to the LEFT amber (CSS direction:rtl makes it work). #}
+                            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <div class="icon-glass w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-amber-500/30">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-base font-bold text-slate-900 leading-tight">¿Cómo nos calificas?</p>
+                                        <p class="text-base text-slate-600 leading-snug mt-0.5">Opcional. Si tu reseña es positiva podemos publicarla con tu nombre en el home.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-center sm:justify-start gap-1 mt-3" style="direction: rtl;" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas">
+                                    {% for value in "54321" %}
+                                    <input type="radio" name="rating" id="rating-{{ value }}" value="{{ value }}" class="peer/r{{ value }} sr-only" {% if contact_form.rating.value == value or contact_form.rating.value|stringformat:'s' == value %}checked{% endif %}>
+                                    <label for="rating-{{ value }}" class="cursor-pointer text-4xl sm:text-5xl text-slate-300 hover:text-amber-400 peer-checked/r{{ value }}:text-amber-500 [&:hover~label]:text-amber-400 peer-checked/r{{ value }}:[&~label]:text-amber-500 transition-colors px-0.5" title="{{ value }} estrella{% if value != '1' %}s{% endif %}" aria-label="{{ value }} estrella{% if value != '1' %}s{% endif %}">★</label>
+                                    {% endfor %}
+                                </div>
+                                {% if contact_form.rating.errors %}<p class="text-red-600 text-base mt-2">{{ contact_form.rating.errors.0 }}</p>{% endif %}
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-white font-bold text-base md:text-lg px-6 py-3 rounded-xl shadow-md shadow-accent-500/30 hover:shadow-lg hover:shadow-accent-500/40 transition-all">
+                                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 12L3.269 3.125A59.769 59.769 0 0121.485 12 59.768 59.768 0 013.27 20.875L5.999 12zm0 0h7.5"/>
+                                </svg>
+                                Enviar mensaje
+                            </button>
+                            <p class="text-base text-slate-500 leading-snug">Recibimos tu mensaje en <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 hover:text-brand-700 underline font-semibold">admin@equinoxfinance.mx</a> y te respondemos a la brevedad.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

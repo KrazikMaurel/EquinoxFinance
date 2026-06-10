@@ -1,0 +1,1237 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Domina tus Finanzas con IA{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Enhanced animated gradient background matching lesson style */
+    .hero-gradient {
+        background: linear-gradient(-45deg, #064e3b, #059669, #10b981, #047857, #065f46);
+        background-size: 400% 400%;
+        animation: gradientShift 12s ease infinite;
+    }
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Floating animation */
+    .float-animation {
+        animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    /* Enhanced pulse animation for CTA */
+    .pulse-glow {
+        animation: pulseGlow 2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.5); }
+        50% { box-shadow: 0 0 0 20px rgba(249, 115, 22, 0); }
+    }
+
+    /* Counter animation placeholder */
+    .counter-number {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Smooth scroll */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Enhanced feature card hover effect */
+    .feature-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Lesson card hover effect */
+    .lesson-card {
+        transition: all 0.3s ease;
+    }
+    .lesson-card:hover {
+        transform: translateX(5px);
+        border-color: #10b981;
+    }
+
+    /* Gradient text animation */
+    .gradient-text-animate {
+        background: linear-gradient(90deg, #f97316, #fbbf24, #f97316);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientText 3s ease infinite;
+    }
+    @keyframes gradientText {
+        0% { background-position: 0% center; }
+        50% { background-position: 100% center; }
+        100% { background-position: 0% center; }
+    }
+
+    /* Stat card style (no hover effect) */
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+    }
+
+
+    /* Testimonial infinite scroll
+       The track holds Set 1 + Set 2 (a perfect duplicate). Animation translates
+       from translateX(0) to translateX(-50%), landing exactly at Set 2's first
+       card, which (because Set 2 mirrors Set 1) looks identical to translateX(0).
+       The restart is therefore visually invisible IF the two sets are byte-for-byte
+       equivalent. The drift between Set 1 and Set 2 in v2.x was the cause of the
+       "weird refresh" symptom; v3.02 keeps them in sync. */
+    .scroll-viewport {
+        position: relative;
+        overflow: hidden;
+        /* Edge fade gradients so cards visually fade in/out at the section edges
+           instead of hard-cropping. Mask is wider on desktop where multiple cards
+           are visible than on mobile where one card fills the viewport. */
+        -webkit-mask-image: linear-gradient(to right, transparent 0, black 6%, black 94%, transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0, black 6%, black 94%, transparent 100%);
+    }
+    .scroll-track {
+        display: flex;
+        animation: scrollLeft 80s linear infinite;
+        width: max-content;
+        /* GPU layer-promote so the translate animation runs on the compositor.
+           Eliminates the stutter that some Chromium versions show at loop-restart. */
+        will-change: transform;
+    }
+    .scroll-track:hover {
+        animation-play-state: paused;
+    }
+    .scroll-card {
+        flex-shrink: 0;
+        width: 85vw;
+        max-width: 380px;
+        padding: 0 0.75rem;
+    }
+    @media (min-width: 768px) {
+        .scroll-card {
+            width: 380px;
+        }
+    }
+    @keyframes scrollLeft {
+        from { transform: translate3d(0, 0, 0); }
+        to   { transform: translate3d(-50%, 0, 0); }
+    }
+    /* Reduced motion: stop the auto-scroll and let the user pan with trackpad/touch.
+       Per design_rules.md §12.12. */
+    @media (prefers-reduced-motion: reduce) {
+        .scroll-track {
+            animation: none;
+        }
+        .scroll-viewport {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-mask-image: none;
+                    mask-image: none;
+        }
+        .scroll-card {
+            scroll-snap-align: start;
+        }
+    }
+
+    /* v3.76: mobile (≤767px) gets a native touch-scrollable carousel with
+       scroll-snap instead of the desktop auto-scroll. Reason: on phones the
+       :hover pause doesn't work, users can't pace their reading, and there's
+       no affordance that the cards are even scrollable. Manual swipe + snap
+       puts the user in control. The auto-scroll stays intact at md:+ where
+       trackpad/mouse + :hover work naturally. */
+    @media (max-width: 767px) {
+        .scroll-viewport {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;          /* iOS momentum scroll */
+            scrollbar-width: thin;                       /* Firefox */
+            scrollbar-color: rgba(99, 102, 241, 0.4) transparent;
+            -webkit-mask-image: none;                    /* mask would clip swipe progress */
+                    mask-image: none;
+            /* A bit of bottom padding so the native scrollbar (Chrome on Android,
+               desktop emulation) doesn't visually crowd the card content. */
+            padding-bottom: 8px;
+        }
+        /* Chrome / Safari thin scrollbar */
+        .scroll-viewport::-webkit-scrollbar {
+            height: 4px;
+        }
+        .scroll-viewport::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .scroll-viewport::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.35);
+            border-radius: 4px;
+        }
+        .scroll-track {
+            animation: none;                             /* user drives the position */
+        }
+        .scroll-card {
+            scroll-snap-align: center;                   /* center the active card */
+            scroll-snap-stop: always;                    /* one card per swipe */
+        }
+        /* v3.78: SET 2 is INTENTIONALLY visible on mobile (overriding the v3.76
+           hide rule) so the testimonials carousel "completes the circle"
+           between cards when the user swipes past the last one. The JS at the
+           bottom of the page silently jumps scrollLeft back from the start of
+           SET 2 to the equivalent SET 1 position so the loop feels infinite
+           without animation. */
+    }
+
+    /* ============================================ */
+    /* "Cómo funciona" visual enhancements           */
+    /* ============================================ */
+
+    /* Big faint step number in the back of each card */
+    .step-watermark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: clamp(140px, 22vw, 220px);
+        font-weight: 900;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.04);
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+    }
+    /* Light-card variant: dark watermark + no halo (used by "Cómo funciona" steps) */
+    .steps-light .step-watermark {
+        color: rgba(15, 23, 42, 0.05);
+    }
+    .steps-light .icon-halo::after {
+        display: none;
+    }
+
+    /* Glowing halo behind each step icon */
+    .icon-halo {
+        position: relative;
+        z-index: 1;
+    }
+    .icon-halo::after {
+        content: '';
+        position: absolute;
+        inset: -14px;
+        border-radius: 9999px;
+        background: var(--halo-color, rgba(59, 130, 246, 0.45));
+        filter: blur(28px);
+        opacity: 0.55;
+        z-index: -1;
+        animation: haloPulse 3.5s ease-in-out infinite;
+    }
+    @keyframes haloPulse {
+        0%, 100% { opacity: 0.45; transform: scale(1); }
+        50%      { opacity: 0.65; transform: scale(1.08); }
+    }
+
+    /* Blinking caret for the prompt bubble in step 1 */
+    .cursor-blink {
+        display: inline-block;
+        width: 0.55ch;
+        background: currentColor;
+        animation: caretBlink 1s steps(2) infinite;
+        vertical-align: -0.12em;
+        height: 1.05em;
+        margin-left: 0.1ch;
+    }
+    @keyframes caretBlink {
+        50% { opacity: 0; }
+    }
+
+    /* Three "thinking" dots in step 2 */
+    .think-dot {
+        animation: thinkBounce 1.2s ease-in-out infinite;
+    }
+    .think-dot:nth-child(2) { animation-delay: 0.15s; }
+    .think-dot:nth-child(3) { animation-delay: 0.30s; }
+    @keyframes thinkBounce {
+        0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+        40%           { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* Drawn-in check mark in step 3 */
+    .draw-check {
+        stroke-dasharray: 30;
+        stroke-dashoffset: 30;
+        animation: drawCheck 1.2s 0.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    @keyframes drawCheck {
+        to { stroke-dashoffset: 0; }
+    }
+
+    /* Flowing dashed connector line between cards (desktop) */
+    .flow-line line {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.6s linear infinite;
+    }
+    @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+    }
+
+    /* Reduced motion: disable looping animations */
+    @media (prefers-reduced-motion: reduce) {
+        .icon-halo::after,
+        .cursor-blink,
+        .think-dot,
+        .draw-check,
+        .flow-line line {
+            animation: none !important;
+        }
+        .draw-check { stroke-dashoffset: 0; }
+    }
+
+    /* Note: .icon-glass + the .stat-card/.feature-card hover delight
+       moved to templates/base.html so all pages can use them
+       (design_rules.md §13.5 + §12.13). */
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Reusable SVG symbol: filled star (used by testimonial 5-star rows).
+     Defined once; referenced via <use href="#icon-star-filled"/>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-star-filled" viewBox="0 0 20 20">
+        <path fill="currentColor" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+    </symbol>
+</svg>
+
+<!-- Hero Section - Builder Positioning -->
+<section class="py-14 md:py-20 bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white relative overflow-hidden">
+    <!-- Background decorations -->
+    <div class="absolute top-0 left-0 w-full h-full">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-4xl mx-auto">
+            <!-- Badge -->
+            <span class="inline-flex items-center gap-2 bg-accent-500/20 text-accent-400 text-base font-bold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full mb-6 sm:mb-8 border border-accent-500/30">
+                <span class="w-2 sm:w-2.5 h-2 sm:h-2.5 bg-green-400 rounded-full animate-pulse"></span>
+                <span>FINANZAS POTENCIADAS CON IA</span>
+                <span class="w-1 h-1 bg-accent-400/40 rounded-full hidden sm:block"></span>
+                <span class="text-accent-300 hidden sm:inline">100% en Español</span>
+            </span>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight">
+                DOMINA TUS NÚMEROS:
+                <span class="bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent block mt-1 sm:mt-2">
+                AUTOMATIZA TUS FINANZAS CON IA
+                </span>
+            </h1>
+
+            <!-- Spaced, hierarchical hero copy -->
+            <div class="space-y-5 md:space-y-6 mb-10 max-w-3xl mx-auto">
+
+                <p class="text-xl sm:text-2xl md:text-3xl text-white font-semibold leading-snug">
+                    Dejas horas en hojas de cálculo y aun así no confías en tus números. Hoy, la IA te ayuda a
+                    <span class="bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent">estructurar, conciliar y analizar tus finanzas</span>
+                    y a construir
+                    <span class="bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent">tu propio tablero financiero inteligente.</span>
+                </p>
+
+                <!-- Pill row: what you'll build -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-base">
+                    <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/15">
+                        <svg class="w-4 h-4 text-accent-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l3-3 4 4 5-6"/></svg>
+                        <span class="text-white font-medium">Tableros de KPIs</span>
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/15">
+                        <svg class="w-4 h-4 text-accent-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+                        <span class="text-white font-medium">Conciliación</span>
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/15">
+                        <svg class="w-4 h-4 text-accent-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        <span class="text-white font-medium">Flujo de efectivo</span>
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/15">
+                        <svg class="w-4 h-4 text-accent-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                        <span class="text-white font-medium">Reportes</span>
+                    </span>
+                </div>
+
+                <p class="text-lg sm:text-xl md:text-2xl text-white font-bold leading-snug">
+                    <span class="block mt-1 sm:mt-2 bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent">Toma el control de las finanzas que mueven tu negocio.</span>
+                </p>
+
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col items-center mb-10">
+                <div class="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
+                    <a href="{% url 'accounts:register' %}" class="pulse-glow bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-6 sm:px-8 py-4 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2 sm:gap-3 shadow-xl shadow-accent-500/40 hover:shadow-accent-500/60 hover:scale-105">
+                        <span>¡Empieza a dominar tus finanzas!</span>
+                        <span class="hidden sm:inline-block bg-white/20 px-3 py-1 rounded-lg text-base font-bold">$599 MXN</span>
+                    </a>
+                    <a href="#como-funciona" class="group bg-white/5 hover:bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all border border-white/10 hover:border-accent-500/50 flex items-center justify-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Ver cómo funciona</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Trust badges -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-6 text-base">
+                <span class="flex items-center gap-1.5 sm:gap-2 bg-white/5 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/10">
+                    <div class="w-4 sm:w-5 h-4 sm:h-5 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <svg class="w-2.5 sm:w-3 h-2.5 sm:h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span class="text-slate-300">Pago único</span>
+                </span>
+                <span class="flex items-center gap-1.5 sm:gap-2 bg-white/5 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/10">
+                    <div class="w-4 sm:w-5 h-4 sm:h-5 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <svg class="w-2.5 sm:w-3 h-2.5 sm:h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span class="text-slate-300">Acceso de por vida</span>
+                </span>
+                <span class="flex items-center gap-1.5 sm:gap-2 bg-white/5 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/10">
+                    <div class="w-4 sm:w-5 h-4 sm:h-5 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <svg class="w-2.5 sm:w-3 h-2.5 sm:h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span class="text-slate-300">Garantía 7 días</span>
+                </span>
+                <span class="flex items-center gap-1.5 sm:gap-2 bg-white/5 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/10">
+                    <div class="w-4 sm:w-5 h-4 sm:h-5 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <svg class="w-2.5 sm:w-3 h-2.5 sm:h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span class="text-slate-300">Nuevas lecciones</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section id="precio" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8 md:mb-10">
+            <span class="inline-flex items-center gap-2 bg-brand-100 text-brand-700 text-base font-semibold px-4 py-1.5 rounded-full mb-4">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse" aria-hidden="true"></span>
+                PAGO ÚNICO
+            </span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+                Deja de pelear con Excel y
+                <span class="bg-gradient-to-r from-accent-500 to-accent-600 bg-clip-text text-transparent">toma el control de tus finanzas</span>
+            </h2>
+        </div>
+
+        <div class="max-w-lg mx-auto">
+            <div class="bg-white rounded-3xl shadow-2xl border-2 border-brand-500 p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-accent-500 text-white text-base font-bold px-4 py-1 rounded-bl-xl">
+                    OFERTA ESPECIAL
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Acceso Completo</h3>
+                    <div class="mb-6">
+                        <p class="text-slate-400 text-xl md:text-2xl line-through mb-1">$1,200 MXN</p>
+                        <span class="text-5xl md:text-6xl font-bold text-slate-900">$599</span>
+                        <span class="text-slate-600 text-xl md:text-2xl"> MXN</span>
+                    </div>
+
+                    <!-- "Lo que incluye" feature mini-cards: title + descriptive subtitle.
+                         Each card has its own colored icon-glass chip, hover lift, and breathing room.
+                         Optimized for mobile readability per design_rules.md §13.5. -->
+                    <ul class="text-left space-y-2.5 sm:space-y-3 mb-8">
+                        <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-green-300 hover:bg-white hover:shadow-md transition-all">
+                            <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-green-500/30">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">De 0 a Pro en finanzas con IA</p>
+                                <p class="text-slate-600 text-base mt-0.5 leading-snug">Empieza desde cero y termina con tu <strong class="text-slate-700">certificado digital descargable.</strong></p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-purple-300 hover:bg-white hover:shadow-md transition-all">
+                            <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-purple-500/30">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Laboratorio de Herramientas Financieras</p>
+                                <p class="text-slate-600 text-base mt-0.5 leading-snug">Presupuestos, conciliaciones, reportes y tableros de KPIs reales <strong class="text-slate-700">listos para usar en tu negocio</strong>. Terminas un mini-proyecto en cada sesión.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-brand-300 hover:bg-white hover:shadow-md transition-all">
+                            <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Equinox Finance IA · Asistente 24/7</p>
+                                <p class="text-slate-600 text-base mt-0.5 leading-snug">Tu tutor personal disponible <strong class="text-slate-700">cuando te atores con una lección.</strong></p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-accent-300 hover:bg-white hover:shadow-md transition-all">
+                            <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-accent-500 to-accent-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-accent-500/30">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Librería de Plantillas Financieras</p>
+                                <p class="text-slate-600 text-base mt-0.5 leading-snug">Plantillas de Excel, prompts y reportes listos para <strong class="text-slate-700">copiar, adaptar y usar</strong> en minutos.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-emerald-300 hover:bg-white hover:shadow-md transition-all">
+                            <div class="icon-glass w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-500/30">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25zm0 2.25h.008v.008H12v-.008zm0 4.5h.008v.008H12v-.008z"/></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Acceso de por vida</p>
+                                <p class="text-slate-600 text-base mt-0.5 leading-snug">Pago único. <strong class="text-slate-700">Sin suscripciones, sin sorpresas</strong>, con todas las actualizaciones futuras.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <a href="{% url 'accounts:register' %}" class="pulse-glow flex items-center justify-center w-full bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white py-4 rounded-xl font-bold text-lg md:text-xl transition-all shadow-xl shadow-accent-500/40 hover:shadow-accent-500/60 hover:scale-[1.02]">
+                        <span>¡Empieza a dominar tus finanzas hoy!</span>
+                    </a>
+
+                    <p class="mt-4 text-base md:text-lg text-slate-500 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        Pago seguro con Stripe
+                    </p>
+                </div>
+            </div>
+
+            <!-- 7-Day Guarantee -->
+            <div class="mt-8 bg-white rounded-2xl p-6 md:p-8 border-2 border-green-200 shadow-md">
+                <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <h4 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">Garantía de 7 días</h4>
+                        <p class="text-slate-600 text-base md:text-lg leading-relaxed">
+                            Prueba el curso completo durante 7 días. Si sientes que no es para ti, escríbenos a
+                            <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 font-semibold hover:text-brand-700 transition-colors">admin@equinoxfinance.mx</a>
+                            y te devolvemos el <strong>100% de tu dinero.</strong>
+                        </p>
+                        <p class="text-slate-500 text-base mt-2 font-medium">Sin preguntas. Sin complicaciones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- How It Works Section - AI Coding Agent Workflow -->
+<section id="como-funciona" class="py-20 bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white relative overflow-hidden">
+    <!-- Background decorations -->
+    <div class="absolute top-0 left-0 w-full h-full">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-10 md:mb-12">
+            <span class="inline-flex items-center gap-2 bg-accent-500/20 text-accent-400 text-base font-bold px-4 py-1.5 rounded-full mb-4 border border-accent-500/30">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" aria-hidden="true"></span>
+                CÓMO FUNCIONA
+            </span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white">Tres pasos para automatizar tus finanzas con IA</h2>
+        </div>
+
+        <!-- Visual 3-step flow -->
+        <div class="relative">
+
+            <!-- Animated dashed flow line behind cards (desktop only) -->
+            <svg class="flow-line hidden md:block absolute top-[44%] left-0 right-0 w-full h-2 z-0 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 1" aria-hidden="true">
+                <line x1="0" y1="0.5" x2="100" y2="0.5" stroke="url(#flow-gradient)" stroke-width="0.4" />
+                <defs>
+                    <linearGradient id="flow-gradient" x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.6"/>
+                        <stop offset="50%" stop-color="#f97316" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#22c55e" stop-opacity="0.6"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <div class="steps-light grid md:grid-cols-3 gap-6 md:gap-4 lg:gap-8 relative z-10">
+
+                <!-- Step 1: Describe -->
+                <div class="relative bg-white rounded-2xl p-6 md:p-7 border border-slate-200 shadow-xl text-center overflow-hidden">
+
+                    <!-- Big watermark step number -->
+                    <span class="step-watermark" aria-hidden="true">01</span>
+
+                    <!-- Top step badge -->
+                    <div class="relative z-10 flex items-center justify-center gap-2 mb-5">
+                        <span class="text-base font-bold text-brand-600 tracking-widest">PASO 01</span>
+                    </div>
+
+                    <!-- Icon -->
+                    <div class="relative z-10 icon-halo icon-glass w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-xl shadow-brand-600/40">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="relative z-10 text-xl md:text-2xl font-bold text-slate-900 mb-2">Describe</h3>
+                    <p class="relative z-10 text-slate-600 text-base md:text-lg">Escribe en español lo que quieres crear.</p>
+
+                    <!-- Live-feeling chat bubble with typing cursor -->
+                    <div class="relative z-10 mt-5 bg-slate-50 border border-brand-200 rounded-xl p-4 text-left">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center text-base font-bold text-brand-700" aria-hidden="true">T</span>
+                            <span class="text-base font-semibold text-brand-700">Tú</span>
+                        </div>
+                        <p class="text-base text-slate-700 leading-snug">
+                            Quiero un script que procese mi Excel y genere un PDF mensual<span class="cursor-blink text-brand-600" aria-hidden="true"></span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2: AI builds -->
+                <div class="relative bg-white rounded-2xl p-6 md:p-7 border border-slate-200 shadow-xl text-center overflow-hidden">
+
+                    <!-- Big watermark step number -->
+                    <span class="step-watermark" aria-hidden="true">02</span>
+
+                    <!-- Top step badge -->
+                    <div class="relative z-10 flex items-center justify-center gap-2 mb-5">
+                        <span class="text-base font-bold text-accent-600 tracking-widest">PASO 02</span>
+                    </div>
+
+                    <!-- Icon + thinking dot -->
+                    <div class="relative z-10 icon-halo icon-glass w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center shadow-xl shadow-accent-600/40">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-green-500 border-2 border-white animate-pulse" aria-hidden="true"></span>
+                    </div>
+
+                    <h3 class="relative z-10 text-xl md:text-2xl font-bold text-slate-900 mb-2">La IA hace el trabajo</h3>
+                    <p class="relative z-10 text-slate-600 text-base md:text-lg">Tu copiloto financiero estructura, concilia y automatiza tus números por ti.</p>
+
+                    <!-- Animated thinking + AI provider chips -->
+                    <div class="relative z-10 mt-5 bg-slate-50 border border-accent-200 rounded-xl p-4 text-left">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-base font-semibold text-accent-700">Analizando tus finanzas</span>
+                            <span class="flex items-center gap-1" aria-hidden="true">
+                                <span class="think-dot w-1.5 h-1.5 rounded-full bg-accent-600"></span>
+                                <span class="think-dot w-1.5 h-1.5 rounded-full bg-accent-600"></span>
+                                <span class="think-dot w-1.5 h-1.5 rounded-full bg-accent-600"></span>
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-slate-200 text-base text-slate-700">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                                ChatGPT
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-slate-200 text-base text-slate-700">
+                                <span class="w-1.5 h-1.5 rounded-full bg-orange-500" aria-hidden="true"></span>
+                                Claude
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-slate-200 text-base text-slate-700">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500" aria-hidden="true"></span>
+                                Gemini
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Use it -->
+                <div class="relative bg-white rounded-2xl p-6 md:p-7 border border-slate-200 shadow-xl text-center overflow-hidden">
+
+                    <!-- Big watermark step number -->
+                    <span class="step-watermark" aria-hidden="true">03</span>
+
+                    <!-- Top step badge -->
+                    <div class="relative z-10 flex items-center justify-center gap-2 mb-5">
+                        <span class="text-base font-bold text-green-700 tracking-widest">PASO 03</span>
+                    </div>
+
+                    <!-- Icon: rocket-launch (Heroicons v2): ship/use it -->
+                    <div class="relative z-10 icon-halo icon-glass w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center shadow-xl shadow-green-600/40">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="relative z-10 text-xl md:text-2xl font-bold text-slate-900 mb-2">Úsalo</h3>
+                    <p class="relative z-10 text-slate-600 text-base md:text-lg">Diseña y usa al instante.</p>
+
+                    <!-- Output preview with file-card chips -->
+                    <div class="relative z-10 mt-5 bg-slate-50 border border-green-200 rounded-xl p-4 text-left">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-base font-semibold text-green-700">Resultado listo</span>
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 bg-white text-green-700 px-2.5 py-1 rounded-full border border-green-200 text-base">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                                PDF
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-white text-green-700 px-2.5 py-1 rounded-full border border-green-200 text-base">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+                                Excel
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-white text-green-700 px-2.5 py-1 rounded-full border border-green-200 text-base">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l3-3 4 4 5-6"/></svg>
+                                Dashboard
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Curriculum Section -->
+<section id="curriculum" class="relative overflow-hidden">
+    <!-- Dark Header Area -->
+    <div class="bg-slate-900 pt-16 md:pt-20 pb-16 relative">
+        <div class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-20 right-20 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10 md:mb-12">
+                <span class="inline-flex items-center gap-2 bg-accent-500/20 text-accent-400 text-base font-bold px-4 py-1.5 rounded-full mb-4 border border-accent-500/30">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" aria-hidden="true"></span>
+                    CURSO + HERRAMIENTAS
+                </span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    De la idea a la
+                    <span class="bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent">creación</span>
+                </h2>
+                <p class="text-slate-300 max-w-2xl mx-auto text-lg md:text-xl">
+                    Un curso estructurado para obtener tu certificado, y una biblioteca de herramientas que <strong class="text-white">crece cada mes</strong>.
+                </p>
+            </div>
+
+            <!-- Two-track visual: Course + Extras -->
+            <div class="grid md:grid-cols-2 gap-5 md:gap-6 max-w-5xl mx-auto">
+
+                <!-- Track 1: The certificate-bearing course -->
+                <div class="feature-card relative bg-gradient-to-br from-brand-600/20 to-brand-700/20 backdrop-blur-sm rounded-2xl p-6 md:p-7 border border-brand-400/30 overflow-hidden">
+                    <div aria-hidden="true" class="absolute -top-10 -right-10 w-40 h-40 bg-brand-500/20 rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="icon-glass w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center shadow-xl shadow-brand-600/40 flex-shrink-0">
+                                <svg class="w-7 h-7 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-brand-300 text-base font-semibold uppercase tracking-wider">El curso</p>
+                                <p class="text-white text-3xl md:text-4xl font-bold leading-none mt-1"><span class="bg-gradient-to-r from-brand-300 to-brand-100 bg-clip-text text-transparent">10</span> lecciones</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-200 text-base md:text-lg leading-relaxed mb-4">
+                            Fundamentos + Proyectos reales. Al completar las 10 obtienes <strong class="text-white">tu certificado del curso</strong>.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 bg-brand-500/30 text-brand-100 text-base font-semibold px-3 py-1 rounded-full border border-brand-400/40">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+                                Secuenciales
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-brand-500/30 text-brand-100 text-base font-semibold px-3 py-1 rounded-full border border-brand-400/40">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Certificado
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track 2: The growing extras library -->
+                <div class="feature-card relative bg-gradient-to-br from-purple-600/20 to-fuchsia-700/20 backdrop-blur-sm rounded-2xl p-6 md:p-7 border border-purple-400/30 overflow-hidden">
+                    <div aria-hidden="true" class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500/20 rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="icon-glass w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-purple-500 to-fuchsia-600 rounded-2xl flex items-center justify-center shadow-xl shadow-purple-600/40 flex-shrink-0">
+                                <svg class="w-7 h-7 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-purple-300 text-base font-semibold uppercase tracking-wider">Herramientas reales</p>
+                                <p class="text-white text-3xl md:text-4xl font-bold leading-none mt-1"><span class="bg-gradient-to-r from-purple-300 to-fuchsia-200 bg-clip-text text-transparent">+</span> lecciones extra</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-200 text-base md:text-lg leading-relaxed mb-4">
+                            Mini-proyectos para vida diaria, trabajo y negocio. <strong class="text-white">Lecciones extra cada mes</strong> con tu acceso de por vida.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 bg-purple-500/30 text-purple-100 text-base font-semibold px-3 py-1 rounded-full border border-purple-400/40">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                Sin orden fijo
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-purple-500/30 text-purple-100 text-base font-semibold px-3 py-1 rounded-full border border-purple-400/40">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                                Lecciones extra
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Growth indicator strip -->
+            <div class="mt-8 md:mt-10 flex items-center justify-center gap-3 max-w-3xl mx-auto">
+                <div aria-hidden="true" class="hidden sm:block flex-1 h-px bg-gradient-to-r from-transparent via-accent-400/50 to-accent-400/50"></div>
+                <span class="inline-flex items-center gap-2 bg-accent-500/15 text-accent-300 text-base font-semibold px-4 py-2 rounded-full border border-accent-400/30 whitespace-nowrap">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+                    </svg>
+                    Plataforma en crecimiento
+                </span>
+                <div aria-hidden="true" class="hidden sm:block flex-1 h-px bg-gradient-to-l from-transparent via-accent-400/50 to-accent-400/50"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section - Builder Narrative -->
+<section id="testimonios" class="py-20 bg-slate-50 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8 md:mb-10">
+            <span class="inline-flex items-center gap-2 bg-green-100 text-green-700 text-base font-semibold px-4 py-1.5 rounded-full mb-4">
+                <span class="w-2 h-2 bg-green-600 rounded-full animate-pulse" aria-hidden="true"></span>
+                HISTORIAS REALES
+            </span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+                <span class="bg-gradient-to-r from-accent-500 to-accent-600 bg-clip-text text-transparent">Impacto inmediato.</span>
+            </h2>
+            {# v3.77: visible "Desliza para ver más" pill removed per bugs.md — swipe-to-scroll is native to mobile users so the affordance was redundant. The carousel itself remains touch-scrollable (v3.76 CSS) and the screen-reader aria-label below still describes the interaction. #}
+        </div>
+    </div>
+
+    <div class="scroll-viewport" tabindex="0" aria-label="Carrusel de testimonios. Desliza con el dedo o usa las flechas para navegar.">
+    <div class="scroll-track">
+        <!-- === SET 1 (10 cards, canonical) === -->
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Al principio dudé porque no soy de sistemas, pero el miedo se me quitó rápido. Para la segunda semana ya tenía automatizados mis reportes de cierre con un script. <strong>Lo que antes me quitaba toda la mañana del viernes, hoy se resuelve solo en 30 segundos.</strong> Es increíble recuperar mi tiempo; si yo pude hacerlo, de verdad cualquiera puede."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">A</div>
+                    <div><p class="font-semibold text-slate-900">Ana López Martínez</p><p class="text-base text-slate-500">Coordinadora Administrativa, CDMX</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Creía que la automatización era exclusiva para programadores, pero Equinox Finance me abrió los ojos. Ahora mis estados financieros mensuales salen en PDF al instante. <strong>Lo que antes era una tortura de tres días armando tablas a mano, hoy queda listo en minutos.</strong> Entendí que el secreto no es programar, sino saber guiar a la IA para que trabaje por ti."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">M</div>
+                    <div><p class="font-semibold text-slate-900">Miguel Torres Ruiz</p><p class="text-base text-slate-500">Contador Senior, Guadalajara</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"En mi panadería siempre nos faltó un catálogo digital, pero no sabía ni por dónde empezar. Me aventé la lección de catálogos un sábado y para el domingo ya estaba mandando el link por WhatsApp. <strong>Esa misma semana los pedidos se duplicaron. Si tienes un negocio y quieres vender más sin complicarte, este curso se paga solo.</strong>"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">R</div>
+                    <div><p class="font-semibold text-slate-900">Roberto Méndez Díaz</p><p class="text-base text-slate-500">Dueño de Panadería, Puebla</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Pensé que a mi edad sería imposible competir en el mundo digital. <strong>Me equivoqué: usé la IA para diseñar mi portafolio profesional</strong> y ese mismo mes conseguí mi primer proyecto freelance. Es increíble cómo la tecnología potencia lo que ya sabes hacer. <strong>Si yo pude romper esa barrera a los 47, no hay pretexto que valga; tú también tienes ese poder.</strong>"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">L</div>
+                    <div><p class="font-semibold text-slate-900">Laura Castillo Moreno</p><p class="text-base text-slate-500">Consultora Independiente de RRHH, Monterrey</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Sacar datos de la competencia cada semana era la parte más pesada de mi trabajo en logística. Gracias a la lección de scraping, hoy mi reporte está listo sin que yo mueva un dedo. Lo mejor es que si algo falla, el asistente de IA te explica cómo arreglarlo al instante. <strong>Si buscas dejar de hacer tareas repetitivas y trabajar de forma inteligente, este es el lugar.</strong>"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">S</div>
+                    <div><p class="font-semibold text-slate-900">Sandra Ríos Navarro</p><p class="text-base text-slate-500">Analista de Datos, Querétaro</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Buscaba destacar en marketing y la IA fue la clave. <strong>Ahora diseño mis propios dashboards para clientes, ahorrándome lo que antes le pagaba a un desarrollador.</strong> Aumenté mis tarifas un 40% por la calidad del trabajo y nadie puso objeciones. Es increíble cómo el curso se paga solo al darte autonomía total para crear soluciones."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">C</div>
+                    <div><p class="font-semibold text-slate-900">Carlos Mendoza Ávila</p><p class="text-base text-slate-500">Freelancer de Marketing Digital, CDMX</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Tras 20 años en bienes raíces, mi freno era el papeleo. Con Equinox Finance, automaticé mis reportes: lo que tomaba días hoy queda en segundos. ¿El resultado? <strong>Cerramos un 30% más de ventas con el mismo equipo.</strong> Mi experiencia hace el negocio; la IA solo quitó el estorbo técnico para dejarnos hacer lo que nos apasiona: <strong>cerrar tratos de alto nivel.</strong>"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">LE</div>
+                    <div><p class="font-semibold text-slate-900">Luis Enrique Frade</p><p class="text-base text-slate-500">Empresario Inmobiliario, Querétaro</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Con 200 alumnos a mi cargo, <strong>diseñar exámenes solía consumirme el domingo entero.</strong> Ahora, uso la IA para convertir mis temas en bancos de preguntas con el nivel de dificultad exacto que busco. <strong>En apenas un mes, recuperé mis fines de semana. No es que la tecnología haga mi trabajo</strong>, es que ahora puedo dedicarme a enseñar sin que la carga administrativa me agote."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">V</div>
+                    <div><p class="font-semibold text-slate-900">Verónica Aguirre Flores</p><p class="text-base text-slate-500">Maestra de Primaria, Toluca</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Pasé 10 años redactando contratos de arrendamiento desde cero. Ahora, subí mis plantillas a la IA y el borrador está listo en lo que me sirvo un café. <strong>Hoy puedo atender al triple de clientes cada mes.</strong> Mi criterio legal no ha cambiado y sigo supervisando cada detalle, pero finalmente <strong>dejé de ser el mecanógrafo para volver a ser el abogado.</strong>"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">F</div>
+                    <div><p class="font-semibold text-slate-900">Lic. Fernando Aguilar Ramírez</p><p class="text-base text-slate-500">Abogado, Querétaro</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Llevaba el inventario en una libreta y cada viernes algo me faltaba. Ahora, uso una hoja inteligente que calcula qué comprar y a qué precio, ajustándose al menú y a la temporada. <strong>Reduje la merma un 25% y dejé de mandar al ayudante a la tienda a las 8 de la noche.</strong> Mis 12 años de experiencia en cocina siguen ahí; solo <strong>los puse en un sistema que realmente entiende mi negocio.</strong>"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">G</div>
+                    <div><p class="font-semibold text-slate-900">Gabriela Domínguez Pérez</p><p class="text-base text-slate-500">Dueña de Restaurante, Oaxaca</p></div>
+                </div>
+            </div>
+        </div>
+
+        {# v3.74: admin-approved testimonios reales (from ContactMessage table, is_testimonial=True). Rendered with the same scroll-card chrome as the hardcoded entries so the carousel looks uniform. The rating renders as N filled + (5-N) outlined stars; the avatar uses the first letter of the sender's name and a brand-color gradient bucket. #}
+        {% for t in admin_testimonials %}
+        <div class="scroll-card">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center gap-1 mb-4">
+                    {% with stars=t.rating|default:5 %}{% for _ in "12345" %}<svg class="w-5 h-5 {% if forloop.counter <= stars %}text-amber-400{% else %}text-slate-300{% endif %}" aria-hidden="true"><use href="#icon-star-filled"/></svg>{% endfor %}{% endwith %}
+                </div>
+                <p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"{{ t.public_text }}"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">{{ t.full_name|slice:":1"|upper }}</div>
+                    <div>
+                        <p class="font-semibold text-slate-900">{{ t.full_name }}</p>
+                        {% if t.testimonial_role %}<p class="text-base text-slate-500">{{ t.testimonial_role }}</p>{% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {# === SET 2 (duplicate for seamless loop, auto-synced from Set 1) === #}
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Al principio dudé porque no soy de sistemas, pero el miedo se me quitó rápido. Para la segunda semana ya tenía automatizados mis reportes de cierre con un script. <strong>Lo que antes me quitaba toda la mañana del viernes, hoy se resuelve solo en 30 segundos.</strong> Es increíble recuperar mi tiempo; si yo pude hacerlo, de verdad cualquiera puede."</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">A</div><div><p class="font-semibold text-slate-900">Ana López Martínez</p><p class="text-base text-slate-500">Coordinadora Administrativa, CDMX</p></div></div></div></div>
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Creía que la automatización era exclusiva para programadores, pero Equinox Finance me abrió los ojos. Ahora mis estados financieros mensuales salen en PDF al instante. <strong>Lo que antes era una tortura de tres días armando tablas a mano, hoy queda listo en minutos.</strong> Entendí que el secreto no es programar, sino saber guiar a la IA para que trabaje por ti."</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">M</div><div><p class="font-semibold text-slate-900">Miguel Torres Ruiz</p><p class="text-base text-slate-500">Contador Senior, Guadalajara</p></div></div></div></div>
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"En mi panadería siempre nos faltó un catálogo digital, pero no sabía ni por dónde empezar. Me aventé la lección de catálogos un sábado y para el domingo ya estaba mandando el link por WhatsApp. <strong>Esa misma semana los pedidos se duplicaron. Si tienes un negocio y quieres vender más sin complicarte, este curso se paga solo.</strong>"</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">R</div><div><p class="font-semibold text-slate-900">Roberto Méndez Díaz</p><p class="text-base text-slate-500">Dueño de Panadería, Puebla</p></div></div></div></div>
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Pensé que a mi edad sería imposible competir en el mundo digital. <strong>Me equivoqué: usé la IA para diseñar mi portafolio profesional</strong> y ese mismo mes conseguí mi primer proyecto freelance. Es increíble cómo la tecnología potencia lo que ya sabes hacer. <strong>Si yo pude romper esa barrera a los 47, no hay pretexto que valga; tú también tienes ese poder.</strong>"</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">L</div><div><p class="font-semibold text-slate-900">Laura Castillo Moreno</p><p class="text-base text-slate-500">Consultora Independiente de RRHH, Monterrey</p></div></div></div></div>
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Sacar datos de la competencia cada semana era la parte más pesada de mi trabajo en logística. Gracias a la lección de scraping, hoy mi reporte está listo sin que yo mueva un dedo. Lo mejor es que si algo falla, el asistente de IA te explica cómo arreglarlo al instante. <strong>Si buscas dejar de hacer tareas repetitivas y trabajar de forma inteligente, este es el lugar.</strong>"</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">S</div><div><p class="font-semibold text-slate-900">Sandra Ríos Navarro</p><p class="text-base text-slate-500">Analista de Datos, Querétaro</p></div></div></div></div>
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Buscaba destacar en marketing y la IA fue la clave. <strong>Ahora diseño mis propios dashboards para clientes, ahorrándome lo que antes le pagaba a un desarrollador.</strong> Aumenté mis tarifas un 40% por la calidad del trabajo y nadie puso objeciones. Es increíble cómo el curso se paga solo al darte autonomía total para crear soluciones."</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">C</div><div><p class="font-semibold text-slate-900">Carlos Mendoza Ávila</p><p class="text-base text-slate-500">Freelancer de Marketing Digital, CDMX</p></div></div></div></div>
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Después de 20 años en el sector inmobiliario del Bajío, logré eliminar mi mayor obstáculo: <strong>la carga de crear reportes personalizados para cada inversionista.</strong> Ahora, con IA, genero análisis y gráficas al instante, lo que nos ha permitido cerrar un <strong>30% más de ventas con el mismo equipo.</strong> Mi experiencia no cambió; simplemente eliminé la burocracia técnica para dedicarme de lleno a vender."</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">LE</div><div><p class="font-semibold text-slate-900">Luis Enrique Frade</p><p class="text-base text-slate-500">Empresario Inmobiliario, Querétaro</p></div></div></div></div>
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Con 200 alumnos a mi cargo, <strong>diseñar exámenes solía consumirme el domingo entero.</strong> Ahora, uso la IA para convertir mis temas en bancos de preguntas con el nivel de dificultad exacto que busco. <strong>En apenas un mes, recuperé mis fines de semana. No es que la tecnología haga mi trabajo</strong>, es que ahora puedo dedicarme a enseñar sin que la carga administrativa me agote."</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">V</div><div><p class="font-semibold text-slate-900">Verónica Aguirre Flores</p><p class="text-base text-slate-500">Maestra de Primaria, Toluca</p></div></div></div></div>
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Pasé 10 años redactando contratos de arrendamiento desde cero. Ahora, subí mis plantillas a la IA y el borrador está listo en lo que me sirvo un café. <strong>Hoy puedo atender al triple de clientes cada mes.</strong> Mi criterio legal no ha cambiado y sigo supervisando cada detalle, pero finalmente <strong>dejé de ser el mecanógrafo para volver a ser el abogado.</strong>"</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">F</div><div><p class="font-semibold text-slate-900">Lic. Fernando Aguilar Ramírez</p><p class="text-base text-slate-500">Abogado, Querétaro</p></div></div></div></div>
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4"><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg><svg class="w-5 h-5 text-amber-400" aria-hidden="true"><use href="#icon-star-filled"/></svg></div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"Llevaba el inventario en una libreta y cada viernes algo me faltaba. Ahora, uso una hoja inteligente que calcula qué comprar y a qué precio, ajustándose al menú y a la temporada. <strong>Reduje la merma un 25% y dejé de mandar al ayudante a la tienda a las 8 de la noche.</strong> Mis 12 años de experiencia en cocina siguen ahí; solo <strong>los puse en un sistema que realmente entiende mi negocio.</strong>"</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">G</div><div><p class="font-semibold text-slate-900">Gabriela Domínguez Pérez</p><p class="text-base text-slate-500">Dueña de Restaurante, Oaxaca</p></div></div></div></div>
+        {# v3.74: admin-approved testimonios reales DUPLICATED inside SET 2 so the carousel loops seamlessly. aria-hidden=true so screen readers ignore the dup. #}
+        {% for t in admin_testimonials %}
+        <div class="scroll-card" aria-hidden="true"><div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 h-full flex flex-col"><div class="flex items-center gap-1 mb-4">{% with stars=t.rating|default:5 %}{% for _ in "12345" %}<svg class="w-5 h-5 {% if forloop.counter <= stars %}text-amber-400{% else %}text-slate-300{% endif %}" aria-hidden="true"><use href="#icon-star-filled"/></svg>{% endfor %}{% endwith %}</div><p class="text-slate-600 text-base md:text-lg mb-4 flex-1">"{{ t.public_text }}"</p><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">{{ t.full_name|slice:":1"|upper }}</div><div><p class="font-semibold text-slate-900">{{ t.full_name }}</p>{% if t.testimonial_role %}<p class="text-base text-slate-500">{{ t.testimonial_role }}</p>{% endif %}</div></div></div></div>
+        {% endfor %}
+    </div>
+    </div>
+</section>
+
+
+<!-- Proof of Concept Section -->
+<section id="prueba-viva" class="py-20 bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-8 md:mb-12 px-2">
+            <span class="inline-flex items-center gap-2 bg-accent-500/20 text-accent-400 text-base font-bold px-4 py-1.5 rounded-full mb-4 border border-accent-500/30">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" aria-hidden="true"></span>
+                LO QUE VAS A CONSTRUIR
+            </span>
+            <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                TUS IDEAS,
+                <span class="bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent block mt-2">HECHAS REALIDAD CON IA.</span>
+            </h2>
+        </div>
+
+        <div class="bg-gradient-to-r from-accent-500/10 to-brand-500/10 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 border border-white/10 backdrop-blur-sm">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-8">
+                <div class="flex-1 text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 mb-4 sm:mb-6">
+                        <svg class="w-4 sm:w-5 h-4 sm:h-5 text-accent-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036a2.63 2.63 0 0 0 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258a2.63 2.63 0 0 0-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.624 2.624 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.624 2.624 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395a1.5 1.5 0 0 0-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395a1.5 1.5 0 0 0 .948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z"/></svg>
+                        <span class="text-white text-lg md:text-xl font-medium">Tú tienes la idea, la IA la construye</span>
+                    </div>
+                    <ul class="space-y-4 sm:space-y-5 mb-6 sm:mb-8">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-accent-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <div>
+                                <p class="text-lg sm:text-xl md:text-2xl text-white font-bold leading-snug">Herramientas hechas a tu medida</p>
+                                <p class="text-base sm:text-lg text-slate-300 mt-1">Diseñadas por ti, para ti, y te ahorran horas cada semana.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-accent-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <div>
+                                <p class="text-lg sm:text-xl md:text-2xl text-white font-bold leading-snug">Reportes, PDFs y dashboards profesionales</p>
+                                <p class="text-base sm:text-lg text-slate-300 mt-1">Listos en minutos, sin necesidad de pagar a desarrolladores ni esperar a IT.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-accent-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <div>
+                                <p class="text-lg sm:text-xl md:text-2xl text-white font-bold leading-snug">Automatizaciones que devuelven tu tiempo</p>
+                                <p class="text-base sm:text-lg text-slate-300 mt-1">El trabajo aburrido lo hace la IA y tú te quedas con lo importante.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-accent-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <div>
+                                <p class="text-lg sm:text-xl md:text-2xl text-white font-bold leading-snug">Soluciones que te diferencian</p>
+                                <p class="text-base sm:text-lg text-slate-300 mt-1">Lleva resultados a tu equipo o a tus clientes y conviértete en quien crea, no en quien espera.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex-shrink-0 w-full lg:w-auto">
+                    <div class="bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl p-6 sm:p-8 text-center shadow-2xl shadow-accent-500/30">
+                        <p class="text-white/80 text-lg md:text-xl font-medium mb-2">OFERTA ESPECIAL</p>
+                        <p class="text-white/60 text-xl md:text-2xl line-through mb-1">$1,200 MXN</p>
+                        <p class="text-white text-4xl sm:text-5xl md:text-6xl font-bold mb-1">$599 MXN</p>
+                        <p class="text-white/70 text-lg md:text-xl mb-4 sm:mb-6"><strong>Pago único. Acceso de por vida.</strong></p>
+                        <a href="{% url 'accounts:register' %}" class="pulse-glow flex items-center justify-center w-full bg-white text-accent-600 hover:bg-slate-50 px-6 sm:px-8 py-4 rounded-xl font-bold text-xl sm:text-2xl transition-all shadow-2xl hover:shadow-2xl hover:scale-105">
+                            <span>¡Materializa tus ideas!</span>
+                        </a>
+                        <p class="text-white/60 text-lg md:text-xl mt-4 flex items-center justify-center gap-1">
+                            <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            <strong>Pago seguro con Stripe</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- v3.59: combined MVP + Franchise CTA. The two separate banners that used
+     to live here have been moved to /servicios/ to declutter the homepage.
+     This single banner is intentionally gradient-free per bugs.md: solid
+     slate-900 panel + solid accent-orange CTA, no `bg-gradient-to-*` classes.
+     One offer per side card with a short pitch and the combined CTA points
+     to /servicios/, where the full banners live verbatim. -->
+<section id="servicios-cta" class="bg-slate-50 py-14 md:py-20 relative overflow-hidden">
+    <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-brand-100/40 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-accent-100/30 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="bg-slate-900 text-white rounded-3xl shadow-xl shadow-slate-900/20 border border-slate-800 overflow-hidden">
+            <div class="p-6 sm:p-8 md:p-10 lg:p-12">
+
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center leading-tight mb-4">
+                    ¿Necesitas más que aprender?<br class="hidden sm:block">
+                    <span class="text-accent-400">Construimos contigo.</span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg md:text-xl text-center max-w-3xl mx-auto leading-relaxed mb-8">
+                    Llevamos tu proyecto al siguiente nivel: te construimos el <strong class="text-white">Prototipo de tu startup</strong> o licenciamos la plataforma Equinox Finance con <strong class="text-white">tu marca y tu agente IA</strong>. Elige tu camino.
+                </p>
+
+                <!-- Two-up service summary cards (gradient-free, solid panels) -->
+                <div class="grid md:grid-cols-2 gap-4 sm:gap-5 mb-8 max-w-4xl mx-auto">
+
+                    <!-- MVP card -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 hover:border-accent-500/40 hover:bg-white/10 transition-all">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 bg-accent-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold text-white leading-tight">Digitaliza tu negocio</h3>
+                        </div>
+                        <p class="text-slate-300 text-base leading-relaxed mb-2">
+                            Tu idea de startup, <strong class="text-white">lista para salir al mercado</strong>. Prototipo funcional con pagos, login, panel y tu propia IA en pocas semanas.
+                        </p>
+                        <p class="text-accent-300 text-base font-semibold mt-3">Desde $2,500 USD · Precio fijo</p>
+                    </div>
+
+                    <!-- Franchise card -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 hover:border-brand-500/40 hover:bg-white/10 transition-all">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 bg-brand-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold text-white leading-tight">Programa de Licencia</h3>
+                        </div>
+                        <p class="text-slate-300 text-base leading-relaxed mb-2">
+                            Tu plataforma de aprendizaje con <strong class="text-white">agente IA, lista en semanas</strong>. Universidad, empresa o asociación: con tu marca y tu dominio.
+                        </p>
+                        <p class="text-brand-300 text-base font-semibold mt-3">Personalizada · 6 semanas a producción</p>
+                    </div>
+                </div>
+
+                <!-- Primary CTA (no gradient: solid accent-orange button) -->
+                <div class="text-center">
+                    <a href="{% url 'landing:services' %}"
+                       class="inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-white font-bold text-base md:text-lg px-8 py-4 rounded-xl transition-all shadow-lg shadow-accent-500/30 hover:shadow-xl hover:shadow-accent-500/40 w-full sm:w-auto">
+                        Conoce los dos servicios
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% comment %}
+v3.59: the original full MVP banner (id="mvp-construccion") and full
+Franchise banner (id="licencia") were moved verbatim to
+[landing/services.html](services.html). The combined gradient-free CTA
+above is the single homepage entry point to both offers.
+
+Removed sections from index.html during v3.59:
+- `section#mvp-construccion` (MVP-build service, white background, 5-col grid)
+- `section#licencia` (Franchise programme, slate-50 background, 5-col grid)
+
+They keep their original anchor ids on services.html so links like
+`/servicios/#licencia` and `/servicios/#mvp-construccion` deep-link to
+the right banner.
+{% endcomment %}
+
+
+{% comment %}
+v3.78: circular (infinite-loop) scroll for the mobile testimonials carousel.
+The track holds SET 1 + SET 2 (a perfect duplicate). On mobile, the user
+swipes through SET 1 cards normally. When they cross the SET 1 / SET 2
+boundary (i.e., they swipe past card 10 into the duplicate of card 1),
+we silently snap scrollLeft back by half the track width so they land at
+the equivalent position inside SET 1. The visual is identical (SET 2 is
+byte-for-byte identical to SET 1), so the user perceives an unbroken loop.
+
+Symmetric case for swiping left past card 1: jump forward to the matching
+SET 2 position so they can keep going left through the carousel forever.
+
+Only active on ≤767px because desktop already has its own infinite CSS
+animation. Uses `passive: true` event listeners + a small hysteresis
+threshold so the jump doesn't fire while the user is mid-swipe; only
+fires once the user has settled past the boundary.
+{% endcomment %}
+<script>
+(function () {
+    var MOBILE_MAX = 767;
+    var viewport = document.querySelector('.scroll-viewport');
+    var track = viewport && viewport.querySelector('.scroll-track');
+    if (!viewport || !track) return;
+
+    var rafScheduled = false;
+    var lastJumpAt = 0;
+
+    function isMobile() {
+        return window.matchMedia('(max-width: ' + MOBILE_MAX + 'px)').matches;
+    }
+
+    function loopIfNeeded() {
+        rafScheduled = false;
+        if (!isMobile()) return;
+        // Don't fight a jump that just happened.
+        if (performance.now() - lastJumpAt < 60) return;
+
+        var trackWidth = track.scrollWidth;
+        var halfWidth = trackWidth / 2;  // SET 1 width = SET 2 width
+        var left = viewport.scrollLeft;
+        var viewportWidth = viewport.clientWidth;
+        var maxScroll = trackWidth - viewportWidth;
+
+        // Swiped INTO SET 2 territory: rewind to the equivalent SET 1 position
+        // so the user keeps going through cards but the URL of the trip is
+        // back to SET 1, ready for another full circle.
+        if (left >= halfWidth) {
+            jumpTo(left - halfWidth);
+        }
+        // Swiped to the very start: jump forward to the matching SET 2 start
+        // so the user can continue left-swiping (effective infinite scroll).
+        else if (left <= 0 && maxScroll > halfWidth) {
+            jumpTo(halfWidth);
+        }
+    }
+
+    function jumpTo(newLeft) {
+        // Temporarily disable smooth scroll so the user doesn't see the jump.
+        var prevBehavior = viewport.style.scrollBehavior;
+        viewport.style.scrollBehavior = 'auto';
+        viewport.scrollLeft = newLeft;
+        viewport.style.scrollBehavior = prevBehavior;
+        lastJumpAt = performance.now();
+    }
+
+    function onScroll() {
+        if (rafScheduled) return;
+        rafScheduled = true;
+        requestAnimationFrame(loopIfNeeded);
+    }
+
+    viewport.addEventListener('scroll', onScroll, { passive: true });
+
+    // On viewport size change (rotate / resize across the md: boundary) reset
+    // to the start so we don't get stuck in a "half SET 2" position when the
+    // user resizes from desktop to mobile.
+    window.addEventListener('resize', function () {
+        if (!isMobile()) {
+            viewport.style.scrollBehavior = '';
+        }
+    }, { passive: true });
+})();
+</script>
+
+
+{% endblock %}

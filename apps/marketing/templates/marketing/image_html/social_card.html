@@ -1,0 +1,148 @@
+{% comment %}
+Equinox Finance marketing social-image template (HTML/CSS -> PDF -> PNG via WeasyPrint).
+
+Rendered by apps.marketing.html_image_service.render_html_image(). All values
+are injected from Python (no auto-fit in CSS, so font sizes arrive precomputed).
+Layout uses absolute positioning + block flow only (no flexbox/grid) for maximum
+WeasyPrint compatibility. Single CSS braces are safe in Django templates — only
+{{ }}, {% %}, {# #} are special.
+
+Context: w, h, font_regular, font_bold, grad_top, grad_bottom, accent_hex,
+bar_hex, cta_bg, cta_fg, text_color, sub_color, foot_color, align (left|center),
+logo_uri, bg_uri (optional), headline, subtext, cta, footer,
+head_px, sub_px, cta_px, foot_px, margin_px, bar_w_px.
+{% endcomment %}<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: {{ w }}px {{ h }}px; margin: 0; }
+  @font-face { font-family: 'Equinox FinanceSans'; font-weight: normal; src: url('{{ font_regular }}'); }
+  @font-face { font-family: 'Equinox FinanceSans'; font-weight: bold;   src: url('{{ font_bold }}'); }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: {{ w }}px; height: {{ h }}px; }
+
+  .stage {
+    position: relative;
+    width: {{ w }}px; height: {{ h }}px;
+    overflow: hidden;
+    font-family: 'Equinox FinanceSans', sans-serif;
+    background: linear-gradient(155deg, {{ grad_top }} 0%, {{ grad_bottom }} 100%);
+    color: {{ text_color }};
+  }
+
+  /* Optional AI (Gemini) text-free background, dimmed for legibility. */
+  .bg {
+    position: absolute; top: 0; left: 0;
+    width: {{ w }}px; height: {{ h }}px;
+    object-fit: cover; opacity: 0.42;
+  }
+  .bg-scrim {
+    position: absolute; top: 0; left: 0;
+    width: {{ w }}px; height: {{ h }}px;
+    background: linear-gradient(160deg, rgba(8,12,24,0.30) 0%, rgba(8,12,24,0.72) 100%);
+  }
+
+  /* Soft decorative brand orbs. */
+  .orb { position: absolute; border-radius: 50%; }
+  .orb-a {
+    width: {{ w }}px; height: {{ w }}px;
+    top: -{{ orb_off }}px; right: -{{ orb_off }}px;
+    background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 62%);
+  }
+  .orb-b {
+    width: {{ w }}px; height: {{ w }}px;
+    bottom: -{{ orb_off }}px; left: -{{ orb_off }}px;
+    background: radial-gradient(circle, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 60%);
+  }
+
+  /* Bottom scrim so CTA + footer stay legible on warm themes. */
+  .scrim {
+    position: absolute; left: 0; bottom: 0;
+    width: {{ w }}px; height: {{ scrim_h }}px;
+    background: linear-gradient(to bottom, rgba(6,10,20,0) 0%, rgba(6,10,20,0.55) 100%);
+  }
+
+  /* Logo on a dark "glass" chip so the orange mark pops on any theme. */
+  .logo-chip {
+    position: absolute;
+    top: {{ margin_px }}px; left: {{ margin_px }}px;
+    padding: {{ chip_pad }}px {{ chip_pad_x }}px;
+    background: rgba(15,23,42,0.74);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: {{ chip_radius }}px;
+  }
+  .logo-chip img { display: block; height: {{ logo_h }}px; width: auto; }
+  .logo-text { font-weight: bold; font-size: {{ sub_px }}px; color: #fff; }
+
+  /* Copy block. Vertically anchored from the top by a precomputed offset. */
+  .content {
+    position: absolute;
+    left: {{ margin_px }}px; right: {{ margin_px }}px;
+    top: {{ content_top }}px;
+    text-align: {{ align }};
+  }
+  .headline {
+    font-weight: bold;
+    font-size: {{ head_px }}px;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    text-shadow: 0 {{ shadow_px }}px {{ shadow_px }}px rgba(15,23,42,0.35);
+  }
+  .bar {
+    height: {{ bar_h }}px; width: {{ bar_w_px }}px;
+    background: {{ bar_hex }};
+    border-radius: {{ bar_h }}px;
+    margin: {{ bar_my }}px {% if align == 'center' %}auto{% else %}0{% endif %};
+  }
+  .subtext {
+    font-size: {{ sub_px }}px;
+    line-height: 1.32;
+    color: {{ sub_color }};
+    max-width: {{ sub_max }}px;
+    {% if align == 'center' %}margin-left: auto; margin-right: auto;{% endif %}
+  }
+
+  /* CTA pill near the bottom. */
+  .cta-wrap { position: absolute; left: {{ margin_px }}px; right: {{ margin_px }}px; bottom: {{ cta_bottom }}px; text-align: {{ align }}; }
+  .cta {
+    display: inline-block;
+    font-weight: bold;
+    font-size: {{ cta_px }}px;
+    color: {{ cta_fg }};
+    background: {{ cta_bg }};
+    padding: {{ cta_py }}px {{ cta_px_pad }}px;
+    border-radius: {{ cta_radius }}px;
+  }
+
+  .footer {
+    position: absolute;
+    left: {{ margin_px }}px; bottom: {{ foot_bottom }}px;
+    font-size: {{ foot_px }}px;
+    color: {{ foot_color }};
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    {% if bg_uri %}<img class="bg" src="{{ bg_uri }}"><div class="bg-scrim"></div>{% endif %}
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="scrim"></div>
+
+    <div class="logo-chip">
+      {% if logo_uri %}<img src="{{ logo_uri }}">{% else %}<span class="logo-text">Equinox Finance</span>{% endif %}
+    </div>
+
+    <div class="content">
+      {% if headline %}<div class="headline">{{ headline }}</div>{% endif %}
+      <div class="bar"></div>
+      {% if subtext %}<div class="subtext">{{ subtext }}</div>{% endif %}
+    </div>
+
+    {% if cta %}<div class="cta-wrap"><span class="cta">{{ cta }}</span></div>{% endif %}
+    <div class="footer">{{ footer }}</div>
+  </div>
+</body>
+</html>

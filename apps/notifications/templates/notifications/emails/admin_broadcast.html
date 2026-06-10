@@ -1,0 +1,31 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}{{ subject }}{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0;">
+    Hola {{ first_name }},
+</h1>
+
+<div style="color: #334155; font-size: 16px; line-height: 1.7; margin: 0 0 24px 0;">
+    {{ body_html|safe }}
+</div>
+
+<!-- Optional CTA -->
+{% if cta_url and cta_label %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 16px 0 24px 0;">
+            <a href="{{ cta_url }}" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);">
+                {{ cta_label }} &rarr;
+            </a>
+        </td>
+    </tr>
+</table>
+{% endif %}
+
+<p style="color: #64748b; font-size: 14px; line-height: 1.5; margin: 24px 0 0 0; text-align: center;">
+    Si tienes preguntas, escr&iacute;benos a
+    <a href="mailto:admin@equinoxfinance.mx" style="color: #059669; text-decoration: none;">admin@equinoxfinance.mx</a>.
+</p>
+{% endblock %}

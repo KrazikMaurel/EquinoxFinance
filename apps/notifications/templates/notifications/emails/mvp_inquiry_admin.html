@@ -1,0 +1,103 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Nueva solicitud de Prototipo · Equinox Finance{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0;">
+    Nueva solicitud de Prototipo
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+    Un founder llenó el formulario en <strong>/mvp/contacto/</strong>.
+    Tienes 48 horas para enviarle la propuesta personalizada y agendar la llamada de descubrimiento.
+</p>
+
+<!-- Lead summary -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #ecfdf5; border-left: 4px solid #059669; border-radius: 0 12px 12px 0; margin: 0 0 24px 0;">
+    <tr>
+        <td style="padding: 20px 24px;">
+            <p style="color: #065f46; font-size: 13px; font-weight: 700; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                Resumen del prospecto
+            </p>
+            <p style="color: #064e3b; font-size: 18px; font-weight: 700; margin: 0 0 4px 0;">
+                {{ inquiry_full_name }}
+            </p>
+            <p style="color: #475569; font-size: 15px; margin: 0;">
+                Etapa: <strong style="color: #0f172a;">{{ inquiry_stage_display }}</strong>
+                <span style="color: #94a3b8;"> &middot; </span>
+                Presupuesto: <strong style="color: #0f172a;">{{ inquiry_budget_display }}</strong>
+            </p>
+        </td>
+    </tr>
+</table>
+
+<!-- Idea summary (the most important content) -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #fff7ed; border-left: 4px solid #f97316; border-radius: 0 12px 12px 0; margin-bottom: 24px;">
+    <tr>
+        <td style="padding: 22px 24px;">
+            <p style="color: #c2410c; font-size: 13px; font-weight: 700; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                La idea
+            </p>
+            <p style="color: #0f172a; font-size: 15px; line-height: 1.7; margin: 0; white-space: pre-line;">{{ inquiry_idea_summary }}</p>
+        </td>
+    </tr>
+</table>
+
+<!-- Full details -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8fafc; border-radius: 12px; margin-bottom: 24px;">
+    <tr>
+        <td style="padding: 22px 24px;">
+            <h2 style="color: #0f172a; font-size: 17px; font-weight: 600; margin: 0 0 14px 0;">
+                Detalles
+            </h2>
+            <table role="presentation" width="100%" cellpadding="5" cellspacing="0">
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; width: 180px; vertical-align: top;">Nombre:</td>
+                    <td style="color: #0f172a; font-size: 15px; font-weight: 600;">{{ inquiry_full_name }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; vertical-align: top;">Correo:</td>
+                    <td style="color: #0f172a; font-size: 15px;">
+                        <a href="mailto:{{ inquiry_email }}" style="color: #059669; text-decoration: none;">{{ inquiry_email }}</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; vertical-align: top;">Proyecto:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ inquiry_company }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; vertical-align: top;">Teléfono:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ inquiry_phone }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; vertical-align: top;">Etapa:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ inquiry_stage_display }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; vertical-align: top;">Presupuesto:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ inquiry_budget_display }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; vertical-align: top;">Plazo:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ inquiry_timeline_display }}</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<!-- Quick reply CTA -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 8px 0 24px 0;">
+            <a href="mailto:{{ inquiry_email }}?subject=Re%3A%20Tu%20propuesta%20de%20Prototipo%20con%20Equinox Finance" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);">
+                Responder a {{ inquiry_full_name }}
+            </a>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #64748b; font-size: 14px; line-height: 1.5; margin: 16px 0 0 0; text-align: center;">
+    Solicitud ID #{{ inquiry_id }} · Recibida {{ inquiry_created_at|date:"d/m/Y H:i" }}
+</p>
+{% endblock %}

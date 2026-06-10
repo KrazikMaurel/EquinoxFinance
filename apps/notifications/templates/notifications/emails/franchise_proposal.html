@@ -1,0 +1,84 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Tu propuesta personalizada de Equinox Finance{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0;">
+    Hola {{ first_name }},
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+    Gracias por tu inter&eacute;s en el <strong>Programa de Licencia Equinox Finance</strong>.
+    Hemos preparado una propuesta personalizada{% if organization %} para
+    <strong>{{ organization }}</strong>{% endif %} con base en los detalles que compartiste
+    con nosotros.
+</p>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
+    Encontrar&aacute;s adjunto a este correo el PDF con los detalles completos del proyecto:
+    alcance, cronograma estimado y t&eacute;rminos comerciales indicativos.
+</p>
+
+{% if custom_message %}
+<!-- Optional admin custom message (rendered as plain paragraphs) -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8fafc; border-left: 4px solid #059669; border-radius: 0 12px 12px 0; margin: 24px 0;">
+    <tr>
+        <td style="padding: 20px 24px;">
+            <p style="color: #065f46; font-size: 14px; font-weight: 700; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                Mensaje del equipo
+            </p>
+            <div style="color: #475569; font-size: 15px; line-height: 1.6; margin: 0; white-space: pre-line;">{{ custom_message }}</div>
+        </td>
+    </tr>
+</table>
+{% endif %}
+
+<!-- Proposal highlights card -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #064e3b 0%, #059669 100%); border-radius: 16px; margin: 24px 0;">
+    <tr>
+        <td style="padding: 28px 24px;">
+            <p style="color: #d1fae5; font-size: 13px; font-weight: 600; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                Resumen de tu propuesta
+            </p>
+            <p style="color: #ffffff; font-size: 18px; font-weight: 700; margin: 0 0 14px 0;">
+                {{ proposal_title }}
+            </p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="padding: 6px 0; color: #a7f3d0; font-size: 14px;">
+                        Plan recomendado:&nbsp;<strong style="color: #ffffff;">{{ recommended_plan }}</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0; color: #a7f3d0; font-size: 14px;">
+                        Cronograma estimado:&nbsp;<strong style="color: #ffffff;">{{ timeline_weeks }} semanas</strong>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 24px 0 16px 0;">
+    El siguiente paso es agendar una <strong>llamada de descubrimiento</strong> de 30 minutos
+    para afinar el alcance contigo, resolver tus dudas y confirmar los t&eacute;rminos
+    comerciales que mejor se ajusten a tu caso.
+</p>
+
+<!-- CTA Button -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 16px 0 24px 0;">
+            <a href="mailto:admin@equinoxfinance.mx?subject=Agendar%20llamada%20-%20{{ proposal_title|urlencode }}" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);">
+                Responder y agendar llamada &rarr;
+            </a>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #64748b; font-size: 14px; line-height: 1.5; margin: 24px 0 0 0; text-align: center;">
+    Si tienes preguntas o ajustes a la propuesta, simplemente responde a este correo o
+    escr&iacute;benos a
+    <a href="mailto:admin@equinoxfinance.mx" style="color: #059669; text-decoration: none;">admin@equinoxfinance.mx</a>.
+</p>
+{% endblock %}

@@ -1,0 +1,342 @@
+{% extends 'base.html' %}
+
+{% block title %}Gestionar Lecciones - {{ PROJECT_NAME }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <!-- Admin Header with Brand Gradient -->
+    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white relative overflow-hidden">
+        <!-- Background decorations -->
+        <div class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-10 w-64 h-64 bg-accent-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <div class="flex items-center gap-4 mb-2">
+                <div class="icon-glass w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/30">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold">Gestionar Lecciones</h1>
+                    <p class="text-brand-200">Administra el contenido del curso</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Admin Navigation -->
+    <div class="bg-white/80 backdrop-blur-lg border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex flex-wrap gap-1 sm:gap-2 py-3">
+                <a href="{% url 'administration:dashboard' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Dashboard</span>
+                </a>
+                <a href="{% url 'administration:lesson_list' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    Lecciones
+                </a>
+                <a href="{% url 'administration:user_list' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Usuarios</span>
+                </a>
+                <a href="{% url 'administration:analytics' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Analytics</span>
+                </a>
+                <a href="{% url 'administration:communication' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                    </svg>
+                    <span class="hidden sm:inline">Comunicación</span>
+                </a>
+                <a href="{% url 'administration:franchise_list' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                    </svg>
+                    <span class="hidden sm:inline">Solicitudes</span>
+                </a>
+
+            </nav>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Action Bar with summary stats + filter -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6 gap-4">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <button type="button" data-filter="all" class="lesson-filter-btn group inline-flex items-center gap-2 px-4 py-2 bg-brand-100 text-brand-700 rounded-full font-semibold text-base border border-brand-200 transition-all hover:scale-105 data-[active=true]:bg-gradient-to-r data-[active=true]:from-brand-600 data-[active=true]:to-brand-500 data-[active=true]:text-white data-[active=true]:border-transparent data-[active=true]:shadow-md data-[active=true]:shadow-brand-500/30" data-active="true">
+                    <span class="font-bold">{{ lessons|length }}</span>
+                    <span>Todas</span>
+                </button>
+                <button type="button" data-filter="published" class="lesson-filter-btn group inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full font-semibold text-base border border-emerald-200 transition-all hover:scale-105 data-[active=true]:bg-gradient-to-r data-[active=true]:from-emerald-600 data-[active=true]:to-emerald-500 data-[active=true]:text-white data-[active=true]:border-transparent data-[active=true]:shadow-md data-[active=true]:shadow-emerald-500/30">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+                    Publicadas
+                </button>
+                <button type="button" data-filter="draft" class="lesson-filter-btn group inline-flex items-center gap-2 px-4 py-2 bg-amber-50 text-amber-700 rounded-full font-semibold text-base border border-amber-200 transition-all hover:scale-105 data-[active=true]:bg-gradient-to-r data-[active=true]:from-amber-600 data-[active=true]:to-amber-500 data-[active=true]:text-white data-[active=true]:border-transparent data-[active=true]:shadow-md data-[active=true]:shadow-amber-500/30">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    Borradores
+                </button>
+                <button type="button" data-filter="archived" class="lesson-filter-btn group inline-flex items-center gap-2 px-4 py-2 bg-slate-100 text-slate-600 rounded-full font-semibold text-base border border-slate-200 transition-all hover:scale-105 data-[active=true]:bg-gradient-to-r data-[active=true]:from-slate-600 data-[active=true]:to-slate-500 data-[active=true]:text-white data-[active=true]:border-transparent data-[active=true]:shadow-md">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                    Archivadas
+                </button>
+            </div>
+            <a href="{% url 'administration:lesson_create' %}" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-accent-500 to-accent-600 text-white rounded-xl hover:from-accent-600 hover:to-accent-700 transition-all shadow-lg shadow-accent-500/30 font-semibold hover:scale-[1.02]">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                Nueva Lección
+            </a>
+        </div>
+
+        <!-- Lessons Table -->
+        <div class="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-200 overflow-hidden">
+            <!-- Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-gradient-to-r from-brand-50 via-slate-50 to-brand-50 border-b-2 border-brand-100">
+                        <tr>
+                            <th class="px-6 py-5 text-left text-base font-bold text-slate-700 uppercase tracking-wider">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+                                    Lección
+                                </span>
+                            </th>
+                            <th class="px-6 py-5 text-left text-base font-bold text-slate-700 uppercase tracking-wider">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h7"/></svg>
+                                    Título
+                                </span>
+                            </th>
+                            <th class="px-6 py-5 text-left text-base font-bold text-slate-700 uppercase tracking-wider">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                                    Tipo
+                                </span>
+                            </th>
+                            <th class="px-6 py-5 text-left text-base font-bold text-slate-700 uppercase tracking-wider">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    Estado
+                                </span>
+                            </th>
+                            <th class="px-6 py-5 text-left text-base font-bold text-slate-700 uppercase tracking-wider">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    Duración
+                                </span>
+                            </th>
+                            <th class="px-6 py-5 text-right text-base font-bold text-slate-700 uppercase tracking-wider">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-slate-100">
+                        {% for lesson in lessons %}
+                        <tr class="lesson-row hover:bg-brand-50/50 transition-colors {% if lesson.status == 'published' %}border-l-4 border-l-emerald-500{% elif lesson.status == 'draft' %}border-l-4 border-l-amber-400{% else %}border-l-4 border-l-slate-300{% endif %}" data-status="{{ lesson.status }}">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="icon-glass w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-500/20">
+                                    <span class="text-white font-bold text-base">{{ lesson.number }}</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 max-w-md">
+                                <div class="text-base font-bold text-slate-900 line-clamp-1" title="{{ lesson.title }}">{{ lesson.title }}</div>
+                                <div class="text-base text-slate-500 line-clamp-1 mt-0.5" title="{{ lesson.subtitle }}">{{ lesson.subtitle|truncatechars:60 }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1.5 inline-flex items-center gap-1.5 text-base leading-5 font-semibold rounded-lg
+                                    {% if lesson.lesson_type == 'video' %}bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-sm
+                                    {% elif lesson.lesson_type == 'text' %}bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-sm
+                                    {% elif lesson.lesson_type == 'quiz' %}bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-sm
+                                    {% else %}bg-gradient-to-r from-slate-400 to-slate-500 text-white shadow-sm{% endif %}">
+                                    {% if lesson.lesson_type == 'video' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    {% elif lesson.lesson_type == 'text' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    {% elif lesson.lesson_type == 'quiz' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    {% else %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                                    </svg>
+                                    {% endif %}
+                                    {{ lesson.get_lesson_type_display }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1.5 inline-flex items-center gap-1.5 text-base leading-5 font-semibold rounded-lg
+                                    {% if lesson.status == 'published' %}bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-sm
+                                    {% elif lesson.status == 'draft' %}bg-slate-100 text-slate-600
+                                    {% else %}bg-amber-100 text-amber-700{% endif %}">
+                                    {% if lesson.status == 'published' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    {% elif lesson.status == 'draft' %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
+                                    {% else %}
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                                    </svg>
+                                    {% endif %}
+                                    {{ lesson.get_status_display }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center gap-2 text-base text-slate-600">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    {{ lesson.estimated_duration }} min
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-base font-medium">
+                                <div class="flex items-center justify-end gap-2">
+                                    <a href="{% url 'administration:lesson_edit' lesson.pk %}" class="inline-flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-semibold rounded-lg transition-all shadow-md shadow-brand-500/30 hover:scale-[1.03]">
+                                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                        </svg>
+                                        Editar
+                                    </a>
+                                    <a href="{% url 'content:lesson_detail' lesson.slug %}" class="inline-flex items-center gap-1.5 px-3 py-2 text-slate-600 hover:text-white hover:bg-slate-600 rounded-lg transition-all border border-slate-200 hover:border-slate-600" target="_blank" rel="noopener" title="Abrir vista previa en nueva pestaña">
+                                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                        </svg>
+                                        Ver
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="px-6 py-12 text-center">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-4">
+                                        <svg class="w-10 h-10 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                        </svg>
+                                    </div>
+                                    <p class="text-slate-600 text-base mb-4">No hay lecciones creadas</p>
+                                    <a href="{% url 'administration:lesson_create' %}" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-accent-500 to-accent-600 text-white rounded-xl hover:from-accent-600 hover:to-accent-700 transition-all shadow-lg shadow-accent-500/30 font-semibold">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                        </svg>
+                                        Crear primera lección
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div class="md:hidden divide-y divide-slate-100">
+                {% for lesson in lessons %}
+                <div class="lesson-row p-4 hover:bg-brand-50/50 transition-colors {% if lesson.status == 'published' %}border-l-4 border-l-emerald-500{% elif lesson.status == 'draft' %}border-l-4 border-l-amber-400{% else %}border-l-4 border-l-slate-300{% endif %}" data-status="{{ lesson.status }}">
+                    <div class="flex items-start gap-4">
+                        <div class="icon-glass w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/20">
+                            <span class="text-white font-bold text-base">{{ lesson.number }}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                <span class="px-2 py-0.5 text-base font-semibold rounded-md
+                                    {% if lesson.status == 'published' %}bg-gradient-to-r from-emerald-500 to-emerald-600 text-white
+                                    {% else %}bg-slate-100 text-slate-600{% endif %}">
+                                    {{ lesson.get_status_display }}
+                                </span>
+                                <span class="px-2 py-0.5 text-base font-semibold rounded-md
+                                    {% if lesson.lesson_type == 'video' %}bg-purple-100 text-purple-700
+                                    {% elif lesson.lesson_type == 'text' %}bg-brand-100 text-brand-700
+                                    {% elif lesson.lesson_type == 'quiz' %}bg-amber-100 text-amber-700
+                                    {% else %}bg-slate-100 text-slate-600{% endif %}">
+                                    {{ lesson.get_lesson_type_display }}
+                                </span>
+                            </div>
+                            <h3 class="text-base font-semibold text-slate-900 mb-1">{{ lesson.title }}</h3>
+                            <p class="text-base text-slate-500 flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                {{ lesson.estimated_duration }} min
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-1 flex-shrink-0">
+                            <a href="{% url 'administration:lesson_edit' lesson.pk %}" class="w-10 h-10 flex items-center justify-center text-brand-600 hover:bg-brand-100 rounded-lg transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                            </a>
+                            <a href="{% url 'content:lesson_detail' lesson.slug %}" class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 rounded-lg transition-colors" target="_blank">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="p-12 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <p class="text-slate-500 text-base mb-4">No hay lecciones creadas</p>
+                    <a href="{% url 'administration:lesson_create' %}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-accent-500 to-accent-600 text-white rounded-xl hover:from-accent-600 hover:to-accent-700 transition-all shadow-md shadow-accent-500/30 font-semibold text-base">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        Crear primera lección
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Status filter (client-side, instant. no page reload)
+(function() {
+    var buttons = document.querySelectorAll('.lesson-filter-btn');
+    var rows = document.querySelectorAll('.lesson-row');
+
+    function applyFilter(status) {
+        rows.forEach(function(row) {
+            var rowStatus = row.getAttribute('data-status');
+            row.style.display = (status === 'all' || rowStatus === status) ? '' : 'none';
+        });
+        buttons.forEach(function(btn) {
+            btn.setAttribute('data-active', btn.getAttribute('data-filter') === status ? 'true' : 'false');
+        });
+    }
+
+    buttons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            applyFilter(btn.getAttribute('data-filter'));
+        });
+    });
+})();
+</script>
+{% endblock %}

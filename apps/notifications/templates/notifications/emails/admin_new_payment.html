@@ -1,0 +1,53 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Nuevo Pago Recibido - Equinox Finance{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0;">
+    &#9989; Nuevo pago recibido
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
+    Un nuevo usuario ha completado el pago del curso de Equinox Finance.
+</p>
+
+<!-- Payment details table -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f0fdf4; border-radius: 12px; margin-bottom: 24px;">
+    <tr>
+        <td style="padding: 24px;">
+            <h2 style="color: #166534; font-size: 18px; font-weight: 600; margin: 0 0 16px 0;">
+                Detalles del pago
+            </h2>
+            <table role="presentation" width="100%" cellpadding="4" cellspacing="0">
+                <tr>
+                    <td style="color: #64748b; font-size: 15px; width: 140px;">Estudiante:</td>
+                    <td style="color: #0f172a; font-size: 15px; font-weight: 600;">{{ user_name }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px;">Correo:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ user_email }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px;">Monto:</td>
+                    <td style="color: #0f172a; font-size: 15px; font-weight: 600;">{{ payment_amount }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b; font-size: 15px;">Fecha:</td>
+                    <td style="color: #0f172a; font-size: 15px;">{{ payment_date|date:"d/m/Y H:i" }}</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<!-- Admin link -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 8px 0 16px 0;">
+            <a href="{{ admin_url }}" style="display: inline-block; background: #059669; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; padding: 12px 32px; border-radius: 10px;">
+                Ver en panel de administraci&oacute;n
+            </a>
+        </td>
+    </tr>
+</table>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% comment %}
+v3.26: Reusable sticky admin navigation strip.
+
+Usage in any admin template:
+    {% include 'administration/_admin_nav.html' with active='franchise' %}
+
+Active values: dashboard, lessons, users, analytics, communication, franchise.
+Each tab is rendered with the canonical "ghost" pattern; the active one
+gets the brand-gradient pill (bg-gradient-to-r from-brand-600 to-brand-500).
+{% endcomment %}
+<div class="bg-white/80 backdrop-blur-lg border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex flex-wrap gap-1 sm:gap-2 py-3">
+            <a href="{% url 'administration:dashboard' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2{% if active == 'dashboard' %}.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30{% else %} text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                </svg>
+                <span class="{% if active != 'dashboard' %}hidden sm:inline{% endif %}">Dashboard</span>
+            </a>
+            <!-- v3.79: Marketing Studio (Gemini Marketing Engine). Active value: 'marketing'. -->
+            <a href="{% url 'marketing:studio' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2{% if active == 'marketing' %}.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30{% else %} text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all{% endif %}">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.456-2.456L14.25 6l1.035-.259a3.375 3.375 0 002.456-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+                </svg>
+                <span class="{% if active != 'marketing' %}hidden sm:inline{% endif %}">Marketing</span>
+            </a>
+            <a href="{% url 'administration:lesson_list' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2{% if active == 'lessons' %}.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30{% else %} text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                <span class="{% if active != 'lessons' %}hidden sm:inline{% endif %}">Lecciones</span>
+            </a>
+            <a href="{% url 'administration:user_list' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2{% if active == 'users' %}.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30{% else %} text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+                <span class="{% if active != 'users' %}hidden sm:inline{% endif %}">Usuarios</span>
+            </a>
+            <a href="{% url 'administration:analytics' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2{% if active == 'analytics' %}.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30{% else %} text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+                <span class="{% if active != 'analytics' %}hidden sm:inline{% endif %}">Analytics</span>
+            </a>
+            <a href="{% url 'administration:communication' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2{% if active == 'communication' %}.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30{% else %} text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all{% endif %}">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                </svg>
+                <span class="{% if active != 'communication' %}hidden sm:inline{% endif %}">Comunicación</span>
+            </a>
+            <a href="{% url 'administration:franchise_list' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2{% if active == 'franchise' %}.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30{% else %} text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all{% endif %}">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                </svg>
+                <span class="{% if active != 'franchise' %}hidden sm:inline{% endif %}">Licencias</span>
+            </a>
+            <!-- v3.53: MVP-build leads tab. Active value: 'mvp'. -->
+            <a href="{% url 'administration:mvp_list' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2{% if active == 'mvp' %}.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30{% else %} text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all{% endif %}">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                </svg>
+                <span class="{% if active != 'mvp' %}hidden sm:inline{% endif %}">Prototipos</span>
+            </a>
+            <!-- v3.53: Contact / feedback messages tab. Active value: 'contact'. -->
+            <a href="{% url 'administration:contact_list' %}" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2{% if active == 'contact' %}.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-md shadow-brand-500/30{% else %} text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all{% endif %}">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                </svg>
+                <span class="{% if active != 'contact' %}hidden sm:inline{% endif %}">Mensajes</span>
+            </a>
+        </nav>
+    </div>
+</div>

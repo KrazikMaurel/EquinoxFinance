@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Pago Cancelado · Equinox Finance{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Subtle pulsing glow for the recovery CTA, draws the eye without being aggressive. */
+    @keyframes recoveryGlow {
+        0%, 100% { box-shadow: 0 12px 30px -8px rgba(249, 115, 22, 0.45); }
+        50%      { box-shadow: 0 18px 40px -8px rgba(249, 115, 22, 0.65); }
+    }
+    .recovery-cta {
+        animation: recoveryGlow 2.4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .recovery-cta { animation: none; }
+    }
+    /* Slow drift for the hero medallion's outer ring */
+    @keyframes slowSpin {
+        to { transform: rotate(360deg); }
+    }
+    .hero-ring {
+        animation: slowSpin 24s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .hero-ring { animation: none; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <!-- Hero (per design_rules.md §3 dark hero pattern, amber-themed for warning state) -->
+    <div class="bg-gradient-to-br from-slate-900 via-amber-900 to-slate-900 pt-8 sm:pt-12 pb-24 sm:pb-28 relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full pointer-events-none">
+            <div class="absolute top-10 left-10 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-20 right-10 w-56 h-56 bg-orange-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-10 left-1/3 w-96 h-96 bg-amber-600/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Centered medallion: outer rotating ring + inner pause/X icon. -->
+            <div class="relative inline-flex items-center justify-center mb-6">
+                <span aria-hidden="true" class="absolute inset-0 -m-3 sm:-m-4 hero-ring">
+                    <svg class="w-full h-full text-amber-300/40" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 6"/>
+                    </svg>
+                </span>
+                <span aria-hidden="true" class="absolute inset-0 -m-1 rounded-full border-2 border-amber-400/30"></span>
+                <div class="icon-glass relative w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 rounded-full flex items-center justify-center shadow-2xl shadow-amber-500/40">
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 9.75v-1.5A2.25 2.25 0 0013.5 6h-3a2.25 2.25 0 00-2.25 2.25v1.5m-3 0h12.75c.621 0 1.125.504 1.125 1.125v8.25c0 .621-.504 1.125-1.125 1.125H5.25a1.125 1.125 0 01-1.125-1.125v-8.25c0-.621.504-1.125 1.125-1.125z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-amber-200 text-base font-bold px-4 py-1.5 rounded-full mb-4 border border-white/20">
+                <span class="w-2 h-2 bg-amber-300 rounded-full animate-pulse" aria-hidden="true"></span>
+                Pago cancelado
+            </span>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
+                Tu tarjeta no fue
+                <span class="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">cargada.</span>
+            </h1>
+            <p class="text-amber-100 font-medium mt-3 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+                Saliste antes de completar el pago. Nada se cobró y <strong class="text-white">tu lugar sigue disponible</strong> cuando estés list@ para volver.
+            </p>
+        </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-10 pb-12 sm:pb-16">
+
+        <!-- Recovery card: primary conversion-recovery surface.
+             Pricing block matches the v3.06 hero used on checkout + profile. -->
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden mb-6">
+            <div class="bg-gradient-to-br from-brand-700 via-brand-800 to-indigo-900 text-white p-6 sm:p-8 relative overflow-hidden">
+                <div aria-hidden="true" class="absolute inset-0 opacity-10 pointer-events-none">
+                    <div class="absolute -top-6 -right-6 w-40 h-40 border border-white/30 rounded-full"></div>
+                    <div class="absolute -bottom-6 -left-6 w-28 h-28 border border-white/20 rounded-full"></div>
+                    <div class="absolute top-1/2 right-1/3 w-16 h-16 border border-white/10 rounded-full"></div>
+                </div>
+                <div class="relative text-center">
+                    <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm text-white text-base font-bold px-4 py-1.5 rounded-full mb-4 border border-white/30">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        Tu lugar sigue disponible
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-2">Equinox Finance · Acceso completo</h2>
+                    <p class="text-brand-200 text-base sm:text-lg leading-relaxed mb-6 max-w-md mx-auto">Pago único · Acceso de por vida · Sin pagos recurrentes</p>
+
+                    <!-- HERO PRICE BLOCK (canonical v3.06 markup) -->
+                    <div class="flex flex-col items-center">
+                        <div class="flex items-center justify-center gap-3 mb-2 flex-wrap">
+                            <p class="text-white/60 text-lg sm:text-xl line-through font-medium">$1,200 MXN</p>
+                            <span class="inline-flex items-center gap-1 bg-white/15 backdrop-blur-sm text-emerald-300 text-base font-bold px-3 py-1 rounded-full border border-white/20">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                                </svg>
+                                Ahorras $1,001
+                            </span>
+                        </div>
+                        <div class="flex items-baseline justify-center gap-2 leading-none">
+                            <span class="text-6xl sm:text-7xl md:text-8xl font-extrabold text-white tracking-tight" style="text-shadow: 0 4px 20px rgba(0,0,0,0.25);">$599</span>
+                            <span class="text-2xl sm:text-3xl text-white/80 font-bold">MXN</span>
+                        </div>
+                        <p class="text-brand-200 text-base sm:text-lg mt-3 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                            </svg>
+                            Garantía de 7 días incluida
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick benefit recap -->
+            <div class="p-5 sm:p-7">
+                <ul class="space-y-2.5 mb-6">
+                    <li class="flex items-start gap-3 text-base sm:text-lg text-slate-700">
+                        <div class="icon-glass w-7 h-7 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm shadow-green-500/30">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span>10 lecciones del curso + Certificado descargable</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-base sm:text-lg text-slate-700">
+                        <div class="icon-glass w-7 h-7 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm shadow-green-500/30">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span>Trabajo profesional + Herramientas reales</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-base sm:text-lg text-slate-700">
+                        <div class="icon-glass w-7 h-7 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm shadow-green-500/30">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span>Asistente de IA 24/7 + Garantía de 7 días</span>
+                    </li>
+                </ul>
+
+                <!-- CTAs: primary "try again" pulsing-glow + secondary "go home" -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="{% url 'payments:checkout' %}" class="recovery-cta group flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white py-4 px-4 rounded-xl font-bold text-base sm:text-lg transition-all hover:scale-[1.02]">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>Intentar de nuevo</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+                    <a href="{% url 'landing:index' %}" class="group flex-1 inline-flex items-center justify-center gap-2 bg-white border-2 border-slate-200 hover:border-brand-300 hover:bg-slate-50 text-slate-700 py-4 px-4 rounded-xl font-semibold text-base sm:text-lg transition-all">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span>Volver al inicio</span>
+                    </a>
+                </div>
+                <p class="text-center text-base text-slate-500 mt-3 flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Garantía de 7 días, devolución sin preguntas.
+                </p>
+            </div>
+        </div>
+
+        <!-- Common reasons trio: lowers anxiety by acknowledging why people cancel + giving each one a reassurance line. -->
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-7 mb-6">
+            <div class="text-center mb-5 sm:mb-6">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">¿Qué te detuvo?</h3>
+                <p class="text-slate-500 text-base">Pasa más seguido de lo que crees. Aquí estamos para ayudarte:</p>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3 sm:gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 hover:border-brand-200 hover:bg-white hover:shadow-md transition-all">
+                    <div class="icon-glass w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center mb-3 shadow-md shadow-brand-500/30">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+                        </svg>
+                    </div>
+                    <p class="font-bold text-slate-900 text-base leading-tight">Problema con la tarjeta</p>
+                    <p class="text-slate-600 text-base mt-1 leading-snug">Vuelve a intentar o usa otro método de pago.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 hover:border-purple-200 hover:bg-white hover:shadow-md transition-all">
+                    <div class="icon-glass w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-3 shadow-md shadow-purple-500/30">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/>
+                        </svg>
+                    </div>
+                    <p class="font-bold text-slate-900 text-base leading-tight">Tienes dudas del curso</p>
+                    <p class="text-slate-600 text-base mt-1 leading-snug">Escríbenos y te respondemos en menos de 24 horas.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 hover:border-emerald-200 hover:bg-white hover:shadow-md transition-all">
+                    <div class="icon-glass w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center mb-3 shadow-md shadow-emerald-500/30">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <p class="font-bold text-slate-900 text-base leading-tight">Quieres pensarlo</p>
+                    <p class="text-slate-600 text-base mt-1 leading-snug">Sin prisa. El precio se mantiene cuando regreses.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help section -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-4">
+                <div class="icon-glass w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 9v.906a2.25 2.25 0 01-1.183 1.981l-6.478 3.488M2.25 9v.906a2.25 2.25 0 001.183 1.981l6.478 3.488m8.839 2.51l-4.66-2.51m0 0l-1.023-.55a2.25 2.25 0 00-2.134 0l-1.022.55m0 0l-4.661 2.51m16.5 1.615a2.25 2.25 0 01-1.183 1.98l-6.478 3.489a2.25 2.25 0 01-2.134 0L3.432 19.67a2.25 2.25 0 01-1.183-1.98V8.844a2.25 2.25 0 011.183-1.98l6.478-3.488a2.25 2.25 0 012.134 0l6.478 3.489a2.25 2.25 0 011.183 1.98v8.844z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="font-semibold text-slate-900 text-base sm:text-lg">¿Necesitas que te resolvamos algo?</p>
+                    <p class="text-slate-600 text-base mt-1 leading-relaxed">
+                        Escríbenos a <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 hover:text-brand-700 font-semibold underline hover:no-underline">admin@equinoxfinance.mx</a> con tu duda concreta. Te respondemos personalmente en menos de 24 horas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

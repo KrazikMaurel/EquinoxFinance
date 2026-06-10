@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Página No Encontrada{% endblock %}
+
+{% block content %}
+<div class="min-h-[60vh] flex items-center justify-center">
+    <div class="text-center px-4">
+        <h1 class="text-9xl font-bold text-brand-600">404</h1>
+        <h2 class="text-3xl font-bold text-slate-900 mt-4">Página No Encontrada</h2>
+        <p class="text-slate-600 mt-2 max-w-md mx-auto">
+            Lo sentimos, la página que buscas no existe o ha sido movida.
+        </p>
+        <div class="mt-8">
+            <a href="{% url 'landing:index' %}" class="bg-brand-600 hover:bg-brand-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                Volver al Inicio
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

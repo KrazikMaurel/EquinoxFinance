@@ -1,0 +1,587 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Equinox Finance{% endblock %} | {{ PROJECT_NAME }}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/logo-mark.svg' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/logo-mark.svg' %}">
+
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        accent: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom styles -->
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #064e3b 0%, #10b981 100%);
+        }
+        .card-hover {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        /* Session timeout warning animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+        /* Site-wide icon polish - see design_rules.md sections 13.5 and 12.13 */
+        /* Inset highlight for saturated gradient icon containers */
+        .icon-glass {
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.25),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+        }
+        /* Springy icon delight on stat-card / feature-card hover */
+        .stat-card .icon-glass,
+        .feature-card .icon-glass {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .stat-card:hover .icon-glass,
+        .feature-card:hover .icon-glass {
+            transform: rotate(-4deg) scale(1.08);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .stat-card:hover .icon-glass,
+            .feature-card:hover .icon-glass {
+                transform: none;
+            }
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+    <!-- Navigation - Enhanced -->
+    <nav class="bg-slate-900/95 backdrop-blur-md shadow-lg border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo (v3.12: slightly smaller on mobile to balance the larger hamburger) -->
+                <div class="flex items-center">
+                    <a href="{% url 'landing:index' %}" class="flex items-center group" aria-label="Equinox Finance">
+                        <img src="{% static 'images/logo-primary.svg' %}" alt="Equinox Finance" class="h-9 sm:h-10 w-auto group-hover:scale-105 transition-transform">
+                    </a>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center gap-1">
+                    {% if user.is_authenticated %}
+                        {% if can_access_content %}
+                            <a href="{% url 'content:dashboard' %}" class="text-slate-300 hover:text-white hover:bg-white/10 px-4 py-2 rounded-lg font-medium text-base transition-all">
+                                Mi Curso
+                            </a>
+                        {% endif %}
+                        {% if user_is_admin or user.is_superuser or user.is_staff %}
+                            <a href="{% url 'administration:dashboard' %}" class="text-slate-300 hover:text-white hover:bg-white/10 px-4 py-2 rounded-lg font-medium text-base transition-all">
+                                Admin
+                            </a>
+                        {% endif %}
+                        <div class="relative ml-2" id="user-dropdown-container">
+                            <button id="user-dropdown-btn" class="flex items-center gap-2 text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-white/10 transition-all">
+                                <span class="w-9 h-9 bg-gradient-to-br from-accent-500 to-accent-600 rounded-full flex items-center justify-center shadow-sm">
+                                    <span class="text-white font-semibold text-base">{{ user.first_name|slice:":1"|upper }}</span>
+                                </span>
+                                <span class="font-medium text-white">{{ user.first_name }}</span>
+                                <svg id="dropdown-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="user-dropdown-menu" class="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl py-2 opacity-0 invisible transform -translate-y-2 transition-all duration-200 border border-slate-100 z-50">
+                                <div class="px-4 py-3 border-b border-slate-100">
+                                    <p class="text-base font-semibold text-slate-900 truncate">{{ user.first_name }} {{ user.last_name }}</p>
+                                    <p class="text-sm text-slate-500 truncate" title="{{ user.email }}">{{ user.email }}</p>
+                                </div>
+                                <a href="{% url 'accounts:profile' %}" class="flex items-center gap-3 px-4 py-2.5 text-slate-700 hover:bg-slate-50 transition-colors">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                    </svg>
+                                    Mi Perfil
+                                </a>
+                                <hr class="my-2 border-slate-100">
+                                <form method="post" action="{% url 'accounts:logout' %}" class="m-0">
+                                    {% csrf_token %}
+                                    <button type="submit" class="flex items-center gap-3 w-full text-left px-4 py-2.5 text-red-600 hover:bg-red-50 transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                        </svg>
+                                        Cerrar Sesión
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}" class="text-slate-300 hover:text-white hover:bg-white/10 px-4 py-2 rounded-lg font-medium text-base transition-all">
+                            Iniciar Sesión
+                        </a>
+                        <a href="{% url 'accounts:register' %}" class="bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-5 py-2.5 rounded-xl font-semibold text-base transition-all shadow-md shadow-accent-500/30 hover:shadow-lg hover:shadow-accent-500/40 hover:scale-[1.02] ml-2">
+                            Regístrate
+                        </a>
+                    {% endif %}
+                </div>
+
+                <!-- Mobile menu button (v3.12: larger touch target + bigger icon for better visibility) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="w-12 h-12 flex items-center justify-center text-white hover:text-white rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/20 transition-all" aria-label="Abrir menú">
+                        <svg id="hamburger-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu - Enhanced -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-white/10">
+            <div class="px-4 py-4 space-y-2">
+                {% if user.is_authenticated %}
+                    <div class="flex items-center gap-3 px-3 py-3 mb-2 bg-white/5 rounded-lg border border-white/10">
+                        <span class="w-10 h-10 bg-gradient-to-br from-accent-500 to-accent-600 rounded-full flex items-center justify-center shadow-sm flex-shrink-0">
+                            <span class="text-white font-semibold">{{ user.first_name|slice:":1"|upper }}</span>
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="font-semibold text-white text-base truncate">{{ user.first_name }}</p>
+                            <p class="text-sm text-slate-400 truncate">{{ user.email }}</p>
+                        </div>
+                    </div>
+                    {% if can_access_content %}
+                        <a href="{% url 'content:dashboard' %}" class="flex items-center gap-3 px-3 py-3 text-slate-300 hover:bg-white/10 hover:text-white rounded-lg transition-colors">
+                            <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                            Mi Curso
+                        </a>
+                    {% endif %}
+                    {% if user_is_admin or user.is_superuser or user.is_staff %}
+                        <a href="{% url 'administration:dashboard' %}" class="flex items-center gap-3 px-3 py-3 text-slate-300 hover:bg-white/10 hover:text-white rounded-lg transition-colors">
+                            <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Panel de Admin
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'accounts:profile' %}" class="flex items-center gap-3 px-3 py-3 text-slate-300 hover:bg-white/10 hover:text-white rounded-lg transition-colors">
+                        <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                        Mi Perfil
+                    </a>
+                    <hr class="my-2 border-white/10">
+                    <form method="post" action="{% url 'accounts:logout' %}" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="flex items-center gap-3 w-full px-3 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                            </svg>
+                            Cerrar Sesión
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="flex items-center gap-3 px-3 py-3 text-slate-300 hover:bg-white/10 hover:text-white rounded-lg transition-colors">
+                        <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                        </svg>
+                        Iniciar Sesión
+                    </a>
+                    <a href="{% url 'accounts:register' %}" class="block bg-gradient-to-r from-accent-500 to-accent-600 text-white text-center py-3 rounded-lg font-semibold shadow-md shadow-accent-500/30">
+                        Regístrate
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages (Toast notifications) -->
+    {% if messages %}
+    <div class="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-sm px-4">
+        {% for message in messages %}
+        <div class="message-toast mb-2 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border backdrop-blur-sm {% if message.tags == 'error' %}bg-red-50/95 text-red-700 border-red-200{% elif message.tags == 'success' %}bg-green-50/95 text-green-700 border-green-200{% elif message.tags == 'warning' %}bg-yellow-50/95 text-yellow-700 border-yellow-200{% else %}bg-white/95 text-slate-700 border-slate-200{% endif %}">
+            {% if message.tags == 'error' %}
+            <svg class="w-5 h-5 flex-shrink-0 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            {% elif message.tags == 'success' %}
+            <svg class="w-5 h-5 flex-shrink-0 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            {% elif message.tags == 'warning' %}
+            <svg class="w-5 h-5 flex-shrink-0 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            {% else %}
+            <svg class="w-5 h-5 flex-shrink-0 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            {% endif %}
+            <span class="text-base font-medium flex-1">{{ message }}</span>
+            <button onclick="this.parentElement.remove()" class="flex-shrink-0 p-1 rounded-lg hover:bg-black/5 transition-colors">
+                <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    <script>
+        // Auto-dismiss messages after 4 seconds
+        setTimeout(function() {
+            document.querySelectorAll('.message-toast').forEach(function(el) {
+                el.style.transition = 'opacity 0.3s, transform 0.3s';
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-10px)';
+                setTimeout(function() { el.remove(); }, 300);
+            });
+        }, 4000);
+    </script>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer (per §17.3) -->
+    <footer class="bg-slate-900 text-slate-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-10 mb-8">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <img src="{% static 'images/logo-primary.svg' %}" alt="Equinox Finance" class="h-11 sm:h-12 w-auto">
+                    </div>
+                    <p class="text-slate-300 max-w-md leading-relaxed text-base">
+                        <strong class="text-white">Domina tus finanzas con Inteligencia Artificial.</strong>
+                        Aprende a estructurar, automatizar y analizar tus números con IA, y construye tu propio tablero financiero, sin experiencia técnica previa.
+                    </p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-white text-base uppercase tracking-wide">Recursos</h4>
+                    <ul class="space-y-3 text-slate-400 text-base">
+                        <li>
+                            <a href="{% url 'landing:faq' %}" class="flex items-center gap-2.5 hover:text-accent-400 transition-colors group">
+                                <svg class="w-4 h-4 text-slate-500 group-hover:text-accent-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                                </svg>
+                                Preguntas frecuentes
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'landing:privacy' %}" class="flex items-center gap-2.5 hover:text-accent-400 transition-colors group">
+                                <svg class="w-4 h-4 text-slate-500 group-hover:text-accent-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                                </svg>
+                                Aviso de privacidad
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'landing:terms' %}" class="flex items-center gap-2.5 hover:text-accent-400 transition-colors group">
+                                <svg class="w-4 h-4 text-slate-500 group-hover:text-accent-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"/>
+                                </svg>
+                                Términos y condiciones
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Social -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-white text-base uppercase tracking-wide">Contacto</h4>
+                    <ul class="space-y-3 text-slate-400 text-base">
+                        <li>
+                            <a href="mailto:admin@equinoxfinance.mx" class="flex items-center gap-2.5 hover:text-accent-400 transition-colors group">
+                                <svg class="w-4 h-4 text-slate-500 group-hover:text-accent-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                admin@equinoxfinance.mx
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- Social Links -->
+                    <h4 class="font-semibold mb-3 mt-6 text-white text-base uppercase tracking-wide">Síguenos</h4>
+                    <div class="flex items-center gap-3">
+                        <!-- Instagram -->
+                        <a href="https://instagram.com/equinoxfinance.mx" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center border border-white/10 hover:bg-white/10 hover:border-accent-500/50 hover:scale-105 transition-all group" aria-label="Instagram">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-accent-400 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                            </svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://linkedin.com/company/equinoxfinance" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center border border-white/10 hover:bg-white/10 hover:border-accent-500/50 hover:scale-105 transition-all group" aria-label="LinkedIn">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-accent-400 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="https://tiktok.com/@equinoxfinance.mx" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center border border-white/10 hover:bg-white/10 hover:border-accent-500/50 hover:scale-105 transition-all group" aria-label="TikTok">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-accent-400 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-700 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+                    <p class="text-slate-400 text-base">&copy; 2026 Equinox Finance. Todos los derechos reservados.</p>
+                    {% if PROJECT_VERSION %}
+                    {# v3.74: project version chip per bugs.md #2. Inline next to the copyright so the operator can confirm the live deploy at a glance. #}
+                    <span class="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-700 text-slate-400 text-base font-mono px-2.5 py-0.5 rounded-full" title="Versión actual del proyecto">
+                        <svg class="w-3.5 h-3.5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992.005.085.005.17 0 .255-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.5 6.5 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.5 6.5 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.991-.005-.085-.005-.17 0-.255.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        v{{ PROJECT_VERSION }}
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="flex items-center gap-2 text-slate-400 text-base">
+                    <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <strong class="text-white">Pagos seguros con Stripe</strong>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile menu toggle script -->
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            var hamburger = document.getElementById('hamburger-icon');
+            var close = document.getElementById('close-icon');
+            menu.classList.toggle('hidden');
+            if (hamburger && close) {
+                hamburger.classList.toggle('hidden');
+                close.classList.toggle('hidden');
+            }
+        });
+
+        // User dropdown with delay - prevents dropdown from closing too quickly
+        (function() {
+            var container = document.getElementById('user-dropdown-container');
+            var btn = document.getElementById('user-dropdown-btn');
+            var menu = document.getElementById('user-dropdown-menu');
+            var arrow = document.getElementById('dropdown-arrow');
+
+            if (!container || !btn || !menu) return;
+
+            var closeTimeout = null;
+            var isOpen = false;
+
+            function openDropdown() {
+                if (closeTimeout) {
+                    clearTimeout(closeTimeout);
+                    closeTimeout = null;
+                }
+                isOpen = true;
+                menu.classList.remove('opacity-0', 'invisible', '-translate-y-2');
+                menu.classList.add('opacity-100', 'visible', 'translate-y-0');
+                if (arrow) arrow.classList.add('rotate-180');
+            }
+
+            function closeDropdown() {
+                closeTimeout = setTimeout(function() {
+                    isOpen = false;
+                    menu.classList.add('opacity-0', 'invisible', '-translate-y-2');
+                    menu.classList.remove('opacity-100', 'visible', 'translate-y-0');
+                    if (arrow) arrow.classList.remove('rotate-180');
+                }, 150); // 150ms delay before closing
+            }
+
+            // Toggle on click
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (isOpen) {
+                    if (closeTimeout) clearTimeout(closeTimeout);
+                    closeTimeout = null;
+                    isOpen = false;
+                    menu.classList.add('opacity-0', 'invisible', '-translate-y-2');
+                    menu.classList.remove('opacity-100', 'visible', 'translate-y-0');
+                    if (arrow) arrow.classList.remove('rotate-180');
+                } else {
+                    openDropdown();
+                }
+            });
+
+            // Keep open on hover
+            container.addEventListener('mouseenter', openDropdown);
+            container.addEventListener('mouseleave', closeDropdown);
+
+            // Keep open when hovering menu
+            menu.addEventListener('mouseenter', function() {
+                if (closeTimeout) {
+                    clearTimeout(closeTimeout);
+                    closeTimeout = null;
+                }
+            });
+
+            // Close when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!container.contains(e.target) && isOpen) {
+                    if (closeTimeout) clearTimeout(closeTimeout);
+                    closeTimeout = null;
+                    isOpen = false;
+                    menu.classList.add('opacity-0', 'invisible', '-translate-y-2');
+                    menu.classList.remove('opacity-100', 'visible', 'translate-y-0');
+                    if (arrow) arrow.classList.remove('rotate-180');
+                }
+            });
+        })();
+    </script>
+
+    {% if user.is_authenticated %}
+    <!-- Hidden form for inactivity logout (POST method required by Django) -->
+    <form id="inactivity-logout-form" method="POST" action="{% url 'accounts:logout' %}" style="display: none;">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'accounts:login' %}?reason=inactivity">
+    </form>
+
+    <!-- Session Inactivity Timeout (15 minutes) -->
+    <script>
+        (function() {
+            const INACTIVITY_TIMEOUT = 15 * 60 * 1000; // 15 minutes in milliseconds
+            const WARNING_TIME = 60 * 1000; // Show warning 1 minute before logout
+            let inactivityTimer;
+            let warningTimer;
+            let warningModal = null;
+
+            function performLogout() {
+                // Submit the hidden form to logout via POST
+                const form = document.getElementById('inactivity-logout-form');
+                if (form) {
+                    form.submit();
+                } else {
+                    // Fallback: redirect to home if form not found
+                    window.location.href = "{% url 'landing:index' %}";
+                }
+            }
+
+            function resetTimer() {
+                clearTimeout(inactivityTimer);
+                clearTimeout(warningTimer);
+                hideWarning();
+
+                // Show warning 1 minute before auto-logout
+                warningTimer = setTimeout(showWarning, INACTIVITY_TIMEOUT - WARNING_TIME);
+
+                // Auto-logout after inactivity
+                inactivityTimer = setTimeout(performLogout, INACTIVITY_TIMEOUT);
+            }
+
+            function showWarning() {
+                if (warningModal) return;
+
+                warningModal = document.createElement('div');
+                warningModal.id = 'inactivity-warning';
+                warningModal.innerHTML = `
+                    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
+                        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">Sesión por expirar</h3>
+                                <p class="text-slate-600 mb-6">Tu sesión se cerrará en <span id="countdown" class="font-bold text-amber-600">60</span> segundos por inactividad.</p>
+                                <button onclick="window.sessionActivityHandler.keepActive()" class="w-full bg-brand-600 hover:bg-brand-700 text-white py-3 px-6 rounded-xl font-semibold transition-all">
+                                    Continuar conectado
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(warningModal);
+
+                // Start countdown
+                let seconds = 60;
+                const countdownEl = document.getElementById('countdown');
+                const countdownInterval = setInterval(function() {
+                    seconds--;
+                    if (countdownEl) countdownEl.textContent = seconds;
+                    if (seconds <= 0) clearInterval(countdownInterval);
+                }, 1000);
+
+                warningModal.countdownInterval = countdownInterval;
+            }
+
+            function hideWarning() {
+                if (warningModal) {
+                    if (warningModal.countdownInterval) clearInterval(warningModal.countdownInterval);
+                    warningModal.remove();
+                    warningModal = null;
+                }
+            }
+
+            // Expose function to window for button click
+            window.sessionActivityHandler = {
+                keepActive: function() {
+                    resetTimer();
+                }
+            };
+
+            // Track user activity
+            ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'].forEach(function(event) {
+                document.addEventListener(event, resetTimer, { passive: true });
+            });
+
+            // Initial timer start
+            resetTimer();
+        })();
+    </script>
+    {% endif %}
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

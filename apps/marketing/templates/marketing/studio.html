@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block title %}Estudio de Marketing · Administración · Equinox Finance{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <!-- Hero -->
+    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-10 w-64 h-64 bg-accent-500/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <div class="flex items-center gap-4 mb-2">
+                <div class="icon-glass w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/30">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.456-2.456L14.25 6l1.035-.259a3.375 3.375 0 002.456-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold">Estudio de Marketing</h1>
+                    <p class="text-brand-200 text-base sm:text-lg">Crea contenido listo para publicar con IA. Desde tu celular o tu escritorio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'administration/_admin_nav.html' with active='marketing' %}
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        {% include 'marketing/_studio_nav.html' with studio_active='content' %}
+
+        <!-- How it works -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6 mb-6">
+            <h2 class="text-lg font-bold text-slate-900 mb-3">Cómo funciona</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="flex items-start gap-3">
+                    <div class="icon-glass w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30"><span class="text-white font-bold text-base">1</span></div>
+                    <p class="text-base text-slate-600">Escribe tu idea y elige formato, objetivo y tono.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="icon-glass w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30"><span class="text-white font-bold text-base">2</span></div>
+                    <p class="text-base text-slate-600">La IA crea la pieza lista para publicar.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="icon-glass w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30"><span class="text-white font-bold text-base">3</span></div>
+                    <p class="text-base text-slate-600">Copia cada bloque y publícalo, o regenera variaciones.</p>
+                </div>
+            </div>
+        </div>
+
+        {% if messages %}
+        <div class="space-y-2 mb-6">
+            {% for message in messages %}
+            <div class="rounded-xl px-4 py-3 text-base font-medium border
+                {% if message.tags == 'success' %}bg-green-50 border-green-200 text-green-900
+                {% elif message.tags == 'warning' %}bg-amber-50 border-amber-200 text-amber-900
+                {% elif message.tags == 'error' %}bg-red-50 border-red-200 text-red-900
+                {% else %}bg-blue-50 border-blue-200 text-blue-900{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Budget strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+                <p class="text-base text-slate-500 font-medium">Generaciones hoy</p>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">{{ budget.generations_today }}<span class="text-base text-slate-400 font-medium">/{{ budget.generation_limit }}</span></p>
+                <p class="text-base text-slate-400 mt-0.5">{{ budget.generations_remaining }} disponibles</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+                <p class="text-base text-slate-500 font-medium">Tokens hoy</p>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">{{ budget.tokens_today }}</p>
+                <p class="text-base text-slate-400 mt-0.5">presupuesto: {{ budget.token_budget }}</p>
+            </div>
+            <a href="{% url 'marketing:asset_list' %}" class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 hover:border-brand-300 hover:shadow-md transition-all flex flex-col justify-center">
+                <p class="text-base text-slate-500 font-medium">Biblioteca</p>
+                <p class="text-2xl sm:text-3xl font-bold text-brand-600 mt-1 inline-flex items-center gap-2">
+                    Ver
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                    </svg>
+                </p>
+                <p class="text-base text-slate-400 mt-0.5">historial de piezas</p>
+            </a>
+        </div>
+
+        {% if not config.is_enabled %}
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+            <p class="text-amber-900 text-base md:text-lg leading-relaxed">
+                <strong>Estudio deshabilitado.</strong> Actívalo en la configuración del Estudio de Marketing para generar contenido.
+            </p>
+        </div>
+        {% endif %}
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Generator form -->
+            <form method="post" action="{% url 'marketing:generate' %}" class="lg:col-span-2 bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7 space-y-5">
+                {% csrf_token %}
+
+                <div>
+                    <label for="topic" class="block text-base font-bold text-slate-900 mb-2">Tu idea o tema</label>
+                    <textarea id="topic" name="topic" rows="3" required
+                        placeholder="Ej: cómo una contadora automatiza sus facturas con IA en una tarde"
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 resize-none text-base"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="asset_type" class="block text-base font-bold text-slate-900 mb-2">Formato</label>
+                        <select id="asset_type" name="asset_type" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-base bg-white">
+                            {% for value, label in asset_types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="goal" class="block text-base font-bold text-slate-900 mb-2">Objetivo</label>
+                        <select id="goal" name="goal" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-base bg-white">
+                            {% for value, label in goals %}<option value="{{ value }}"{% if value == 'trial_signup' %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="business_line" class="block text-base font-bold text-slate-900 mb-2">Línea de negocio</label>
+                        <select id="business_line" name="business_line" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-base bg-white">
+                            {% for value, label in business_lines %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="tone" class="block text-base font-bold text-slate-900 mb-2">Tono</label>
+                        <select id="tone" name="tone" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-base bg-white">
+                            {% for value, label in tones %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="content_pillar" class="block text-base font-bold text-slate-900 mb-2">Pilar de contenido <span class="text-slate-400 font-normal">(opcional)</span></label>
+                    <select id="content_pillar" name="content_pillar" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-base bg-white">
+                        <option value="">Sin pilar específico</option>
+                        {% for value, label in content_pillars %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="extra_instructions" class="block text-base font-bold text-slate-900 mb-2">Instrucciones adicionales <span class="text-slate-400 font-normal">(opcional)</span></label>
+                    <textarea id="extra_instructions" name="extra_instructions" rows="2"
+                        placeholder="Ej: que sea muy corto, menciona el precio, enfócate en dueños de negocio"
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 resize-none text-base"></textarea>
+                </div>
+
+                <button type="submit" {% if not config.is_enabled or budget.generation_limit_reached or budget.token_budget_reached %}disabled{% endif %}
+                    class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 disabled:from-slate-300 disabled:to-slate-300 disabled:cursor-not-allowed text-white font-bold text-lg rounded-xl shadow-lg shadow-brand-500/30 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                    </svg>
+                    Generar contenido
+                </button>
+            </form>
+
+            <!-- Recent assets -->
+            <aside class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+                <h2 class="text-lg font-bold text-slate-900 mb-4">Piezas recientes</h2>
+                {% if recent_assets %}
+                <ul class="space-y-3">
+                    {% for asset in recent_assets %}
+                    <li>
+                        <a href="{% url 'marketing:asset_detail' pk=asset.pk %}" class="block p-3 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50 transition-all">
+                            <p class="text-base font-semibold text-slate-900 truncate">{{ asset.title }}</p>
+                            <p class="text-base text-slate-500">{{ asset.get_asset_type_display }} · {{ asset.created_at|date:"d/m H:i" }}</p>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-slate-500 text-base">Aún no hay piezas. Genera la primera con el formulario.</p>
+                {% endif %}
+            </aside>
+        </div>
+    </div>
+</div>
+{% endblock %}

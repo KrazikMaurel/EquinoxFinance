@@ -1,0 +1,152 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Tu acceso de prueba a Equinox Finance ha terminado{% endblock %}
+
+{% block content %}
+<h1 class="yc-h1" style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0;">
+    Hola {{ first_name }}, tu acceso de prueba ha terminado
+</h1>
+
+<p class="yc-p" style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+    Gracias por probar Equinox Finance durante esta semana. Tu acceso de cortes&iacute;a de
+    <strong>7 d&iacute;as</strong> conclu&iacute;a hoy y, a partir de este momento, las lecciones
+    y el asistente de IA que construye contigo quedan bloqueados.
+</p>
+
+<p class="yc-p" style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+    Tu idea millonaria no necesita un programador. Necesita que tomes el siguiente
+    paso. Con el acceso completo retomas el camino para estructurar y automatizar tus finanzas
+    web, automatizaciones y reportes con IA.
+</p>
+
+<!-- What's still yours -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8fafc; border-left: 4px solid #059669; border-radius: 0 12px 12px 0; margin: 24px 0;">
+    <tr>
+        <td class="yc-card-cell" style="padding: 20px 24px;">
+            <p style="color: #065f46; font-size: 14px; font-weight: 700; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                Lo que mantienes
+            </p>
+            <p class="yc-p" style="color: #475569; font-size: 15px; line-height: 1.6; margin: 0;">
+                Tu cuenta sigue activa. Tu progreso, tus proyectos y tu historial con el agente
+                de IA est&aacute;n guardados. En cuanto actives el acceso completo retomas
+                exactamente donde lo dejaste y sigues construyendo.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<!-- Why upgrade -->
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 12px 0;">
+    Con el <strong>acceso completo</strong> tienes:
+</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 24px;">
+    <tr>
+        <td style="padding: 8px 0;">
+            <p style="color: #475569; font-size: 15px; line-height: 1.5; margin: 0;">
+                &#9989;&nbsp;&nbsp;Las 15 lecciones del programa, sin l&iacute;mite de tiempo.
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 0;">
+            <p style="color: #475569; font-size: 15px; line-height: 1.5; margin: 0;">
+                &#9989;&nbsp;&nbsp;Asistente de IA que construye contigo, 24 horas al d&iacute;a.
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 0;">
+            <p style="color: #475569; font-size: 15px; line-height: 1.5; margin: 0;">
+                &#9989;&nbsp;&nbsp;Certificado oficial al finalizar el curso.
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 0;">
+            <p style="color: #475569; font-size: 15px; line-height: 1.5; margin: 0;">
+                &#9989;&nbsp;&nbsp;Recursos descargables y actualizaciones futuras incluidas.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<!-- v3.52: Pricing card redesigned for higher conversion.
+     Changes:
+       - Eyebrow chip with green status dot (urgency + trust signal).
+       - Crossed-out "before" price ($1,200) above the live price so the
+         reader sees the discount at a glance.
+       - Bigger price (44px) for hero-style emphasis.
+       - "PAGO ÚNICO" + "Sin suscripción" + "Garantía 7 días" trust badges
+         under the price as a 3-cell mini-table (mobile collapses cleanly).
+       - Tighter divider above the embedded accent-orange CTA so the card
+         feels like a single "offer block".
+       - CTA arrow "→" removed per user request; button reads simply
+         "Activar mi acceso completo" with a checkmark icon on the left
+         to keep the visual rhythm.  -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #064e3b 0%, #059669 100%); border-radius: 16px; margin: 24px 0; box-shadow: 0 12px 32px rgba(37, 99, 235, 0.18);">
+    <tr>
+        <td style="padding: 28px 24px 8px 24px; text-align: center;">
+            <!-- Eyebrow pill with live dot -->
+            <span style="display: inline-block; background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); color: #d1fae5; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 9999px; margin-bottom: 14px;">
+                <span style="display: inline-block; width: 6px; height: 6px; background-color: #4ade80; border-radius: 50%; vertical-align: middle; margin-right: 6px;"></span>
+                Oferta activa &middot; Tu cuenta sigue lista
+            </span>
+            <!-- Strike-through original price -->
+            <p style="color: #a7f3d0; font-size: 15px; margin: 0 0 4px 0;">
+                <span style="text-decoration: line-through; opacity: 0.85;">$1,200 MXN</span>
+            </p>
+            <!-- Hero price -->
+            <p class="yc-price" style="color: #ffffff; font-size: 44px; font-weight: 800; margin: 0 0 4px 0; line-height: 1.1;">
+                {{ course_price }} <span style="font-size: 18px; font-weight: 600; color: #d1fae5; vertical-align: super;">MXN</span>
+            </p>
+            <p style="color: #d1fae5; font-size: 14px; margin: 0 0 18px 0;">
+                Pago &uacute;nico &middot; Acceso de por vida
+            </p>
+        </td>
+    </tr>
+    <!-- Trust badges row (3 cells; stacks to a single column on mobile via .yc-stack-* classes wired in base_email.html @media query). -->
+    <tr>
+        <td style="padding: 0 18px 18px 18px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="yc-stack-table">
+                <tr>
+                    <td align="center" class="yc-stack-cell" style="padding: 8px 6px; color: #d1fae5; font-size: 13px; font-weight: 600;">
+                        <span style="display: inline-block; width: 18px; height: 18px; line-height: 18px; background-color: rgba(74, 222, 128, 0.18); border-radius: 50%; color: #4ade80; font-size: 13px; font-weight: 700; vertical-align: middle; margin-right: 6px;">&#10003;</span>
+                        Sin suscripci&oacute;n
+                    </td>
+                    <td align="center" class="yc-stack-cell" style="padding: 8px 6px; color: #d1fae5; font-size: 13px; font-weight: 600;">
+                        <span style="display: inline-block; width: 18px; height: 18px; line-height: 18px; background-color: rgba(74, 222, 128, 0.18); border-radius: 50%; color: #4ade80; font-size: 13px; font-weight: 700; vertical-align: middle; margin-right: 6px;">&#10003;</span>
+                        Sin recurrente
+                    </td>
+                    <td align="center" class="yc-stack-cell" style="padding: 8px 6px; color: #d1fae5; font-size: 13px; font-weight: 600;">
+                        <span style="display: inline-block; width: 18px; height: 18px; line-height: 18px; background-color: rgba(74, 222, 128, 0.18); border-radius: 50%; color: #4ade80; font-size: 13px; font-weight: 700; vertical-align: middle; margin-right: 6px;">&#10003;</span>
+                        Garant&iacute;a 7 d&iacute;as
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <!-- Divider -->
+    <tr>
+        <td style="padding: 0 24px;">
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.16); height: 0; line-height: 0;">&nbsp;</div>
+        </td>
+    </tr>
+    <!-- Embedded CTA inside the card -->
+    <tr>
+        <td align="center" style="padding: 20px 24px 26px 24px;">
+            <a href="{{ checkout_url }}" class="yc-cta" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; text-decoration: none; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 17px; box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4); letter-spacing: 0.3px;">
+                <span style="display: inline-block; width: 18px; height: 18px; line-height: 18px; background-color: rgba(255, 255, 255, 0.22); border-radius: 50%; color: #ffffff; font-size: 12px; font-weight: 800; vertical-align: middle; margin-right: 10px;">&#10003;</span>
+                Activar mi acceso completo
+            </a>
+            <p style="color: #a7f3d0; font-size: 13px; margin: 14px 0 0 0; line-height: 1.5;">
+                Te tomamos justo donde lo dejaste durante tu prueba.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #64748b; font-size: 14px; line-height: 1.5; margin: 24px 0 0 0; text-align: center;">
+    &iquest;Tienes preguntas o necesitas m&aacute;s tiempo para decidir? Escr&iacute;benos a
+    <a href="mailto:admin@equinoxfinance.mx" style="color: #059669; text-decoration: none;">admin@equinoxfinance.mx</a>.
+</p>
+{% endblock %}

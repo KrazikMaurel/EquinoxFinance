@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+
+{% block title %}Solicitud recibida · Equinox Finance{% endblock %}
+
+{% block content %}
+{% comment %}
+v3.73: page redesigned per bugs.md #2. Mobile-first, no gradients (per
+the explicit request). Replaces the prior single hero block with a more
+informative layered design: confirmation banner + visual timeline of
+"qué sigue" + 3-cell expectation strip + reassurance card with email
+fallback + navigation footer. Every block stacks vertically on phones
+(grid-cols-1 default) and only spreads horizontally on sm:/md:+.
+{% endcomment %}
+
+<div class="bg-slate-50 min-h-screen">
+
+    <!-- ====================================================================
+         CONFIRMATION HERO — solid slate-900 (no gradients), with the green
+         check chip front-and-center so users immediately know it landed.
+         ==================================================================== -->
+    <section class="bg-slate-900 text-white relative overflow-hidden">
+        <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-accent-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 sm:pt-16 sm:pb-16 md:pt-20 md:pb-20 relative z-10 text-center">
+
+            <span class="inline-flex items-center gap-2 bg-green-500/15 text-green-300 text-base font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border border-green-500/30 mb-5">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" aria-hidden="true"></span>
+                Solicitud recibida
+            </span>
+
+            <div class="icon-glass w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-6 bg-green-500 rounded-2xl flex items-center justify-center shadow-xl shadow-green-500/40">
+                <svg class="w-10 h-10 sm:w-12 sm:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
+                ¡Listo! Recibimos tu solicitud
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                Gracias por confiar en Equinox Finance. <strong class="text-white">Te enviamos una propuesta personalizada por correo en menos de 48 horas hábiles.</strong>
+            </p>
+
+            <!-- Expectation strip: 3 numbers that calm the "what now?" anxiety. Stacks on mobile. -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-8 max-w-2xl mx-auto">
+                <div class="flex items-center sm:flex-col gap-3 sm:gap-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 sm:py-4">
+                    <span class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-brand-500/20 border border-brand-500/30 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                        </svg>
+                    </span>
+                    <div class="text-left sm:text-center leading-tight">
+                        <p class="text-lg sm:text-xl font-bold text-white">Recibido</p>
+                        <p class="text-base text-slate-400">Tu idea ya está en cola.</p>
+                    </div>
+                </div>
+                <div class="flex items-center sm:flex-col gap-3 sm:gap-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 sm:py-4">
+                    <span class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-accent-500/20 border border-accent-500/30 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-accent-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </span>
+                    <div class="text-left sm:text-center leading-tight">
+                        <p class="text-lg sm:text-xl font-bold text-white">&lt; 48 hrs</p>
+                        <p class="text-base text-slate-400">Para tu propuesta.</p>
+                    </div>
+                </div>
+                <div class="flex items-center sm:flex-col gap-3 sm:gap-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 sm:py-4">
+                    <span class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-green-500/20 border border-green-500/30 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
+                        </svg>
+                    </span>
+                    <div class="text-left sm:text-center leading-tight">
+                        <p class="text-lg sm:text-xl font-bold text-white">30 min</p>
+                        <p class="text-base text-slate-400">Llamada para arrancar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         WHAT'S NEXT TIMELINE — light section, mobile-stacked vertical
+         timeline. Solid colors only.
+         ==================================================================== -->
+    <section class="py-12 sm:py-16 md:py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-8 sm:mb-10">
+                <span class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 text-base font-semibold px-4 py-1.5 rounded-full mb-4 border border-brand-100">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                    </svg>
+                    ¿Qué sigue?
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 leading-tight">El proceso, paso a paso.</h2>
+            </div>
+
+            <ol class="relative space-y-5 sm:space-y-6">
+                <span aria-hidden="true" class="absolute left-5 top-3 bottom-3 w-px bg-slate-200"></span>
+
+                <li class="relative flex items-start gap-4">
+                    <span class="relative z-10 flex-shrink-0 w-10 h-10 rounded-full bg-slate-900 text-white text-base font-bold flex items-center justify-center ring-4 ring-slate-50">1</span>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md shadow-slate-200/40 p-4 sm:p-5 flex-1">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <svg class="w-5 h-5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.5 12a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 10-2.636 6.364M16.5 12V8.25"/>
+                            </svg>
+                            <p class="text-base font-bold text-slate-900">Confirmamos por correo</p>
+                        </div>
+                        <p class="text-base text-slate-600 leading-relaxed">Te llega un acuse de recibo automático a tu bandeja en los próximos minutos.</p>
+                    </div>
+                </li>
+
+                <li class="relative flex items-start gap-4">
+                    <span class="relative z-10 flex-shrink-0 w-10 h-10 rounded-full bg-slate-900 text-white text-base font-bold flex items-center justify-center ring-4 ring-slate-50">2</span>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md shadow-slate-200/40 p-4 sm:p-5 flex-1">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <svg class="w-5 h-5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                            </svg>
+                            <p class="text-base font-bold text-slate-900">Te mandamos la propuesta (PDF)</p>
+                        </div>
+                        <p class="text-base text-slate-600 leading-relaxed">En menos de <strong class="text-slate-900">48 horas hábiles</strong> recibes el alcance, cronograma e inversión por correo.</p>
+                    </div>
+                </li>
+
+                <li class="relative flex items-start gap-4">
+                    <span class="relative z-10 flex-shrink-0 w-10 h-10 rounded-full bg-accent-500 text-white text-base font-bold flex items-center justify-center ring-4 ring-slate-50">3</span>
+                    <div class="bg-white rounded-2xl border border-accent-200 shadow-md shadow-accent-200/30 p-4 sm:p-5 flex-1">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <svg class="w-5 h-5 text-accent-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
+                            </svg>
+                            <p class="text-base font-bold text-slate-900">Llamada de 30 minutos</p>
+                        </div>
+                        <p class="text-base text-slate-600 leading-relaxed">Afinamos el alcance contigo, resolvemos dudas y arrancamos el cronograma.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         REASSURANCE + EMAIL FALLBACK — solid slate-900 card. No gradients.
+         Same visual pattern as the upgraded email card on /mvp/contacto/.
+         ==================================================================== -->
+    <section class="pb-12 sm:pb-16 md:pb-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-xl shadow-slate-300/40 p-6 sm:p-7 md:p-8 text-center relative overflow-hidden">
+                <div aria-hidden="true" class="absolute -top-10 -right-10 w-32 h-32 bg-accent-500/15 rounded-full blur-3xl"></div>
+                <div aria-hidden="true" class="absolute -bottom-10 -left-10 w-32 h-32 bg-brand-500/10 rounded-full blur-3xl"></div>
+                <div class="relative">
+                    <div class="icon-glass w-14 h-14 mx-auto mb-4 bg-accent-500 rounded-2xl flex items-center justify-center shadow-lg shadow-accent-500/30">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                        </svg>
+                    </div>
+                    <p class="text-base font-semibold uppercase tracking-wider text-accent-300 mb-1">¿Quieres adelantarnos algo?</p>
+                    <h2 class="text-xl md:text-2xl font-bold text-white mb-4 leading-snug">Escríbenos directo</h2>
+                    <a href="mailto:admin@equinoxfinance.mx" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-accent-500 hover:bg-accent-600 text-white font-bold text-base md:text-lg px-5 py-3 sm:px-7 rounded-xl transition-all shadow-lg shadow-accent-500/30 hover:shadow-xl hover:shadow-accent-500/40 break-all">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        admin@equinoxfinance.mx
+                    </a>
+                    <p class="text-base text-slate-400 mt-3 flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Te respondemos el mismo día.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation row: back to home + explore services -->
+            <div class="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <a href="{% url 'landing:index' %}" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-base px-5 py-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 shadow-sm transition-all">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                    Volver al inicio
+                </a>
+                <a href="{% url 'landing:mvp' %}" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base px-5 py-3 rounded-xl shadow-md shadow-brand-600/30 hover:shadow-lg hover:shadow-brand-600/40 transition-all">
+                    Ver planes de Prototipo
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

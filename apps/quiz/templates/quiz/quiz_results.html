@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}Resultados del Quiz - {{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <!-- Header with Score -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+        <nav class="mb-4">
+            <ol class="flex items-center gap-2 text-base">
+                <li><a href="{% url 'content:dashboard' %}" class="text-slate-600 hover:text-brand-600">Mi Curso</a></li>
+                <li class="text-slate-400">/</li>
+                <li><a href="{% url 'content:lesson_detail' slug=lesson.slug %}" class="text-slate-600 hover:text-brand-600">Lección {{ lesson.number }}</a></li>
+                <li class="text-slate-400">/</li>
+                <li class="text-slate-900 font-medium">Resultados</li>
+            </ol>
+        </nav>
+
+        <!-- Result Summary -->
+        <div class="text-center py-6">
+            {% if attempt.passed %}
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-green-600 mb-2">¡Felicidades! ¡Aprobaste!</h1>
+            {% else %}
+            <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-red-600 mb-2">No alcanzaste el puntaje mínimo</h1>
+            {% endif %}
+
+            <p class="text-slate-600 mb-4">{{ quiz.title }}</p>
+
+            <!-- Score Display -->
+            <div class="flex items-center justify-center gap-8 py-4">
+                <div class="text-center">
+                    <div class="text-4xl font-bold {% if attempt.passed %}text-green-600{% else %}text-red-600{% endif %}">
+                        {{ attempt.score_percentage }}%
+                    </div>
+                    <div class="text-base text-slate-500">Tu puntuación</div>
+                </div>
+                <div class="h-12 w-px bg-slate-200"></div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-slate-700">{{ attempt.score }}/{{ attempt.max_score }}</div>
+                    <div class="text-base text-slate-500">Puntos obtenidos</div>
+                </div>
+                <div class="h-12 w-px bg-slate-200"></div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-slate-400">{{ quiz.pass_score }}%</div>
+                    <div class="text-base text-slate-500">Mínimo para aprobar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Results -->
+    <h2 class="text-lg font-semibold text-slate-900 mb-4">Revisión de Respuestas</h2>
+
+    {% for result in results %}
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-4">
+        <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 {% if result.is_correct %}bg-green-100{% else %}bg-red-100{% endif %}">
+                {% if result.is_correct %}
+                <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                {% else %}
+                <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+                {% endif %}
+            </div>
+            <div class="flex-1">
+                <p class="text-lg font-medium text-slate-900 mb-4">{{ result.question.text }}</p>
+
+                <!-- Answers -->
+                <div class="space-y-2">
+                    {% for answer in result.question.answers.all %}
+                    <div class="flex items-center gap-3 p-3 rounded-lg
+                        {% if answer in result.correct_answers and answer in result.selected_answers %}
+                            bg-green-50 border border-green-200
+                        {% elif answer in result.selected_answers and answer not in result.correct_answers %}
+                            bg-red-50 border border-red-200
+                        {% elif answer in result.correct_answers %}
+                            bg-green-50 border border-green-200 border-dashed
+                        {% else %}
+                            bg-slate-50 border border-slate-100
+                        {% endif %}">
+                        {% if answer in result.correct_answers %}
+                        <svg class="w-4 h-4 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        {% elif answer in result.selected_answers %}
+                        <svg class="w-4 h-4 text-red-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                        {% else %}
+                        <div class="w-4 h-4"></div>
+                        {% endif %}
+                        <span class="{% if answer in result.correct_answers %}text-green-700{% elif answer in result.selected_answers %}text-red-700{% else %}text-slate-600{% endif %}">
+                            {{ answer.text }}
+                        </span>
+                        {% if answer in result.selected_answers %}
+                        <span class="text-base px-2 py-0.5 rounded-full {% if answer in result.correct_answers %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %} ml-auto">
+                            Tu respuesta
+                        </span>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% if result.question.explanation %}
+                <div class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <p class="text-base text-blue-700">
+                        <strong>Explicación:</strong> {{ result.question.explanation }}
+                    </p>
+                </div>
+                {% endif %}
+
+                <div class="mt-3 text-base text-slate-400">
+                    {{ result.user_answer.points_earned }}/{{ result.question.points }} punto{% if result.question.points != 1 %}s{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Actions -->
+    <div class="flex flex-col sm:flex-row gap-4 mt-6">
+        <a href="{% url 'content:lesson_detail' slug=lesson.slug %}" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            Volver a la Lección
+        </a>
+        {% if can_retry %}
+        <a href="{% url 'quiz:quiz_start' lesson_slug=lesson.slug %}" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Intentar de Nuevo
+        </a>
+        {% endif %}
+        <a href="{% url 'quiz:quiz_results_history' lesson_slug=lesson.slug %}" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 py-3 px-6 rounded-lg font-semibold transition-colors text-center">
+            Ver Historial
+        </a>
+    </div>
+</div>
+{% endblock %}

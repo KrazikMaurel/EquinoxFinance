@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+
+{% block title %}Aviso de Privacidad{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 pt-6 sm:pt-8 pb-12 sm:pb-16 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-20 right-20 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <a href="{% url 'landing:index' %}" class="group inline-flex items-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-5 py-2.5 rounded-full font-semibold text-base md:text-lg mb-6 transition-all shadow-lg shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-105">
+                <svg class="w-5 h-5 flex-shrink-0 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Volver al inicio
+            </a>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white">Aviso de Privacidad</h1>
+            <p class="text-brand-300 font-medium mt-2 text-base md:text-lg">Protegemos tu información personal</p>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-8 md:p-10">
+
+            <!-- Last Updated -->
+            <div class="mb-8 pb-6 border-b border-slate-200">
+                <p class="text-base text-slate-500">Última actualización: Mayo 2026</p>
+            </div>
+
+            {# v3.60: mobile-friendly service chips. Quickly tells the reader (often on phone) that this document covers all three offerings. #}
+            <div class="mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-brand-50 border border-brand-100 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-900 text-base leading-tight">Plataforma de curso</p>
+                        <p class="text-base text-slate-600 leading-snug">Para usuarios finales</p>
+                    </div>
+                </div>
+                <div class="bg-accent-50 border border-accent-100 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-9 h-9 bg-accent-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-900 text-base leading-tight">Construcción de Prototipo</p>
+                        <p class="text-base text-slate-600 leading-snug">Para founders</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-900 text-base leading-tight">Programa de Licencia</p>
+                        <p class="text-base text-slate-600 leading-snug">Para organizaciones</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Introduction -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">1. Identidad del Responsable</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p><strong>Equinox Finance</strong> (en adelante "nosotros" o "el Responsable") con domicilio en <span class="text-brand-600 font-medium">Ciudad de México, México</span>, es el responsable del tratamiento de los datos personales que nos proporcione, de conformidad con lo dispuesto por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.</p>
+                    <p>Operamos tres servicios complementarios bajo la misma marca:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Plataforma de aprendizaje Equinox Finance</strong>: cursos en línea para usuarios finales.</li>
+                        <li><strong>Servicio de construcción de Prototipo</strong>: equipo "hecho para ti" que desarrolla el producto web funcional de tu startup.</li>
+                        <li><strong>Programa de Licencia Equinox Finance</strong>: licenciamiento de la plataforma para empresas, universidades, asociaciones y emprendedores que desean lanzar su propia academia digital con agente IA.</li>
+                    </ul>
+                    <p class="mt-3">Las siguientes secciones detallan el tratamiento de datos personales para cada uno de los tres servicios.</p>
+                </div>
+            </section>
+
+            <!-- Data Collected -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">2. Datos Personales que Recabamos</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Para las finalidades señaladas en el presente Aviso de Privacidad, recabamos los siguientes datos personales:</p>
+                    <p class="mt-3"><strong>De usuarios de la plataforma de aprendizaje:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Datos de identificación:</strong> nombre completo.</li>
+                        <li><strong>Datos de contacto:</strong> correo electrónico.</li>
+                        <li><strong>Datos de acceso:</strong> contraseña (almacenada de forma encriptada).</li>
+                        <li><strong>Datos de uso:</strong> progreso en el curso, lecciones completadas, historial de actividad.</li>
+                        <li><strong>Conversaciones con el agente IA:</strong> mensajes que envías al asistente y las respuestas generadas, retenidos para mejorar tu experiencia y por compromiso con la trazabilidad.</li>
+                        <li><strong>Datos de pago:</strong> no almacenamos datos de tarjetas de crédito. Los pagos son procesados de forma segura por Stripe.</li>
+                    </ul>
+                    <p class="mt-4"><strong>De prospectos del Programa de Licencia (formulario en /franquicia/contacto/):</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Datos de identificación y contacto:</strong> nombre completo, correo electrónico, teléfono o WhatsApp (opcional).</li>
+                        <li><strong>Datos de organización:</strong> nombre de la empresa, tipo de organización, plan de interés, cronograma deseado.</li>
+                        <li><strong>Descripción del proyecto:</strong> mensaje libre con los detalles que tú proporcionas voluntariamente.</li>
+                        <li><strong>Metadatos técnicos:</strong> dirección IP de origen, página de referencia y fecha de envío del formulario, capturados automáticamente para fines de seguridad y antifraude.</li>
+                    </ul>
+
+                    <p class="mt-4"><strong>De prospectos del servicio de construcción de Prototipo (formulario en /mvp/contacto/):</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Datos de identificación y contacto:</strong> nombre completo, correo electrónico, teléfono o WhatsApp (opcional).</li>
+                        <li><strong>Datos del proyecto:</strong> nombre de la empresa o proyecto, etapa actual (idea, validación, primeros usuarios, Prototipo iterando), presupuesto estimado, plazo deseado.</li>
+                        <li><strong>Descripción de la idea:</strong> el resumen de tu Prototipo en texto libre, exactamente como lo escribes.</li>
+                        <li><strong>Metadatos técnicos:</strong> dirección IP de origen, página de referencia y fecha de envío, igual que en el formulario de licencia.</li>
+                    </ul>
+
+                    <p class="mt-4"><strong>De visitantes del formulario de contacto general (/contacto/):</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Datos de identificación y contacto:</strong> nombre completo y correo electrónico.</li>
+                        <li><strong>Tema y mensaje:</strong> la categoría del mensaje (bug, facturación, contenido, alianza, otro) y tu mensaje libre.</li>
+                        <li><strong>Metadatos técnicos:</strong> dirección IP de origen y página de referencia.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Purpose -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">3. Finalidades del Tratamiento</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p><strong>Finalidades primarias para usuarios de la plataforma:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Crear y gestionar tu cuenta de usuario.</li>
+                        <li>Brindarte acceso al contenido del curso.</li>
+                        <li>Procesar tu compra y emitir comprobantes de pago.</li>
+                        <li>Dar seguimiento a tu progreso de aprendizaje.</li>
+                        <li>Generar tu certificado de finalización.</li>
+                        <li>Responder a tus dudas y brindarte soporte técnico.</li>
+                    </ul>
+                    <p class="mt-4"><strong>Finalidades primarias para prospectos del Programa de Licencia:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Responder a tu solicitud de propuesta dentro de las 48 horas hábiles ofrecidas.</li>
+                        <li>Generar una propuesta comercial personalizada (con asistencia de modelos de inteligencia artificial) que incluye alcance, cronograma e inversión sugerida.</li>
+                        <li>Coordinar y agendar una llamada de descubrimiento de 30 minutos contigo.</li>
+                        <li>Mantener un historial interno del estado de tu solicitud para nuestro seguimiento comercial.</li>
+                    </ul>
+
+                    <p class="mt-4"><strong>Finalidades primarias para prospectos del servicio de construcción de Prototipo:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Analizar tu idea, etapa y presupuesto para generar una propuesta de Prototipo personalizada (con asistencia de modelos de inteligencia artificial) que incluye alcance, cronograma y la inversión sugerida.</li>
+                        <li>Enviarte el PDF de la propuesta y coordinar la llamada de descubrimiento dentro de las 48 horas hábiles ofrecidas.</li>
+                        <li>Mantener un historial interno del estado de tu solicitud y, si decides avanzar, de las propuestas generadas.</li>
+                    </ul>
+
+                    <p class="mt-4"><strong>Finalidades primarias para visitantes que envían el formulario general de contacto:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Responder tu mensaje (bug, duda, sugerencia, alianza, etc.) por correo electrónico.</li>
+                        <li>Mantener un historial interno para dar seguimiento al hilo y mejorar el producto.</li>
+                    </ul>
+                    <p class="mt-4"><strong>Finalidades secundarias (opcionales, en cualquier caso):</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Enviarte información sobre nuevos cursos, promociones o actualizaciones.</li>
+                        <li>Realizar encuestas de satisfacción para mejorar nuestros servicios.</li>
+                    </ul>
+                    <p class="mt-4 text-base bg-slate-50 p-4 rounded-lg">Si no deseas que tus datos sean tratados para finalidades secundarias, puedes enviarnos un correo a <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 hover:underline">admin@equinoxfinance.mx</a> indicando tu solicitud.</p>
+                </div>
+            </section>
+
+            <!-- ARCO Rights -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">4. Derechos ARCO</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Tienes derecho a conocer qué datos personales tenemos de ti, para qué los utilizamos y las condiciones de su uso (Acceso). También puedes solicitar la corrección de tu información si está desactualizada, inexacta o incompleta (Rectificación); que la eliminemos de nuestros registros cuando consideres que no está siendo utilizada conforme a los principios, deberes y obligaciones de la Ley (Cancelación); así como oponerte al uso de tus datos para fines específicos (Oposición).</p>
+
+                    <div class="bg-brand-50 border border-brand-200 rounded-lg p-5 mt-4">
+                        <h3 class="font-semibold text-brand-900 mb-2">Cómo ejercer tus derechos ARCO:</h3>
+                        <p class="text-brand-800">Envía un correo electrónico a <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 font-semibold hover:underline">admin@equinoxfinance.mx</a> con el asunto "Solicitud ARCO" incluyendo:</p>
+                        <ul class="list-disc pl-5 mt-2 text-brand-800 space-y-1">
+                            <li>Nombre completo</li>
+                            <li>Correo electrónico asociado a tu cuenta</li>
+                            <li>Descripción clara de tu solicitud</li>
+                            <li>Documento de identificación (INE o pasaporte)</li>
+                        </ul>
+                        <p class="mt-3 text-base text-brand-700">Responderemos a tu solicitud en un plazo máximo de 20 días hábiles.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Transfer -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">5. Transferencia de Datos</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Tus datos personales podrán ser transferidos a los siguientes proveedores, exclusivamente para cumplir con las finalidades primarias descritas:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Stripe, Inc.</strong> (Estados Unidos), para el procesamiento seguro de pagos.</li>
+                        <li><strong>Proveedores de servicios de hosting</strong> (PythonAnywhere, AWS, según el caso), para el almacenamiento seguro de datos.</li>
+                        <li><strong>Google LLC</strong> (Estados Unidos), únicamente cuando interactúas con nuestro agente IA (impulsado por Gemini) o cuando generamos una propuesta comercial automática para una solicitud de Licencia o de Prototipo. Solo enviamos al modelo el contenido necesario para responder y no usamos tus datos para entrenar el modelo.</li>
+                        <li><strong>OpenAI, Inc.</strong> y <strong>Anthropic, PBC</strong> (Estados Unidos), únicamente cuando un cliente del Programa de Licencia haya elegido un modelo distinto a Gemini para su propia plataforma.</li>
+                    </ul>
+                    <p class="mt-3">Estas transferencias no requieren tu consentimiento de acuerdo con el artículo 37 de la LFPDPPP, ya que son necesarias para el cumplimiento de la relación jurídica entre tú y Equinox Finance.</p>
+                </div>
+            </section>
+
+            <!-- Cookies -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">6. Uso de Cookies</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Utilizamos cookies y tecnologías similares para:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Mantener tu sesión activa</li>
+                        <li>Recordar tus preferencias</li>
+                        <li>Mejorar tu experiencia de navegación</li>
+                        <li>Analizar el uso de la plataforma (de forma anónima)</li>
+                    </ul>
+                    <p class="mt-3">Puedes desactivar las cookies en la configuración de tu navegador, aunque esto puede afectar el funcionamiento de la plataforma.</p>
+                </div>
+            </section>
+
+            <!-- Security -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">7. Medidas de Seguridad</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Implementamos medidas de seguridad administrativas, técnicas y físicas para proteger tus datos personales:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Encriptación de contraseñas (hashing con algoritmos modernos).</li>
+                        <li>Conexiones seguras (HTTPS/SSL) en toda la plataforma.</li>
+                        <li>Acceso restringido a datos personales para personal autorizado.</li>
+                        <li>Registro de auditoría sobre los accesos administrativos a datos sensibles.</li>
+                        <li>Topes diarios de uso del agente IA por usuario y por organización para limitar costos y posibles abusos.</li>
+                        <li>Política de retención: las conversaciones con el agente IA se eliminan automáticamente después de 180 días de inactividad.</li>
+                        <li>Respaldos periódicos de la base de datos.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Right to Be Forgotten -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">8. Derecho a Eliminar tu Historial</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Si eres usuario de la plataforma, puedes eliminar todo tu historial de chat con el agente IA en cualquier momento desde la página <em>Asistente IA &rarr; Historial</em>, sin necesidad de escribirnos. La eliminación es inmediata y permanente.</p>
+                    <p>Para borrar la totalidad de tu cuenta y los datos asociados, envíanos una solicitud ARCO de Cancelación al correo señalado en la sección 4.</p>
+                </div>
+            </section>
+
+            <!-- Changes -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">9. Cambios al Aviso de Privacidad</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Nos reservamos el derecho de efectuar modificaciones al presente Aviso de Privacidad. Cualquier cambio será publicado en esta página y, en caso de cambios sustanciales, te notificaremos por correo electrónico.</p>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section class="bg-slate-50 rounded-xl p-5 sm:p-6">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">10. Contacto</h2>
+                <p class="text-slate-600 mb-4">Si tienes dudas sobre este Aviso de Privacidad o sobre el tratamiento de tus datos personales, contáctanos:</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="mailto:admin@equinoxfinance.mx" class="inline-flex items-center gap-2 text-brand-600 hover:text-brand-700 font-semibold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        admin@equinoxfinance.mx
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Back to Home (§31.1 standalone variant) -->
+        <div class="mt-8 text-center">
+            <a href="{% url 'landing:index' %}" class="group inline-flex items-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-6 py-3 rounded-full font-semibold text-base md:text-lg transition-all shadow-lg shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-105">
+                <svg class="w-5 h-5 flex-shrink-0 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Volver al inicio
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

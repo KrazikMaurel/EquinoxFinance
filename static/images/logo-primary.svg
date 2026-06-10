@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 64" width="248" height="64" role="img" aria-label="Equinox Finance">
+  <defs>
+    <linearGradient id="ef-lockup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="12" width="40" height="40" rx="11" fill="url(#ef-lockup)"/>
+  <circle cx="24" cy="32" r="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.6"/>
+  <path d="M13.5 38.5 L21 31 L26.5 36 L36 26" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30.5 26 H36 V31.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="-0.4">
+    <tspan fill="#ffffff">Equinox</tspan><tspan fill="#34d399">Finance</tspan>
+  </text>
+</svg>

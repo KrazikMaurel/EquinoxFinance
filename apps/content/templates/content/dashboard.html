@@ -1,0 +1,490 @@
+{% extends 'base.html' %}
+{% load content_extras %}
+
+{% block title %}Mi Curso{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <!-- Hero Header with Dark Background -->
+    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 pt-6 sm:pt-8 pb-14 sm:pb-16 relative overflow-hidden">
+        <!-- Background decorations -->
+        <div class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-20 right-20 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-brand-600/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6">
+                <div>
+                    <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-brand-200 text-base font-bold px-4 py-1.5 rounded-full mb-3 border border-white/20">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        Mi curso
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
+                        Te damos la
+                        <span class="bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent">bienvenida</span>,
+                        {{ user.first_name }}
+                    </h1>
+                    <p class="text-brand-200 font-medium mt-3 text-base sm:text-lg">Continúa tu aprendizaje donde lo dejaste</p>
+                </div>
+                {% if last_lesson %}
+                <a href="{{ last_lesson.get_absolute_url }}" class="group inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-5 sm:px-6 py-3 rounded-xl font-semibold text-base sm:text-lg transition-all shadow-xl shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-[1.02]">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Continuar aprendiendo
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 relative z-10 pb-8 sm:pb-12">
+        <!-- Progress Card -->
+        <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl border border-slate-200 p-4 sm:p-6 mb-6 sm:mb-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6">
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- v3.49: solid emerald (no gradient) for the "Tu Progreso" icon
+                         so it reads as growth/progression. The site previously had
+                         this in brand-blue along with two other icons in the same row,
+                         which made the dashboard read as "all blue" per the user's report. -->
+                    <div class="icon-glass w-12 h-12 sm:w-16 sm:h-16 bg-emerald-600 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                        <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Tu Progreso</h2>
+                        <p class="text-slate-600 text-base">{{ certificate_completed }} de {{ certificate_total }} lecciones del curso</p>
+                    </div>
+                </div>
+                <div class="flex-1 max-w-md">
+                    <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+                        <span class="text-base font-medium text-slate-700">Progreso hacia el certificado</span>
+                        <span class="text-base font-bold text-brand-600">{{ certificate_progress_percentage|floatformat:0 }}%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 sm:h-3">
+                        <div class="bg-gradient-to-r from-brand-500 to-brand-600 rounded-full h-2.5 sm:h-3 transition-all duration-500" style="width: {{ certificate_progress_percentage }}%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6 mb-6 sm:mb-8">
+            <a href="{% url 'assistant:chat' %}" class="feature-card bg-white rounded-xl sm:rounded-2xl shadow-lg border border-slate-200 p-4 sm:p-6 flex items-center gap-3 sm:gap-4 transition-all hover:shadow-xl hover:border-purple-300 group">
+                <!-- v3.49: solid purple for Asistente IA (AI assistant). Purple reads
+                     as "intelligence" and breaks the dashboard's previous all-blue
+                     row of icons. -->
+                <div class="icon-glass w-11 h-11 sm:w-14 sm:h-14 bg-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30 flex-shrink-0">
+                    <svg class="w-5 h-5 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                    </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Asistente IA</h3>
+                    <p class="text-slate-600 text-base truncate">Pregunta tus dudas sobre el curso</p>
+                </div>
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 flex-shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+                </svg>
+            </a>
+
+            <a href="{% url 'content:progress_summary' %}" class="feature-card bg-white rounded-xl sm:rounded-2xl shadow-lg border border-slate-200 p-4 sm:p-6 flex items-center gap-3 sm:gap-4 transition-all hover:shadow-xl hover:border-accent-300 group">
+                <div class="icon-glass w-11 h-11 sm:w-14 sm:h-14 bg-gradient-to-br from-accent-500 to-accent-600 rounded-xl flex items-center justify-center shadow-lg shadow-accent-500/30 flex-shrink-0">
+                    <svg class="w-5 h-5 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Ver Mi Progreso</h3>
+                    <p class="text-slate-600 text-base truncate">Estadísticas detalladas</p>
+                </div>
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 flex-shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Certificate Banner (shows when first 10 lessons are complete) -->
+        {% if certificate_progress_percentage >= 100 %}
+        <div class="bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600 rounded-2xl shadow-xl p-6 mb-8 relative overflow-hidden">
+            <!-- Decorative elements -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
+            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-12 -mb-12"></div>
+            <div class="absolute top-1/2 right-1/4 w-20 h-20 bg-white/5 rounded-full"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center animate-pulse">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">¡Felicidades! Puedes obtener tu certificado</h3>
+                        <p class="text-emerald-100">Has completado el 100% del curso. ¡Genera tu certificado del curso!</p>
+                    </div>
+                </div>
+                <a href="{% url 'content:certificate_request' %}" class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-emerald-700 px-6 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-xl hover:scale-105 group">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    Obtener Certificado
+                    <svg class="w-4 h-4 flex-shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Desktop Recommendation Banner (enhanced visual treatment).
+             v3.49: card background switched from brand-tinted gradient to a
+             solid pink-50 tint so the card visually pairs with its new
+             solid-pink icon container (was brand-blue, completing the
+             "too much blue" row reported by the user). -->
+        <div class="relative bg-pink-50 rounded-2xl sm:rounded-3xl border-2 border-pink-200 shadow-lg shadow-pink-500/10 p-6 sm:p-7 md:p-8 mb-6 sm:mb-8 overflow-hidden">
+            <!-- Subtle decorative blurs (smaller on mobile so they don't crowd the content) -->
+            <div aria-hidden="true" class="absolute top-0 right-0 w-20 sm:w-32 h-20 sm:h-32 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div aria-hidden="true" class="absolute bottom-0 left-0 w-16 sm:w-24 h-16 sm:h-24 bg-pink-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-5 md:gap-6">
+                <!-- v3.49: solid pink-600 icon container (no gradient) — pink reads
+                     as "action / practice / hands-on" and matches the card's pink-50
+                     tint. Replaces the previous brand-blue-gradient that made this
+                     card visually indistinguishable from the row above it. -->
+                <div class="icon-glass w-16 h-16 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-pink-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xl shadow-pink-500/40">
+                    <svg class="w-8 h-8 sm:w-8 sm:h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-bold text-slate-900 text-xl sm:text-xl md:text-2xl leading-tight mb-2 sm:mb-3">Toma las lecciones en tu computadora</h3>
+                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed">El celular sirve para consultar; la computadora es donde vas a programar con los asistentes de IA.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- "El camino Equinox Finance" journey banner.
+             v3.49: per user feedback, the dashboard read as "too much blue" with
+             this section using a brand-blue-to-indigo gradient on top of an
+             already-blue dashboard. The new design uses a SOLID slate-900
+             background (neutral dark, not blue) and gives each of the 3 stage
+             chips its own distinct solid color so the path reads as a true
+             sequence of distinct phases:
+               Stage 1 (Curso)              = brand-600 (blue, primary)
+               Stage 2 (Trabajo profesional)= emerald-600 (green, growth/discipline)
+               Stage 3 (Herramientas reales)= accent-600 (orange, action/applied)
+             No gradients anywhere in this section per the user directive. -->
+        <div class="bg-slate-900 rounded-2xl sm:rounded-3xl shadow-xl p-5 sm:p-7 md:p-9 mb-6 sm:mb-8 relative overflow-hidden text-white">
+            <div aria-hidden="true" class="absolute inset-0 opacity-10 pointer-events-none">
+                <div class="absolute top-4 right-4 w-40 h-40 border border-white/30 rounded-full"></div>
+                <div class="absolute bottom-4 left-4 w-28 h-28 border border-white/20 rounded-full"></div>
+                <div class="absolute top-1/2 left-1/3 w-20 h-20 border border-white/15 rounded-full"></div>
+            </div>
+            <div class="relative">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm text-white text-base font-bold px-4 py-1.5 rounded-full border border-white/30">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                        El camino Equinox Finance
+                    </span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-2">Tu camino en 3 pasos</h2>
+                <p class="text-slate-300 text-base sm:text-lg mb-6 sm:mb-7 max-w-3xl leading-relaxed">Empieza por el curso, luego el trabajo profesional, y al final aplica lo aprendido con las herramientas reales.</p>
+
+                <div class="grid sm:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- Stage 1: Course (brand-600 solid, no gradient).
+                         Card border + hover use the chip's color so each stage card
+                         reads as its own visual identity. -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-brand-400/40 hover:bg-white/15 hover:border-brand-400/70 transition-colors">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="icon-glass w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center font-bold text-white shadow-md shadow-brand-500/40">
+                                <span class="text-lg">1</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base sm:text-lg leading-tight">Curso<br class="hidden sm:inline"><span class="text-brand-200 text-base font-medium sm:font-medium">(10 lecciones)</span></h3>
+                        </div>
+                        <p class="text-slate-200 text-base leading-snug">10 lecciones en orden para obtener tu <strong class="text-white">certificado</strong>.</p>
+                    </div>
+                    <!-- Stage 2: Operational (emerald-600 solid). Reads as
+                         growth/discipline, distinct from Stage 1's brand-blue. -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-emerald-400/40 hover:bg-white/15 hover:border-emerald-400/70 transition-colors">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="icon-glass w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center font-bold text-white shadow-md shadow-emerald-500/40">
+                                <span class="text-lg">2</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base sm:text-lg leading-tight">Trabajo<br class="hidden sm:inline"><span class="text-emerald-200 text-base font-medium">profesional</span></h3>
+                        </div>
+                        <p class="text-slate-200 text-base leading-snug">Seguridad y control de versiones para <strong class="text-white">proyectos serios</strong>.</p>
+                    </div>
+                    <!-- Stage 3: Tools (accent-600 solid orange). Reads as
+                         action/applied — the user picks up what they learned
+                         and uses it. -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-accent-400/40 hover:bg-white/15 hover:border-accent-400/70 transition-colors">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="icon-glass w-10 h-10 bg-accent-600 rounded-lg flex items-center justify-center font-bold text-white shadow-md shadow-accent-500/40">
+                                <span class="text-lg">3</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base sm:text-lg leading-tight">Herramientas<br class="hidden sm:inline"><span class="text-accent-200 text-base font-medium">reales</span></h3>
+                        </div>
+                        <p class="text-slate-200 text-base leading-snug">Aplica lo aprendido en <strong class="text-white">proyectos a tu medida</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lessons Grid (Curso: certificate-bearing first 10 lessons) -->
+        <div class="mb-6">
+            <span class="inline-flex items-center gap-2 bg-brand-100 text-brand-700 text-base font-bold px-4 py-1.5 rounded-full mb-3 border border-brand-200">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                Paso 1 · Curso del certificado
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 leading-tight">
+                Lecciones del
+                <span class="bg-gradient-to-r from-brand-600 to-brand-700 bg-clip-text text-transparent">curso</span>
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg">Completa estas {{ certificate_lesson_count }} lecciones para obtener tu certificado.</p>
+        </div>
+
+        <div class="grid gap-3 sm:gap-4 mb-10 sm:mb-12">
+            {% for item in core_lessons %}
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-lg border border-slate-200 p-4 sm:p-6 transition-all {% if item.is_locked %}opacity-75{% else %}hover:shadow-xl hover:border-slate-300 group{% endif %}">
+                <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
+                    <div class="flex items-start gap-3 sm:gap-4 flex-1">
+                        <div class="relative w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center flex-shrink-0 {% if item.is_locked %}bg-slate-400 shadow-lg shadow-slate-400/30{% elif item.is_completed %}icon-glass bg-gradient-to-br from-green-500 to-green-600 shadow-lg shadow-green-500/30{% elif item.lesson.lesson_type == 'foundation' %}icon-glass bg-gradient-to-br from-brand-500 to-brand-600 shadow-lg shadow-brand-500/30{% else %}icon-glass bg-gradient-to-br from-accent-500 to-accent-600 shadow-lg shadow-accent-500/30{% endif %}">
+                            {% if item.is_locked %}
+                            <svg class="w-5 h-5 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            {% else %}
+                            <span class="text-lg sm:text-xl font-bold text-white">{{ item.lesson.number }}</span>
+                            {% if item.is_completed %}
+                            <span class="absolute -top-1.5 -right-1.5 w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-full flex items-center justify-center shadow-md ring-2 ring-green-500" aria-label="Completada">
+                                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                            {% endif %}
+                            {% endif %}
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full {% if item.lesson.lesson_type == 'foundation' %}bg-brand-100 text-brand-700{% else %}bg-accent-100 text-accent-700{% endif %}">
+                                    {{ item.lesson.get_lesson_type_display }}
+                                </span>
+                                {% if item.is_locked %}
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-slate-200 text-slate-600">
+                                    <svg class="w-3 h-3 inline-block mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    Bloqueada
+                                </span>
+                                {% elif item.is_completed %}
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-green-100 text-green-700">
+                                    Completada
+                                </span>
+                                {% elif item.progress %}
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-yellow-100 text-yellow-700">
+                                    En progreso
+                                </span>
+                                {% endif %}
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold {% if item.is_locked %}text-slate-500{% else %}text-slate-900{% endif %} mb-0.5 sm:mb-1 line-clamp-2">{{ item.lesson.title }}</h3>
+                            <p class="{% if item.is_locked %}text-slate-400{% else %}text-slate-600{% endif %} text-base mb-1.5 sm:mb-2 line-clamp-2 hidden sm:block">{{ item.lesson.subtitle }}</p>
+                            <div class="flex items-center gap-4 {% if item.is_locked %}text-slate-400{% else %}text-slate-500{% endif %} text-base">
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    {{ item.lesson.estimated_duration }} min
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if item.is_locked %}
+                    <div class="w-full sm:w-auto flex-shrink-0 bg-slate-300 text-slate-500 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-base text-center cursor-not-allowed flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        Completa la Lección {{ item.lesson.number|add:"-1" }}
+                    </div>
+                    {% else %}
+                    <a href="{{ item.lesson.get_absolute_url }}" class="w-full sm:w-auto flex-shrink-0 {% if item.is_completed %}bg-green-600 hover:bg-green-700 shadow-lg shadow-green-500/30{% else %}bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 shadow-lg shadow-brand-500/30{% endif %} text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-base transition-all group-hover:scale-105 text-center">
+                        {% if item.is_completed %}Revisar{% elif item.progress %}Continuar{% else %}Comenzar{% endif %}
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Trabajo profesional (operational track v3.00 - security + version control) -->
+        {% if operational_lessons %}
+        <div class="mb-6 mt-12">
+            <span class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-700 text-base font-bold px-4 py-1.5 rounded-full mb-3 border border-indigo-200">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                Paso 2 · Trabajo profesional
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 leading-tight">
+                Trabajo
+                <span class="text-indigo-700">profesional</span>
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg">Seguridad y control de versiones: las dos prácticas que separan un experimento de un proyecto serio. No son requisito para el certificado, pero son la diferencia entre construir y construir bien. Toma estas lecciones a tu ritmo, en cualquier orden.</p>
+        </div>
+
+        <div class="grid gap-3 sm:gap-4">
+            {% for item in operational_lessons %}
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-lg border border-slate-200 p-4 sm:p-6 transition-all hover:shadow-xl hover:border-indigo-300 group">
+                <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
+                    <div class="flex items-start gap-3 sm:gap-4 flex-1">
+                        <div class="relative w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center flex-shrink-0 {% if item.is_completed %}icon-glass bg-gradient-to-br from-green-500 to-green-600 shadow-lg shadow-green-500/30{% else %}icon-glass bg-gradient-to-br from-indigo-500 via-blue-600 to-cyan-600 shadow-lg shadow-indigo-500/30{% endif %}">
+                            <svg class="w-5 h-5 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                            {% if item.is_completed %}
+                            <span class="absolute -top-1.5 -right-1.5 w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-full flex items-center justify-center shadow-md ring-2 ring-green-500" aria-label="Completada">
+                                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-indigo-100 text-indigo-700">
+                                    Trabajo profesional
+                                </span>
+                                {% if item.is_completed %}
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-green-100 text-green-700">
+                                    Completada
+                                </span>
+                                {% elif item.progress %}
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-yellow-100 text-yellow-700">
+                                    En progreso
+                                </span>
+                                {% endif %}
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-0.5 sm:mb-1 line-clamp-2">{{ item.lesson.title }}</h3>
+                            <p class="text-slate-600 text-base mb-1.5 sm:mb-2 line-clamp-2 hidden sm:block">{{ item.lesson.subtitle }}</p>
+                            <div class="flex items-center gap-4 text-slate-500 text-base">
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    {{ item.lesson.estimated_duration }} min
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="{{ item.lesson.get_absolute_url }}" class="w-full sm:w-auto flex-shrink-0 {% if item.is_completed %}bg-green-600 hover:bg-green-700 shadow-lg shadow-green-500/30{% else %}bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 shadow-lg shadow-indigo-500/30{% endif %} text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-base transition-all group-hover:scale-105 text-center">
+                        {% if item.is_completed %}Revisar{% elif item.progress %}Continuar{% else %}Comenzar{% endif %}
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Herramientas reales (extra content - open-ended extras, NOT certificate-bearing) -->
+        {% if extra_lessons %}
+        <div class="mb-6 mt-12">
+            <span class="inline-flex items-center gap-2 bg-purple-100 text-purple-700 text-base font-bold px-4 py-1.5 rounded-full mb-3 border border-purple-200">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/>
+                </svg>
+                Paso 3 · Aplica lo aprendido
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 leading-tight">
+                Herramientas
+                <span class="bg-gradient-to-r from-purple-600 to-purple-700 bg-clip-text text-transparent">reales</span>
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg">Catálogo abierto de ejemplos prácticos. Toma las que más te sirvan, en el orden que quieras. Sigue creciendo con cada lanzamiento.</p>
+        </div>
+
+        <div class="grid gap-3 sm:gap-4">
+            {% for item in extra_lessons %}
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-lg border border-slate-200 p-4 sm:p-6 transition-all hover:shadow-xl hover:border-purple-300 group">
+                <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
+                    <div class="flex items-start gap-3 sm:gap-4 flex-1">
+                        <div class="relative w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center flex-shrink-0 {% if item.is_completed %}icon-glass bg-gradient-to-br from-green-500 to-green-600 shadow-lg shadow-green-500/30{% else %}icon-glass bg-gradient-to-br from-purple-500 to-purple-600 shadow-lg shadow-purple-500/30{% endif %}">
+                            <svg class="w-5 h-5 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/>
+                            </svg>
+                            {% if item.is_completed %}
+                            <span class="absolute -top-1.5 -right-1.5 w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-full flex items-center justify-center shadow-md ring-2 ring-green-500" aria-label="Completada">
+                                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-purple-100 text-purple-700">
+                                    Extra
+                                </span>
+                                {% if item.is_locked %}
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-slate-200 text-slate-600">
+                                    <svg class="w-3 h-3 inline-block mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    Bloqueada
+                                </span>
+                                {% elif item.is_completed %}
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-green-100 text-green-700">
+                                    Completada
+                                </span>
+                                {% elif item.progress %}
+                                <span class="text-base font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-yellow-100 text-yellow-700">
+                                    En progreso
+                                </span>
+                                {% endif %}
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold {% if item.is_locked %}text-slate-500{% else %}text-slate-900{% endif %} mb-0.5 sm:mb-1 line-clamp-2">{{ item.lesson.title }}</h3>
+                            <p class="{% if item.is_locked %}text-slate-400{% else %}text-slate-600{% endif %} text-base mb-1.5 sm:mb-2 line-clamp-2 hidden sm:block">{{ item.lesson.subtitle }}</p>
+                            <div class="flex items-center gap-4 {% if item.is_locked %}text-slate-400{% else %}text-slate-500{% endif %} text-base">
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    {{ item.lesson.estimated_duration }} min
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if item.is_locked %}
+                    <div class="w-full sm:w-auto flex-shrink-0 bg-slate-300 text-slate-500 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-base text-center cursor-not-allowed flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        Completa la Lección {{ item.lesson.number|add:"-1" }}
+                    </div>
+                    {% else %}
+                    <a href="{{ item.lesson.get_absolute_url }}" class="w-full sm:w-auto flex-shrink-0 {% if item.is_completed %}bg-green-600 hover:bg-green-700 shadow-lg shadow-green-500/30{% else %}bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 shadow-lg shadow-purple-500/30{% endif %} text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-semibold text-base transition-all group-hover:scale-105 text-center">
+                        {% if item.is_completed %}Revisar{% elif item.progress %}Continuar{% else %}Comenzar{% endif %}
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

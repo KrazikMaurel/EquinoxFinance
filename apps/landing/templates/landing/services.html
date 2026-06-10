@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block title %}Servicios para empresas y founders · Equinox Finance{% endblock %}
+
+{% block content %}
+{% comment %}
+v3.60: simplification pass per bugs.md:
+  - Hero stripped of eyebrow pill + the two inline anchor buttons.
+    Headline reworked so the page reads as one coherent statement instead
+    of "headline + chips + buttons".
+  - The two sections (MVP + Franchise) collapsed from a 5-col grid (dark CTA
+    + editorial pitch + 4 feature cards) to a single hero-card per service.
+    Each card now leads with one bold visual (tier-coloured rounded icon),
+    one short sentence, three crisp bullets, and one CTA. Mobile reads top
+    to bottom; desktop is centred max-w-3xl per card.
+
+Design rules followed:
+- design_rules.md §31.1: back-to-home pill at the top.
+- pdf_desing.md §8 / design_rules.md §33: no em dashes anywhere.
+- design_rules.md §13.5: every saturated gradient container has icon-glass.
+- Mobile-first: centred cards, padding scales p-6 sm:p-8 md:p-10, CTAs are
+  w-full sm:w-auto.
+{% endcomment %}
+
+<!-- HERO: short framing of the two offers (pill + anchor buttons removed in v3.60) -->
+<section class="bg-slate-900 text-white relative overflow-hidden">
+    <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/5 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-10 sm:pb-16 relative z-10">
+        <!-- Back-to-home pill per design_rules.md §31.1 -->
+        <a href="{% url 'landing:index' %}" class="group inline-flex items-center gap-2 bg-accent-500 hover:bg-accent-600 text-white px-5 py-2.5 rounded-full font-semibold text-base md:text-lg mb-8 transition-all shadow-lg shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-105">
+            <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Volver al inicio
+        </a>
+
+        <div class="text-center">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-5">
+                Construimos <span class="text-accent-400">contigo</span>, no solo te enseñamos a construir.
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+                Dos servicios, un mismo equipo. Te construimos el <strong class="text-white">Prototipo de tu startup</strong> o licenciamos la plataforma Equinox Finance con <strong class="text-white">tu marca y tu agente IA</strong>. Encuentra abajo el camino que se ajusta a tu momento.
+            </p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     MVP service card (single card, was a 5-col grid in v3.59).
+     ============================================================ -->
+<section id="mvp-construccion" class="bg-white py-14 md:py-20 relative overflow-hidden scroll-mt-20">
+    <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-accent-100/40 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-100/40 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="relative bg-white rounded-3xl shadow-xl shadow-slate-900/10 border border-slate-200 overflow-hidden">
+            <!-- Accent-orange top stripe = visual anchor that ties the card to the MVP brand colour -->
+            <div aria-hidden="true" class="h-2 bg-accent-500"></div>
+
+            <!-- Decorative accent quarter-circle in the corner -->
+            <div aria-hidden="true" class="absolute top-2 right-0 w-40 h-40 bg-accent-50 rounded-bl-full opacity-80 pointer-events-none"></div>
+
+            <div class="relative p-6 sm:p-8 md:p-10">
+                <!-- Bold icon "stamp" centred above the headline -->
+                <div class="flex justify-center mb-5">
+                    <div class="icon-glass w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl flex items-center justify-center shadow-xl shadow-accent-500/30">
+                        <svg class="w-8 h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <span class="block text-accent-600 text-base font-semibold uppercase tracking-wider text-center mb-3">
+                    Digitaliza tu negocio
+                </span>
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 leading-tight text-center mb-4">
+                    Tu idea de startup, <span class="text-accent-600">lista para salir al mercado.</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed text-center max-w-2xl mx-auto mb-7">
+                    Pasamos de tu idea a un <strong class="text-slate-900">producto real en producción</strong> en pocas semanas. Landing pages, sistemas con panel de administración y tu propia IA, todo bajo tu marca.
+                </p>
+
+                <!-- Three crisp highlights, framed as inline value pills -->
+                <ul class="space-y-3 max-w-xl mx-auto mb-8">
+                    <li class="flex items-start gap-3 text-base text-slate-700">
+                        <span class="icon-glass w-7 h-7 rounded-full bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md shadow-accent-500/30">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Prototipo 100% funcional</strong>, no solo un diseño bonito.</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-base text-slate-700">
+                        <span class="icon-glass w-7 h-7 rounded-full bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md shadow-accent-500/30">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span>Pagos, login, panel de admin y <strong class="text-slate-900">tu propia IA</strong>.</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-base text-slate-700">
+                        <span class="icon-glass w-7 h-7 rounded-full bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md shadow-accent-500/30">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span>Inversión a la medida <strong class="text-slate-900">desde $2,500 USD</strong>, sin sorpresas.</span>
+                    </li>
+                </ul>
+
+                <div class="text-center">
+                    <a href="{% url 'landing:mvp' %}"
+                       class="inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-white font-bold text-base md:text-lg px-8 py-4 rounded-xl transition-all shadow-lg shadow-accent-500/30 hover:shadow-xl hover:shadow-accent-500/40 w-full sm:w-auto">
+                        Ver planes y precios
+                    </a>
+                    <p class="text-base text-slate-500 mt-4 flex items-start justify-center gap-2 max-w-sm sm:max-w-none mx-auto leading-snug">
+                        <svg class="w-4 h-4 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Sin compromiso. Respuesta en <strong class="text-slate-900 whitespace-nowrap">48 horas</strong>.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     Franchise service card (single card, was a 5-col grid in v3.59).
+     ============================================================ -->
+<section id="licencia" class="bg-slate-50 py-14 md:py-20 relative overflow-hidden scroll-mt-20">
+    <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-24 -left-24 w-80 h-80 bg-brand-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-accent-200/30 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="relative bg-white rounded-3xl shadow-xl shadow-brand-900/10 border border-slate-200 overflow-hidden">
+            <!-- Brand-blue top stripe = visual anchor that ties the card to the franchise brand colour -->
+            <div aria-hidden="true" class="h-2 bg-brand-600"></div>
+
+            <!-- Decorative brand quarter-circle in the corner -->
+            <div aria-hidden="true" class="absolute top-2 left-0 w-40 h-40 bg-brand-50 rounded-br-full opacity-80 pointer-events-none"></div>
+
+            <div class="relative p-6 sm:p-8 md:p-10">
+                <!-- Bold icon "stamp" centred above the headline -->
+                <div class="flex justify-center mb-5">
+                    <div class="icon-glass w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center shadow-xl shadow-brand-500/30">
+                        <svg class="w-8 h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <span class="block text-brand-700 text-base font-semibold uppercase tracking-wider text-center mb-3">
+                    Para empresas y socios
+                </span>
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 leading-tight text-center mb-4">
+                    Tu plataforma con <span class="text-brand-700">agente IA</span>, lista en semanas.
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed text-center max-w-2xl mx-auto mb-7">
+                    Universidad, empresa o asociación: si tienes contenido que enseñar, te entregamos tu propia academia digital con <strong class="text-slate-900">tu marca, tu dominio y tu agente IA</strong>, personalizada a tu necesidad.
+                </p>
+
+                <!-- Three crisp highlights -->
+                <ul class="space-y-3 max-w-xl mx-auto mb-8">
+                    <li class="flex items-start gap-3 text-base text-slate-700">
+                        <span class="icon-glass w-7 h-7 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md shadow-brand-500/30">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Plataforma completa</strong>, lista para producción.</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-base text-slate-700">
+                        <span class="icon-glass w-7 h-7 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md shadow-brand-500/30">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Agente IA</strong> configurado con tu material.</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-base text-slate-700">
+                        <span class="icon-glass w-7 h-7 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md shadow-brand-500/30">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span>De cero a producción <strong class="text-slate-900">en 6 semanas</strong>, con tu dominio y tu moneda.</span>
+                    </li>
+                </ul>
+
+                <div class="text-center">
+                    <a href="{% url 'landing:franchise' %}"
+                       class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold text-base md:text-lg px-8 py-4 rounded-xl transition-all shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 w-full sm:w-auto">
+                        Ver el programa
+                    </a>
+                    <p class="text-base text-slate-500 mt-4 flex items-start justify-center gap-2 max-w-sm sm:max-w-none mx-auto leading-snug">
+                        <svg class="w-4 h-4 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Sin compromiso. Respuesta en <strong class="text-slate-900 whitespace-nowrap">48 horas</strong>.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

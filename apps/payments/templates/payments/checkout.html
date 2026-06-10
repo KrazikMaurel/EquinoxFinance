@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+
+{% block title %}Elige tu plan · Equinox Finance{% endblock %}
+
+{% block extra_head %}
+<script src="https://js.stripe.com/v3/"></script>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <!-- Hero Header (per design_rules.md §3 dark hero pattern) -->
+    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 pt-6 sm:pt-10 pb-24 sm:pb-28 relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full pointer-events-none">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-20 right-20 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-brand-600/5 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-brand-200 text-base font-bold px-4 py-1.5 rounded-full mb-4 border border-white/20">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" aria-hidden="true"></span>
+                Suscripción mensual · Cancela cuando quieras
+            </span>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
+                Elige tu
+                <span class="bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent">plan</span>
+            </h1>
+            <p class="text-brand-200 font-medium mt-3 text-base sm:text-lg max-w-xl mx-auto">Aprende a estructurar, automatizar y analizar tus números con IA. Empieza hoy y cancela en un clic cuando quieras.</p>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-10 pb-12 sm:pb-16">
+        <!-- Two-tier plan grid: stacked on mobile, side-by-side on desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-start mb-6">
+
+            <!-- BÁSICO -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 flex flex-col h-full">
+                <div class="flex items-center gap-3 mb-1">
+                    <div class="icon-glass w-11 h-11 bg-gradient-to-br from-slate-700 to-slate-900 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-slate-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h12M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Básico</h2>
+                </div>
+                <p class="text-slate-600 text-base sm:text-lg mb-5">Lo esencial para ordenar tus finanzas con IA.</p>
+
+                <div class="flex items-baseline gap-2 mb-1">
+                    <span class="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight">{{ basic_price }}</span>
+                    <span class="text-base sm:text-lg text-slate-500 font-semibold">{{ currency }} / mes</span>
+                </div>
+                <p class="text-base text-slate-500 mb-6">Facturación mensual. Cancela cuando quieras.</p>
+
+                <ul class="space-y-3 mb-7 flex-1">
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-slate-700 text-base sm:text-lg leading-snug">Acceso a los <strong class="text-slate-900">3 cursos (15 lecciones)</strong> de finanzas con IA</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-slate-700 text-base sm:text-lg leading-snug">Asistente <strong class="text-slate-900">Equinox Finance IA</strong> 24/7</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-slate-700 text-base sm:text-lg leading-snug">Certificado digital descargable</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-slate-700 text-base sm:text-lg leading-snug">Guías PDF descargables de cada lección</span>
+                    </li>
+                </ul>
+
+                <button data-plan="basic" class="plan-button group w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-brand-700 border-2 border-brand-600 hover:border-brand-700 py-3.5 px-4 rounded-xl font-bold text-base sm:text-lg transition-all">
+                    <span class="plan-button-label">Suscribirme a Básico</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- PRO (featured) -->
+            <div class="bg-white rounded-3xl shadow-2xl border-2 border-brand-300 p-6 sm:p-8 flex flex-col h-full relative md:-mt-3">
+                <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent-500 text-white text-base font-bold px-4 py-1.5 rounded-full shadow-md shadow-accent-500/30 whitespace-nowrap">
+                    MÁS POPULAR
+                </span>
+                <div class="flex items-center gap-3 mb-1 mt-2">
+                    <div class="icon-glass w-11 h-11 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z M18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.456-2.456L14.25 6l1.035-.259a3.375 3.375 0 0 0 2.456-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Pro</h2>
+                </div>
+                <p class="text-slate-600 text-base sm:text-lg mb-5">Todo Básico más las herramientas para automatizar de verdad.</p>
+
+                <div class="flex items-baseline gap-2 mb-1">
+                    <span class="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight">{{ pro_price }}</span>
+                    <span class="text-base sm:text-lg text-slate-500 font-semibold">{{ currency }} / mes</span>
+                </div>
+                <p class="text-base text-slate-500 mb-6">Facturación mensual. Cancela cuando quieras.</p>
+
+                <ul class="space-y-3 mb-7 flex-1">
+                    <li class="flex items-start gap-3">
+                        <span class="icon-glass w-6 h-6 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-slate-700 text-base sm:text-lg leading-snug"><strong class="text-slate-900">Todo lo del plan Básico</strong></span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="icon-glass w-6 h-6 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-slate-700 text-base sm:text-lg leading-snug"><strong class="text-slate-900">Tu herramienta financiera</strong>: tablero de flujo de efectivo y KPIs (capstone)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="icon-glass w-6 h-6 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-slate-700 text-base sm:text-lg leading-snug">Estudio de marketing con IA y plantillas premium</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="icon-glass w-6 h-6 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-slate-700 text-base sm:text-lg leading-snug">Soporte prioritario por correo</span>
+                    </li>
+                </ul>
+
+                <button data-plan="pro" class="plan-button group w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white py-3.5 px-4 rounded-xl font-bold text-base sm:text-lg transition-all shadow-xl shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-[1.02]">
+                    <span class="plan-button-label">Suscribirme a Pro</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Trust strip: Stripe security + cancel anytime -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-6">
+            <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-sm">
+                <div class="icon-glass w-9 h-9 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md shadow-green-500/30">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="text-base font-bold text-slate-900 leading-tight">Pago seguro con Stripe</p>
+                    <p class="text-base text-slate-500 leading-snug">Encriptación SSL de 256 bits</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-sm">
+                <div class="icon-glass w-9 h-9 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-500/30">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="text-base font-bold text-slate-900 leading-tight">Cancela cuando quieras</p>
+                    <p class="text-base text-slate-500 leading-snug">Sin permanencia · Gestiona tu plan en un clic</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Section -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-start gap-4">
+                <div class="icon-glass w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="font-semibold text-slate-900 text-base sm:text-lg">¿Necesitas ayuda?</p>
+                    <p class="text-slate-600 text-base mt-1 leading-relaxed">
+                        Si tienes preguntas sobre los planes o el pago, escríbenos a <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 hover:text-brand-700 font-semibold underline hover:no-underline">admin@equinoxfinance.mx</a> y te respondemos en 24 horas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var stripe = Stripe('{{ stripe_public_key }}');
+var spinnerHTML = '<svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg> Procesando...';
+
+document.querySelectorAll('.plan-button').forEach(function(button) {
+    button.addEventListener('click', function() {
+        var plan = button.getAttribute('data-plan');
+        var originalHTML = button.innerHTML;
+        // Disable all plan buttons while a session is being created.
+        document.querySelectorAll('.plan-button').forEach(function(b) { b.disabled = true; });
+        button.innerHTML = spinnerHTML;
+
+        fetch('{% url "payments:create_session" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({plan: plan})
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.error) {
+                alert('Error: ' + data.error);
+                document.querySelectorAll('.plan-button').forEach(function(b) { b.disabled = false; });
+                button.innerHTML = originalHTML;
+            } else {
+                stripe.redirectToCheckout({sessionId: data.sessionId});
+            }
+        })
+        .catch(function(error) {
+            console.error('Error:', error);
+            document.querySelectorAll('.plan-button').forEach(function(b) { b.disabled = false; });
+            button.innerHTML = originalHTML;
+        });
+    });
+});
+</script>
+{% endblock %}

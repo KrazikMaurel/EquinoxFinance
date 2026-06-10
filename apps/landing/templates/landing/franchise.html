@@ -1,0 +1,767 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tu plataforma de aprendizaje con agente IA · Equinox Finance Para Empresas y Socios{% endblock %}
+
+{% block content %}
+{% comment %}
+v3.56: Franchise sales page simplified to mirror the /mvp/ template per
+bugs.md. Same skeleton (Hero → Why Equinox Finance → Qué te entregamos → Planes →
+CTA band), same gradient-free palette (slate-900 + brand-blue + accent-orange
+CTAs), back-nav pill per design_rules.md §31.1. Content adapted to the
+"build your learning platform" pitch (vs /mvp/'s "build your startup MVP").
+The two pages now read as a coherent pair: same chrome, different product.
+{% endcomment %}
+
+<!-- HERO -->
+<section class="bg-slate-900 text-white relative overflow-hidden">
+    <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/5 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-10 sm:pb-20 relative z-10">
+        <!-- Back-to-home pill per design_rules.md §31.1 -->
+        <a href="{% url 'landing:index' %}" class="group inline-flex items-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-5 py-2.5 rounded-full font-semibold text-base md:text-lg mb-8 transition-all shadow-lg shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-105">
+            <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Volver al inicio
+        </a>
+
+      <div class="text-center">
+        {# v3.72: hero eyebrow pill removed per bugs.md #0 — the founders wanted a cleaner hero with the H1 leading directly. The pricing section header still carries the "Para empresas" identity, so the page positioning is preserved. #}
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-5">
+            Lanza tu propia <span class="text-accent-400">plataforma de aprendizaje</span> con <span class="text-accent-400">IA integrada</span> en 6 semanas
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-8">
+            <strong class="text-white">Arquitectamos tu academia digital a la medida.</strong> Convertimos todo tu material en una plataforma <strong class="text-white">100% funcional</strong> con tu marca, tu propio dominio y un agente de IA entrenado exclusivamente con tu contenido. Te entregamos todo listo para <strong class="text-white">empezar a vender tus cursos o capacitar a tu equipo,</strong> sin que tengas que armar nada desde cero.
+        </p>
+        <a href="{% url 'landing:franchise_contact' %}" class="inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-white font-semibold text-lg px-8 py-4 rounded-xl shadow-lg shadow-accent-500/30 hover:shadow-xl hover:shadow-accent-500/40 transition-all">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+            </svg>
+            Solicitar propuesta
+        </a>
+        <p class="text-slate-400 text-base mt-4 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <strong class="text-white">Respuesta personalizada</strong> en menos de 48 horas
+        </p>
+
+        <!-- Trust stats row -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+            <div class="bg-white/5 border border-white/10 rounded-xl py-4 px-3 text-center">
+                <span class="block text-3xl font-bold text-white leading-none">6 sem</span>
+                <span class="block text-slate-300 text-base mt-1">A producción</span>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl py-4 px-3 text-center">
+                <span class="block text-3xl font-bold text-white leading-none">100%</span>
+                <span class="block text-slate-300 text-base mt-1">Tu marca</span>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl py-4 px-3 text-center">
+                <span class="block text-3xl font-bold text-white leading-none">∞</span>
+                <span class="block text-slate-300 text-base mt-1">Lecciones y alumnos</span>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl py-4 px-3 text-center">
+                <span class="block text-3xl font-bold text-white leading-none">1</span>
+                <span class="block text-slate-300 text-base mt-1">Agente IA por curso</span>
+            </div>
+        </div>
+
+        <!-- Audience segments: chips listing who the franchise program is built for. -->
+        <p class="mt-12 text-slate-400 text-base uppercase tracking-wider font-semibold mb-4">Hecho a la medida de</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+            <span class="inline-flex items-center gap-2 bg-white/5 text-slate-100 text-base font-semibold px-4 py-2 rounded-full border border-white/10">
+                <svg class="w-4 h-4 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/>
+                </svg>
+                Universidades
+            </span>
+            <span class="inline-flex items-center gap-2 bg-white/5 text-slate-100 text-base font-semibold px-4 py-2 rounded-full border border-white/10">
+                <svg class="w-4 h-4 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                </svg>
+                Empresas
+            </span>
+            <span class="inline-flex items-center gap-2 bg-white/5 text-slate-100 text-base font-semibold px-4 py-2 rounded-full border border-white/10">
+                <svg class="w-4 h-4 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>
+                </svg>
+                Asociaciones profesionales
+            </span>
+            <span class="inline-flex items-center gap-2 bg-white/5 text-slate-100 text-base font-semibold px-4 py-2 rounded-full border border-white/10">
+                <svg class="w-4 h-4 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"/>
+                </svg>
+                Capacitadores
+            </span>
+            <span class="inline-flex items-center gap-2 bg-white/5 text-slate-100 text-base font-semibold px-4 py-2 rounded-full border border-white/10">
+                <svg class="w-4 h-4 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
+                </svg>
+                ONGs
+            </span>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- WHY YOCODE
+     v3.62: Section enhanced per bugs.md (item 0). Adds a contextual subtitle,
+     a "Construirlo tú mismo · Lanzar con Equinox Finance" comparison panel that makes
+     the "no reinventes la rueda" headline visual, and richer feature cards
+     (numbered watermark + icon-glass + .feature-card hover delight + outcome
+     footer). All within the franchise no-background-gradient rule. -->
+<section class="bg-white py-16 sm:py-20 lg:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section header -->
+        <div class="text-center max-w-3xl mx-auto mb-12 md:mb-14">
+            <span class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 text-base font-semibold px-4 py-1.5 rounded-full mb-5 border border-brand-100">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                ¿Por qué elegirnos?
+            </span>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-5">
+                No reinventes la rueda, enfócate en <span class="text-accent-600">escalar tu modelo de negocio</span>.
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                Construir un sistema de aprendizaje con un agente de IA in-house significa <strong class="text-slate-900">desviar recursos valiosos hacia el desarrollo y mantenimiento técnico continuo</strong>. En Equinox Finance arquitectamos la solución de principio a fin: te entregamos un producto robusto y funcional en cuestión de semanas, eliminando la fricción técnica para que tu equipo se dedique a lo que verdaderamente importa: <strong class="text-slate-900">cerrar negocios y dominar tu mercado</strong>.
+            </p>
+        </div>
+
+        <!-- Comparison panel: build it yourself vs Equinox Finance -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mb-14 md:mb-16">
+            <!-- LEFT: Build it yourself (muted) -->
+            <div class="bg-slate-50 rounded-2xl p-6 md:p-7 border border-slate-200 relative">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-11 h-11 bg-slate-200 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-base font-semibold text-slate-500 uppercase tracking-wider leading-none mb-1">El camino lento</p>
+                        <p class="text-slate-700 font-bold text-lg leading-none">Construirlo tú mismo</p>
+                    </div>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-200 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </span>
+                        <span class="text-base text-slate-600 leading-relaxed">De 6 a 12 meses de desarrollo con equipo técnico dedicado</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-200 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </span>
+                        <span class="text-base text-slate-600 leading-relaxed">Decenas de miles de dólares en programación, diseño e integraciones</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-200 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </span>
+                        <span class="text-base text-slate-600 leading-relaxed">Conectar pagos, certificados y agente IA por separado</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-200 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </span>
+                        <span class="text-base text-slate-600 leading-relaxed">Mantener servidores, seguridad y actualizaciones cada mes</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- RIGHT: With Equinox Finance (featured) -->
+            <div class="feature-card bg-white rounded-2xl p-6 md:p-7 border-2 border-brand-200 shadow-xl shadow-brand-500/10 hover:shadow-2xl hover:-translate-y-1 transition-all relative">
+                <span class="absolute -top-3 left-6 inline-flex items-center gap-1.5 bg-accent-500 text-white text-base font-semibold px-3 py-1 rounded-full shadow-md shadow-accent-500/30">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>
+                    </svg>
+                    Atajo inteligente
+                </span>
+                <div class="flex items-center gap-3 mb-5 mt-2">
+                    <div class="icon-glass w-11 h-11 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/20 flex-shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-base font-semibold text-brand-700 uppercase tracking-wider leading-none mb-1">El atajo probado</p>
+                        <p class="text-slate-900 font-bold text-lg leading-none">Lanzar con Equinox Finance</p>
+                    </div>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </span>
+                        <span class="text-base text-slate-700 leading-relaxed"><strong class="text-slate-900">6 semanas</strong> de tu contenido a producción</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </span>
+                        <span class="text-base text-slate-700 leading-relaxed">Desde <strong class="text-slate-900">$1,499 USD</strong> de setup, sin sorpresas en la factura</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </span>
+                        <span class="text-base text-slate-700 leading-relaxed">Pagos, certificados y <strong class="text-slate-900">agente IA</strong> ya integrados</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </span>
+                        <span class="text-base text-slate-700 leading-relaxed">Soporte y actualizaciones mensuales <strong class="text-slate-900">incluidos</strong></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Three benefit cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="feature-card group bg-white rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-xl hover:-translate-y-1 transition-all relative overflow-hidden flex flex-col">
+                <span aria-hidden="true" class="absolute top-4 right-5 text-7xl font-extrabold text-brand-50 leading-none select-none pointer-events-none">01</span>
+                <div class="p-7 pb-6 flex-1 relative">
+                    <div class="icon-glass w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/20 mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg md:text-xl mb-2">Tu contenido, creado con IA</h3>
+                    <p class="text-slate-600 text-base leading-relaxed">Desde el panel de admin <strong class="text-slate-900">creas tus lecciones y recursos con ayuda de los agentes de IA</strong> integrados en la plataforma. Tú diriges la estrategia y la IA acelera la producción del material.</p>
+                </div>
+                <div class="px-7 py-4 bg-brand-50 border-t border-brand-100 flex items-center gap-3 group-hover:bg-brand-100/70 transition-colors relative">
+                    <span class="icon-glass w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center shadow-md shadow-brand-600/30 flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </span>
+                    <div class="leading-tight">
+                        <p class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Velocidad</p>
+                        <p class="text-base text-brand-900 font-bold">Listo en semanas, no meses</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="feature-card group bg-white rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-xl hover:-translate-y-1 transition-all relative overflow-hidden flex flex-col">
+                <span aria-hidden="true" class="absolute top-4 right-5 text-7xl font-extrabold text-brand-50 leading-none select-none pointer-events-none">02</span>
+                <div class="p-7 pb-6 flex-1 relative">
+                    <div class="icon-glass w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/20 mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg md:text-xl mb-2">Agente IA entrenado con tu material</h3>
+                    <p class="text-slate-600 text-base leading-relaxed">Tus alumnos preguntan, el agente responde con <strong class="text-slate-900">tu contenido</strong>, no con Google. Sin distracciones ni temas fuera de alcance.</p>
+                </div>
+                <div class="px-7 py-4 bg-brand-50 border-t border-brand-100 flex items-center gap-3 group-hover:bg-brand-100/70 transition-colors relative">
+                    <span class="icon-glass w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center shadow-md shadow-brand-600/30 flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/>
+                        </svg>
+                    </span>
+                    <div class="leading-tight">
+                        <p class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Disponibilidad</p>
+                        <p class="text-base text-brand-900 font-bold">Disponible 24 / 7 para tus alumnos</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="feature-card group bg-white rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-xl hover:-translate-y-1 transition-all relative overflow-hidden flex flex-col">
+                <span aria-hidden="true" class="absolute top-4 right-5 text-7xl font-extrabold text-brand-50 leading-none select-none pointer-events-none">03</span>
+                <div class="p-7 pb-6 flex-1 relative">
+                    <div class="icon-glass w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/20 mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg md:text-xl mb-2">Lista para vender o capacitar</h3>
+                    <p class="text-slate-600 text-base leading-relaxed">Pagos con Stripe, certificados, panel de admin, privacidad: la misma plataforma que <strong class="text-slate-900">Equinox Finance opera todos los días</strong>.</p>
+                </div>
+                <div class="px-7 py-4 bg-brand-50 border-t border-brand-100 flex items-center gap-3 group-hover:bg-brand-100/70 transition-colors relative">
+                    <span class="icon-glass w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center shadow-md shadow-brand-600/30 flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                        </svg>
+                    </span>
+                    <div class="leading-tight">
+                        <p class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Confianza</p>
+                        <p class="text-base text-brand-900 font-bold">Probada todos los días en Equinox Finance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT YOU GET
+     v3.62: Section converted to dark-mode surface (solid slate-900, no gradient
+     per franchise palette rule) so the page alternates dark/light/dark/light.
+     Cards use bg-white/5 + border-white/10 glass + brand-600 icon-glass chips,
+     each with a small all-caps category eyebrow for visual rhythm.
+     v3.64: Mobile compaction per bugs.md item 1. Grid is now 2-col from
+     mobile (was 1-col), padding p-4 then p-6 on sm+, icon w-10 then w-12,
+     eyebrow hidden on phone, description hidden on phone (icon + title only
+     on mobile). Section vertical padding tightened on mobile. Desktop is
+     unchanged. -->
+<section class="bg-slate-900 text-white py-12 sm:py-20 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-10 left-1/4 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Section header -->
+        <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-14">
+            <span class="inline-flex items-center gap-2 bg-brand-500/15 text-brand-300 text-base font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-5 border border-brand-500/30">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
+                </svg>
+                Qué te entregamos
+            </span>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-3 sm:mb-4">
+                La arquitectura de tu <span class="text-accent-400">nueva academia digital</span>.
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                Convertimos tu visión en una plataforma <strong class="text-white">100% alineada a tu identidad corporativa</strong>. El despliegue incluye 8 componentes operativos desde el primer día, <strong class="text-white">sin costos ocultos ni sorpresas</strong>.
+            </p>
+        </div>
+
+        <!-- 8 feature cards on a dark surface. Mobile: 2-col tight grid; desktop: 4-col with eyebrow + description. -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-6">
+            <!-- 1. Tu marca, tu dominio -->
+            <div class="feature-card group bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:border-brand-400/50 hover:bg-white/10 hover:-translate-y-1 transition-all relative">
+                <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-brand-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md sm:shadow-lg shadow-brand-600/30 mb-3 sm:mb-5">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                    </svg>
+                </div>
+                <p class="hidden sm:block text-xs font-semibold text-brand-300 uppercase tracking-wider mb-1">Marca</p>
+                <p class="font-bold text-white text-base md:text-lg leading-tight sm:leading-snug sm:mb-1.5">Presencia institucional</p>
+                <p class="hidden sm:block text-base text-slate-400 leading-snug">Tu propia URL, logo y paleta de colores. El sitio es completamente tuyo.</p>
+            </div>
+            <!-- 2. Agente IA integrado -->
+            <div class="feature-card group bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:border-brand-400/50 hover:bg-white/10 hover:-translate-y-1 transition-all relative">
+                <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-brand-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md sm:shadow-lg shadow-brand-600/30 mb-3 sm:mb-5">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                    </svg>
+                </div>
+                <p class="hidden sm:block text-xs font-semibold text-brand-300 uppercase tracking-wider mb-1">Inteligencia</p>
+                <p class="font-bold text-white text-base md:text-lg leading-tight sm:leading-snug sm:mb-1.5">Inteligencia Artificial dedicada</p>
+                <p class="hidden sm:block text-base text-slate-400 leading-snug">Un asistente entrenado estrictamente con tu capital intelectual, garantizando respuestas precisas para tus usuarios.</p>
+            </div>
+            <!-- 3. Pagos y certificados -->
+            <div class="feature-card group bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:border-brand-400/50 hover:bg-white/10 hover:-translate-y-1 transition-all relative">
+                <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-brand-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md sm:shadow-lg shadow-brand-600/30 mb-3 sm:mb-5">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+                    </svg>
+                </div>
+                <p class="hidden sm:block text-xs font-semibold text-brand-300 uppercase tracking-wider mb-1">Cobros</p>
+                <p class="font-bold text-white text-base md:text-lg leading-tight sm:leading-snug sm:mb-1.5">Ecosistema de cobros y certificaciones</p>
+                <p class="hidden sm:block text-base text-slate-400 leading-snug">Pasarelas de pago listas y generación automática de diplomas al terminar los módulos.</p>
+            </div>
+            <!-- 4. Panel de admin -->
+            <div class="feature-card group bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:border-brand-400/50 hover:bg-white/10 hover:-translate-y-1 transition-all relative">
+                <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-brand-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md sm:shadow-lg shadow-brand-600/30 mb-3 sm:mb-5">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 18L9 11.25l4.306 4.306a11.95 11.95 0 015.814-5.518l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+                    </svg>
+                </div>
+                <p class="hidden sm:block text-xs font-semibold text-brand-300 uppercase tracking-wider mb-1">Métricas</p>
+                <p class="font-bold text-white text-base md:text-lg leading-tight sm:leading-snug sm:mb-1.5">Inteligencia de negocio</p>
+                <p class="hidden sm:block text-base text-slate-400 leading-snug">Un panel centralizado para monitorear el desempeño de los alumnos y el flujo de ingresos.</p>
+            </div>
+            <!-- 5. Diseño responsive -->
+            <div class="feature-card group bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:border-brand-400/50 hover:bg-white/10 hover:-translate-y-1 transition-all relative">
+                <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-brand-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md sm:shadow-lg shadow-brand-600/30 mb-3 sm:mb-5">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/>
+                    </svg>
+                </div>
+                <p class="hidden sm:block text-xs font-semibold text-brand-300 uppercase tracking-wider mb-1">Dispositivos</p>
+                <p class="font-bold text-white text-base md:text-lg leading-tight sm:leading-snug sm:mb-1.5">Navegación multiplataforma</p>
+                <p class="hidden sm:block text-base text-slate-400 leading-snug">Operación fluida y profesional desde cualquier smartphone, tablet o equipo de escritorio.</p>
+            </div>
+            <!-- 6. Correos automáticos -->
+            <div class="feature-card group bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:border-brand-400/50 hover:bg-white/10 hover:-translate-y-1 transition-all relative">
+                <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-brand-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md sm:shadow-lg shadow-brand-600/30 mb-3 sm:mb-5">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                    </svg>
+                </div>
+                <p class="hidden sm:block text-xs font-semibold text-brand-300 uppercase tracking-wider mb-1">Comunicación</p>
+                <p class="font-bold text-white text-base md:text-lg leading-tight sm:leading-snug sm:mb-1.5">Comunicaciones automatizadas</p>
+                <p class="hidden sm:block text-base text-slate-400 leading-snug">Flujos de correo listos para altas, recuperación de accesos y avisos importantes.</p>
+            </div>
+            <!-- 7. Privacidad por diseño -->
+            <div class="feature-card group bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:border-brand-400/50 hover:bg-white/10 hover:-translate-y-1 transition-all relative">
+                <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-brand-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md sm:shadow-lg shadow-brand-600/30 mb-3 sm:mb-5">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                    </svg>
+                </div>
+                <p class="hidden sm:block text-xs font-semibold text-brand-300 uppercase tracking-wider mb-1">Privacidad</p>
+                <p class="font-bold text-white text-base md:text-lg leading-tight sm:leading-snug sm:mb-1.5">Máxima confidencialidad</p>
+                <p class="hidden sm:block text-base text-slate-400 leading-snug">Infraestructura segura donde tu base de datos te pertenece por completo y nunca alimenta modelos públicos de IA.</p>
+            </div>
+            <!-- 8. Lecciones ilimitadas -->
+            <div class="feature-card group bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:border-brand-400/50 hover:bg-white/10 hover:-translate-y-1 transition-all relative">
+                <div class="icon-glass w-10 h-10 sm:w-12 sm:h-12 bg-brand-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md sm:shadow-lg shadow-brand-600/30 mb-3 sm:mb-5">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <p class="hidden sm:block text-xs font-semibold text-brand-300 uppercase tracking-wider mb-1">Contenido</p>
+                <p class="font-bold text-white text-base md:text-lg leading-tight sm:leading-snug sm:mb-1.5">Escalabilidad de contenido</p>
+                <p class="hidden sm:block text-base text-slate-400 leading-snug">Capacidad para alojar cursos y lecciones ilimitadas, adaptándose al crecimiento de tu empresa.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING
+     v3.62: Section enhanced per bugs.md (item 2). Header gained a subtitle
+     line; "Incluido en cada plan" trust strip added between the heading and
+     the tier cards so the prospect sees the common floor before comparing
+     deltas; tier cards now use icon-glass on the saturated tier icon
+     containers, a "Ideal para …" sub-label, a vertically rhythmic price
+     block, and a pill-pair (setup + monthly) at the bottom of the price
+     header. Featured tier 2 keeps its accent-orange treatment but gains a
+     stronger lift on hover. -->
+<section id="planes" class="bg-white py-16 sm:py-20 lg:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section header -->
+        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+            <span class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 text-base font-semibold px-4 py-1.5 rounded-full mb-5 border border-brand-100">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/>
+                </svg>
+                Plan de inversión
+            </span>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-4">Opciones de inversión a la medida de tu <span class="text-accent-600">crecimiento</span>.</h2>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">Tres planes diseñados para que sepas exactamente en qué estás invirtiendo desde el primer día. <strong class="text-slate-900">Sin facturas sorpresa</strong>. Arranca con lo que necesitas hoy: si tú creces, nosotros hacemos crecer la plataforma contigo.</p>
+        </div>
+
+        <!-- Trust strip: what every plan includes (v3.64 enhanced per bugs.md item 0)
+             Floating accent-orange header badge sits above a brand-50 panel with
+             brand-200 double-strength border. Each item gets a w-12 icon-glass
+             chip with a green-500 "check" overlay so the "included" message
+             lands instantly. Desktop adds subtle vertical dividers between
+             items for a "feature shelf" look. -->
+        <div class="max-w-5xl mx-auto mb-10 md:mb-14 relative pt-3">
+            <span class="absolute -top-0.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 bg-accent-500 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg shadow-accent-500/30 whitespace-nowrap z-10">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+                Incluido de base en cualquier plan
+            </span>
+            {# v3.71: mobile-first layout per bugs.md #0. Was grid-cols-2 on phones with w-12 icons + long bold labels — the right column overflowed on 375px viewports. Now single-column on mobile (each row gets the full container width), 2-col at sm:, 4-col with vertical dividers at md:+. Each mobile row gets a subtle bottom divider for visual rhythm; dividers vanish at sm:+ where the grid takes over. #}
+            <div class="bg-brand-50 border-2 border-brand-100 rounded-2xl p-5 sm:p-6 md:p-7 pt-7 sm:pt-8 md:pt-9 shadow-md shadow-brand-500/5">
+                <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-2 md:divide-x md:divide-brand-100 divide-y divide-brand-100 sm:divide-y-0">
+                    <li class="flex items-center gap-3 pt-3 sm:pt-0 md:px-4 md:first:pl-0 md:last:pr-0">
+                        <div class="relative flex-shrink-0">
+                            <span class="icon-glass w-11 h-11 sm:w-12 sm:h-12 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/30">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                                </svg>
+                            </span>
+                            <span aria-hidden="true" class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-brand-50 flex items-center justify-center shadow-sm">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <span class="text-base font-bold text-slate-900 leading-snug">Identidad completa (tu marca y URL)</span>
+                    </li>
+                    <li class="flex items-center gap-3 pt-3 sm:pt-0 md:px-4 md:first:pl-0 md:last:pr-0">
+                        <div class="relative flex-shrink-0">
+                            <span class="icon-glass w-11 h-11 sm:w-12 sm:h-12 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/30">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                                </svg>
+                            </span>
+                            <span aria-hidden="true" class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-brand-50 flex items-center justify-center shadow-sm">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <span class="text-base font-bold text-slate-900 leading-snug">Asistente de IA</span>
+                    </li>
+                    <li class="flex items-center gap-3 pt-3 sm:pt-0 md:px-4 md:first:pl-0 md:last:pr-0">
+                        <div class="relative flex-shrink-0">
+                            <span class="icon-glass w-11 h-11 sm:w-12 sm:h-12 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/30">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+                                </svg>
+                            </span>
+                            <span aria-hidden="true" class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-brand-50 flex items-center justify-center shadow-sm">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <span class="text-base font-bold text-slate-900 leading-snug">Pasarela de pagos configurada</span>
+                    </li>
+                    <li class="flex items-center gap-3 pt-3 sm:pt-0 md:px-4 md:first:pl-0 md:last:pr-0">
+                        <div class="relative flex-shrink-0">
+                            <span class="icon-glass w-11 h-11 sm:w-12 sm:h-12 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/30">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                                </svg>
+                            </span>
+                            <span aria-hidden="true" class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-brand-50 flex items-center justify-center shadow-sm">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <span class="text-base font-bold text-slate-900 leading-snug">Respaldo, soporte y actualizaciones</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-7">
+
+            <!-- Tier 1: Lanzamiento -->
+            <div class="bg-white rounded-2xl p-7 border border-slate-200 hover:border-brand-300 hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="icon-glass w-11 h-11 bg-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-600/30 flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <p class="text-xs font-semibold text-brand-700 uppercase tracking-wider mb-0.5">Plan</p>
+                        <p class="text-lg font-bold text-slate-900">Lanzamiento</p>
+                    </div>
+                </div>
+                <p class="text-slate-600 text-base mb-5 leading-relaxed">Para lanzar tu primer curso rápido y bien hecho.</p>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Inversión</p>
+                    <p class="text-3xl font-bold text-slate-900 leading-none mb-1">$1,499 <span class="text-base text-slate-500 font-semibold">USD</span> <span class="text-base text-slate-500 font-medium">(Setup)</span></p>
+                    <p class="text-lg font-semibold text-brand-700 leading-none mt-2">+ $349 USD/mes</p>
+                </div>
+                <ul class="space-y-3 text-base text-slate-700 mb-6 flex-1">
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Plataforma con tu marca y dominio.</strong></span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">1 curso publicado</strong> y listo para venta.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Agente IA</strong> para atención 24/7.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Cobros (Stripe) y certificados</strong> en automático.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Capacitación 1 a 1</strong> para que la administres.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-brand-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Soporte y mantenimiento</strong> mensual incluido.</span>
+                    </li>
+                </ul>
+                <a href="{% url 'landing:franchise_contact' %}?plan=lanzamiento" class="block w-full text-center bg-white hover:bg-slate-50 text-brand-700 hover:text-brand-800 border-2 border-brand-600 hover:border-brand-700 font-semibold text-base px-6 py-3 rounded-xl transition-all">
+                    Agendar reunión
+                </a>
+            </div>
+
+            <!-- Tier 2: Crecimiento (FEATURED) -->
+            <div class="bg-white rounded-2xl p-7 border-2 border-accent-500 shadow-xl shadow-accent-500/10 hover:shadow-2xl hover:-translate-y-2 transition-all relative flex flex-col md:scale-[1.02]">
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent-500 text-white text-base font-semibold px-4 py-1 rounded-full shadow-md shadow-accent-500/30 flex items-center gap-1.5 whitespace-nowrap">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+                    Recomendado
+                </span>
+                <div class="flex items-center gap-3 mb-4 mt-2">
+                    <div class="icon-glass w-11 h-11 bg-accent-500 rounded-xl flex items-center justify-center shadow-md shadow-accent-500/30 flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <p class="text-xs font-semibold text-accent-700 uppercase tracking-wider mb-0.5">Plan</p>
+                        <p class="text-lg font-bold text-slate-900">Crecimiento</p>
+                    </div>
+                </div>
+                <p class="text-slate-600 text-base mb-5 leading-relaxed">Para PyMES y agencias listas para escalar.</p>
+                <div class="bg-accent-50 border border-accent-200 rounded-xl p-4 mb-6">
+                    <p class="text-xs font-semibold text-accent-700 uppercase tracking-wider mb-2">Inversión</p>
+                    <p class="text-3xl font-bold text-accent-600 leading-none mb-1">$3,999 <span class="text-base text-slate-500 font-semibold">USD</span> <span class="text-base text-slate-500 font-medium">(Setup)</span></p>
+                    <p class="text-lg font-semibold text-accent-700 leading-none mt-2">+ $899 USD/mes</p>
+                </div>
+                <ul class="space-y-3 text-base text-slate-700 mb-6 flex-1">
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-accent-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Todo el plan Lanzamiento.</strong></span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-accent-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Hasta 5 cursos</strong> o submarcas.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-accent-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">100% marca blanca</strong> (cero sellos).</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-accent-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Agente IA</strong> entrenado con tu voz y material específico.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-accent-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Analítica y reportes</strong> avanzados.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-accent-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Soporte prioritario</strong> para tu equipo.</span>
+                    </li>
+                </ul>
+                <a href="{% url 'landing:franchise_contact' %}?plan=crecimiento" class="block w-full text-center bg-accent-500 hover:bg-accent-600 text-white font-semibold text-base px-6 py-3 rounded-xl shadow-md shadow-accent-500/30 hover:shadow-lg hover:shadow-accent-500/40 transition-all">
+                    Agendar reunión
+                </a>
+            </div>
+
+            <!-- Tier 3: Plan a la Medida -->
+            <div class="bg-white rounded-2xl p-7 border border-slate-200 hover:border-slate-400 hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="icon-glass w-11 h-11 bg-slate-900 rounded-xl flex items-center justify-center shadow-md shadow-slate-900/30 flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-0.5">Plan</p>
+                        <p class="text-lg font-bold text-slate-900">A la Medida</p>
+                    </div>
+                </div>
+                <p class="text-slate-600 text-base mb-5 leading-relaxed">Para empresas y universidades con operación compleja.</p>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Inversión</p>
+                    <p class="text-2xl md:text-3xl font-bold text-slate-900 leading-tight mb-1">Cotización a la medida</p>
+                    <p class="text-lg font-semibold text-slate-700 leading-none mt-2">SLA dedicado</p>
+                </div>
+                <ul class="space-y-3 text-base text-slate-700 mb-6 flex-1">
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Todo el plan Crecimiento.</strong></span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Conexión con tu ecosistema</strong> (LMS, ERP, SSO, APIs).</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Arquitectura de IA dedicada</strong> (o usa tu API key).</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Diseño UX e identidad visual</strong> a la medida.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Equipo de implementación</strong> exclusivo.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 bg-slate-100 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span><strong class="text-slate-900">Capacitación técnica y soporte (SLA)</strong> mensual.</span>
+                    </li>
+                </ul>
+                <a href="{% url 'landing:franchise_contact' %}?plan=medida" class="block w-full text-center bg-slate-900 hover:bg-slate-800 text-white font-semibold text-base px-6 py-3 rounded-xl shadow-md transition-all">
+                    Agendar reunión
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="bg-slate-900 text-white py-14 sm:py-16 relative overflow-hidden">
+    <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full pointer-events-none">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-10 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div class="icon-glass w-16 h-16 mx-auto mb-5 bg-accent-500 rounded-2xl flex items-center justify-center shadow-lg shadow-accent-500/30">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight mb-3">¿Listo para <span class="text-accent-400">arrancar</span>?</h2>
+        <p class="text-slate-300 text-base sm:text-lg mb-7">Platícanos qué quieres enseñar. <strong class="text-white">Analizamos tu proyecto</strong> y en menos de <strong class="text-white">48 horas</strong> recibes una propuesta 100% personalizada.</p>
+        <a href="{% url 'landing:franchise_contact' %}" class="inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-white font-semibold text-lg px-8 py-4 rounded-xl shadow-lg shadow-accent-500/30 hover:shadow-xl hover:shadow-accent-500/40 transition-all">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+            </svg>
+            Solicitar propuesta
+        </a>
+    </div>
+</section>
+{% endblock %}

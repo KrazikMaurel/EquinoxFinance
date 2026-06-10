@@ -1,0 +1,107 @@
+{% extends "notifications/emails/base_email.html" %}
+
+{% block title %}Tu pase gratuito de Equinox Finance está por vencer{% endblock %}
+
+{% block content %}
+<h1 style="color: #0f172a; font-size: 24px; font-weight: 700; margin: 0 0 16px 0;">
+    Hola {{ first_name }}, tu acceso de cortes&iacute;a est&aacute; por vencer
+</h1>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+    Te quer&iacute;amos avisar que el <strong>pase gratuito</strong> que recibiste durante
+    la fase Beta de Equinox Finance est&aacute; por terminar. Ahora la plataforma est&aacute; en
+    versi&oacute;n <strong>production-ready</strong>: el lugar donde aprendes a
+    <strong>dominar tus finanzas con IA</strong>: presupuestos, conciliaciones, reportes
+    y automatizaciones reales, sin depender de un programador.
+</p>
+
+<!-- Warning callout: what changes when free access ends -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #fff7ed; border-left: 4px solid #f97316; border-radius: 0 12px 12px 0; margin: 24px 0;">
+    <tr>
+        <td style="padding: 20px 24px;">
+            <p style="color: #9a3412; font-size: 14px; font-weight: 700; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                &#9888;&#65039; Qu&eacute; cambia
+            </p>
+            <p style="color: #7c2d12; font-size: 15px; line-height: 1.6; margin: 0;">
+                Cuando tu pase gratuito termine, perder&aacute;s acceso al curso completo
+                y al asistente IA que construye contigo. Tu progreso, tus proyectos y tu
+                certificado quedan guardados; reactivas todo en cuanto completes tu pago.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #334155; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+    Para mantener tu acceso de por vida:
+</p>
+
+<!-- What you get with paid access -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 24px;">
+    <tr>
+        <td style="padding: 8px 0;">
+            <strong style="color: #0f172a;">&#10003;</strong>
+            <span style="color: #475569;">10 lecciones del certificado + diploma digital descargable.</span>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 0;">
+            <strong style="color: #0f172a;">&#10003;</strong>
+            <span style="color: #475569;">Trabajo profesional (seguridad y control de versiones).</span>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 0;">
+            <strong style="color: #0f172a;">&#10003;</strong>
+            <span style="color: #475569;">Herramientas reales: mini-proyectos para vida diaria, trabajo y negocio.</span>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 0;">
+            <strong style="color: #0f172a;">&#10003;</strong>
+            <span style="color: #475569;">Asistente Equinox Finance AI que construye contigo en cada lecci&oacute;n.</span>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 0;">
+            <strong style="color: #0f172a;">&#10003;</strong>
+            <span style="color: #475569;">Garant&iacute;a de 7 d&iacute;as, devoluci&oacute;n sin preguntas.</span>
+        </td>
+    </tr>
+</table>
+
+<!-- Pricing block -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #064e3b 0%, #10b981 100%); border-radius: 12px; margin-bottom: 24px;">
+    <tr>
+        <td style="padding: 24px; text-align: center; color: #ffffff;">
+            <p style="color: #a7f3d0; font-size: 14px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                Pago &uacute;nico
+            </p>
+            <p style="color: #ffffff; margin: 0; font-size: 14px; text-decoration: line-through; opacity: 0.6;">
+                $1,200 MXN
+            </p>
+            <p style="color: #ffffff; margin: 4px 0 0 0; font-size: 36px; font-weight: 700; line-height: 1;">
+                {{ course_price }} MXN
+            </p>
+            <p style="color: #a7f3d0; font-size: 14px; margin: 8px 0 0 0;">
+                Acceso de por vida, sin pagos recurrentes
+            </p>
+        </td>
+    </tr>
+</table>
+
+<!-- CTA Button -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td align="center" style="padding: 0 0 24px 0;">
+            <a href="{{ checkout_url }}" style="display: inline-block; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);">
+                Mantener mi acceso &rarr;
+            </a>
+        </td>
+    </tr>
+</table>
+
+<p style="color: #64748b; font-size: 14px; line-height: 1.5; margin: 24px 0 0 0; text-align: center;">
+    Gracias por probar Equinox Finance durante la fase Beta. Si tienes preguntas, escr&iacute;benos a
+    <a href="mailto:admin@equinoxfinance.mx" style="color: #059669; text-decoration: none;">admin@equinoxfinance.mx</a>.
+</p>
+{% endblock %}

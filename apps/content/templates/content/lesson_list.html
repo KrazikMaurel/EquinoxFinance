@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load content_extras %}
+
+{% block title %}Todas las Lecciones{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-slate-900 mb-8">Todas las Lecciones</h1>
+
+    <div class="space-y-4">
+        {% for lesson in lessons %}
+        <a href="{{ lesson.get_absolute_url }}" class="block bg-white rounded-xl shadow-sm border border-slate-200 p-6 card-hover">
+            <div class="flex items-center gap-4">
+                {% if lesson|is_course_lesson %}
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center {% if lesson.lesson_type == 'foundation' %}bg-brand-100 text-brand-600{% else %}bg-accent-100 text-accent-600{% endif %}">
+                    <span class="text-lg font-bold">{{ lesson.number }}</span>
+                </div>
+                {% else %}
+                <div class="icon-glass w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-indigo-500 via-blue-600 to-cyan-600 shadow-md shadow-indigo-500/30">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/>
+                    </svg>
+                </div>
+                {% endif %}
+                <div class="flex-1">
+                    <h2 class="text-lg font-semibold text-slate-900">{{ lesson.title }}</h2>
+                    <p class="text-slate-600 text-base">{{ lesson.subtitle }}</p>
+                </div>
+                {% if progress|get_item:lesson.id %}
+                <span class="text-green-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </span>
+                {% endif %}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,286 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ inquiry.full_name }} · Solicitud · Equinox Finance{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <!-- Hero -->
+    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-10 w-64 h-64 bg-accent-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <a href="{% url 'administration:franchise_list' %}" class="inline-flex items-center gap-2 text-brand-200 hover:text-white text-base font-semibold mb-4 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/></svg>
+                Volver a solicitudes
+            </a>
+
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <div class="icon-glass w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/30 flex-shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-bold">{{ inquiry.full_name }}</h1>
+                        <p class="text-brand-200 text-base sm:text-lg">{{ inquiry.email }}{% if inquiry.organization %} · {{ inquiry.organization }}{% endif %}</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    {% if inquiry.handled %}
+                    <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 text-base font-semibold px-3 py-1.5 rounded-md border border-emerald-500/30">
+                        <span class="w-2 h-2 bg-emerald-400 rounded-full"></span>Atendida
+                    </span>
+                    {% else %}
+                    <span class="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 text-base font-semibold px-3 py-1.5 rounded-md border border-amber-500/30">
+                        <span class="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>Sin atender
+                    </span>
+                    {% endif %}
+                    <span class="inline-flex items-center gap-1.5 bg-brand-500/20 text-brand-300 text-base font-semibold px-3 py-1.5 rounded-md border border-brand-500/30">
+                        {{ inquiry.get_plan_interest_display }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'administration/_admin_nav.html' with active='franchise' %}
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        {% if messages %}
+        <div class="mb-6 space-y-2">
+            {% for message in messages %}
+            <div class="rounded-xl border p-4 text-base {% if message.tags == 'success' %}bg-emerald-50 border-emerald-200 text-emerald-800{% elif message.tags == 'error' %}bg-red-50 border-red-200 text-red-800{% elif message.tags == 'warning' %}bg-amber-50 border-amber-200 text-amber-900{% else %}bg-slate-50 border-slate-200 text-slate-800{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="grid lg:grid-cols-3 gap-6">
+            <!-- LEFT: lead details (2/3) -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Contact info card -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-md shadow-slate-200/30 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 bg-slate-50">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                            </svg>
+                            Datos del prospecto
+                        </h2>
+                    </div>
+                    <dl class="divide-y divide-slate-100">
+                        <div class="px-6 py-3 flex flex-col sm:flex-row sm:gap-6">
+                            <dt class="text-base font-semibold text-slate-500 sm:w-48 flex-shrink-0">Nombre</dt>
+                            <dd class="text-base text-slate-900">{{ inquiry.full_name }}</dd>
+                        </div>
+                        <div class="px-6 py-3 flex flex-col sm:flex-row sm:gap-6">
+                            <dt class="text-base font-semibold text-slate-500 sm:w-48 flex-shrink-0">Correo</dt>
+                            <dd class="text-base text-slate-900">
+                                <a href="mailto:{{ inquiry.email }}" class="text-brand-600 hover:text-brand-700 underline">{{ inquiry.email }}</a>
+                            </dd>
+                        </div>
+                        <div class="px-6 py-3 flex flex-col sm:flex-row sm:gap-6">
+                            <dt class="text-base font-semibold text-slate-500 sm:w-48 flex-shrink-0">Teléfono / WhatsApp</dt>
+                            <dd class="text-base text-slate-900">{{ inquiry.phone|default:"(no especificado)"|stringformat:"s" }}</dd>
+                        </div>
+                        <div class="px-6 py-3 flex flex-col sm:flex-row sm:gap-6">
+                            <dt class="text-base font-semibold text-slate-500 sm:w-48 flex-shrink-0">Organización</dt>
+                            <dd class="text-base text-slate-900">{{ inquiry.organization|default:"(no especificada)"|stringformat:"s" }}</dd>
+                        </div>
+                        <div class="px-6 py-3 flex flex-col sm:flex-row sm:gap-6">
+                            <dt class="text-base font-semibold text-slate-500 sm:w-48 flex-shrink-0">Tipo de organización</dt>
+                            <dd class="text-base text-slate-900">{% if inquiry.organization_type %}{{ inquiry.get_organization_type_display }}{% else %}(no especificado){% endif %}</dd>
+                        </div>
+                        <div class="px-6 py-3 flex flex-col sm:flex-row sm:gap-6">
+                            <dt class="text-base font-semibold text-slate-500 sm:w-48 flex-shrink-0">Plan de interés</dt>
+                            <dd class="text-base text-slate-900 font-semibold">{{ inquiry.get_plan_interest_display }}</dd>
+                        </div>
+                        <div class="px-6 py-3 flex flex-col sm:flex-row sm:gap-6">
+                            <dt class="text-base font-semibold text-slate-500 sm:w-48 flex-shrink-0">Cuándo quiere empezar</dt>
+                            <dd class="text-base text-slate-900">{% if inquiry.timeline %}{{ inquiry.get_timeline_display }}{% else %}(no especificado){% endif %}</dd>
+                        </div>
+                        <div class="px-6 py-3 flex flex-col sm:flex-row sm:gap-6">
+                            <dt class="text-base font-semibold text-slate-500 sm:w-48 flex-shrink-0">Recibida</dt>
+                            <dd class="text-base text-slate-900">{{ inquiry.created_at|date:"d M Y, H:i" }}</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Message card -->
+                {% if inquiry.message %}
+                <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-2xl shadow-md shadow-amber-200/30 px-6 py-5">
+                    <p class="text-base font-bold uppercase tracking-wider text-amber-900 mb-2">Mensaje del prospecto</p>
+                    <p class="text-base text-amber-900 leading-relaxed whitespace-pre-line">{{ inquiry.message }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Proposals list -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-md shadow-slate-200/30 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                            </svg>
+                            Propuestas ({{ proposals|length }})
+                        </h2>
+                    </div>
+                    {% if proposals %}
+                    <ul class="divide-y divide-slate-100">
+                        {% for proposal in proposals %}
+                        <li class="px-6 py-4 flex flex-col gap-3">
+                            <div class="min-w-0 flex-1">
+                                <p class="font-semibold text-slate-900 leading-tight">{{ proposal.title }}</p>
+                                <div class="flex flex-wrap items-center gap-2 mt-1">
+                                    <span class="inline-flex items-center bg-brand-50 text-brand-700 text-base font-semibold px-2 py-0.5 rounded-md border border-brand-200">{{ proposal.get_recommended_plan_display }}</span>
+                                    <span class="text-base text-slate-500">{{ proposal.created_at|date:"d M Y, H:i" }}</span>
+                                    {% if proposal.gemini_model == 'fallback' %}
+                                    <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-base font-semibold px-2 py-0.5 rounded-md border border-amber-200">Plantilla</span>
+                                    {% else %}
+                                    <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-base font-semibold px-2 py-0.5 rounded-md border border-emerald-200">{{ proposal.gemini_model }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <a href="{% url 'administration:franchise_proposal_pdf' pk=proposal.pk %}"
+                                   class="group inline-flex items-center justify-center gap-2 bg-white border-2 border-brand-300 hover:border-brand-500 hover:bg-brand-50 text-brand-700 font-semibold text-base px-4 py-2 rounded-lg transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                                    Descargar PDF
+                                </a>
+                                <a href="{% url 'administration:franchise_send_proposal' pk=inquiry.pk proposal_pk=proposal.pk %}"
+                                   class="group inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white font-semibold text-base px-4 py-2 rounded-lg transition-all shadow-md shadow-accent-500/30">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 12L3.269 3.125A59.769 59.769 0 0121.485 12 59.768 59.768 0 013.27 20.875L5.999 12zm0 0h7.5"/>
+                                    </svg>
+                                    Enviar por correo
+                                </a>
+                            </div>
+
+                            <!-- v3.68: "Mejorar con IA" refinement form. Mirrors the same
+                                 collapsible block on mvp_detail.html. Posts to
+                                 franchise_refine_proposal which calls Gemini with the
+                                 existing proposal + admin instructions and creates a new
+                                 proposal row above the source. -->
+                            <details class="mt-2 group/refine bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+                                <summary class="cursor-pointer select-none px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-100 transition-colors">
+                                    <span class="inline-flex items-center gap-2 text-base font-semibold text-slate-700">
+                                        <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+                                        </svg>
+                                        Mejorar / modificar con IA
+                                    </span>
+                                    <svg class="w-4 h-4 text-slate-400 transition-transform group-open/refine:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                                    </svg>
+                                </summary>
+                                <form method="post" action="{% url 'administration:franchise_refine_proposal' pk=inquiry.pk proposal_pk=proposal.pk %}" class="px-4 pb-4 pt-1 space-y-3">
+                                    {% csrf_token %}
+                                    <div>
+                                        <label for="refine-instructions-{{ proposal.pk }}" class="block text-base font-semibold text-slate-900 mb-1.5">
+                                            ¿Qué quieres cambiar?
+                                        </label>
+                                        <textarea id="refine-instructions-{{ proposal.pk }}"
+                                                  name="instructions"
+                                                  rows="4"
+                                                  required
+                                                  placeholder="Ej: cambia el plan a Crecimiento, agrega integración con su LMS interno, alarga el cronograma a 8 semanas, agrega una sección de certificación oficial…"
+                                                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 resize-y"></textarea>
+                                        <p class="text-base text-slate-500 mt-1.5">
+                                            Gemini lee la propuesta actual + tus instrucciones y crea una <strong class="text-slate-700">nueva versión</strong> sobre esta lista. La original no se borra.
+                                        </p>
+                                    </div>
+                                    <button type="submit"
+                                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base px-5 py-2.5 rounded-lg transition-all shadow-md shadow-brand-600/30">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125"/>
+                                        </svg>
+                                        Generar nueva versión con IA
+                                    </button>
+                                </form>
+                            </details>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <div class="px-6 py-8 text-center">
+                        <p class="text-base text-slate-500">Aún no se ha generado ninguna propuesta para este prospecto.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- RIGHT: AI proposal generator (1/3) -->
+            <div class="lg:col-span-1 space-y-5">
+                <!-- Generate proposal CTA -->
+                <div class="bg-slate-900 text-white rounded-2xl border border-slate-800 p-6 relative overflow-hidden shadow-lg shadow-slate-300/30 lg:sticky lg:top-24">
+                    <div aria-hidden="true" class="absolute -top-12 -right-12 w-40 h-40 bg-brand-500/15 rounded-full blur-3xl"></div>
+                    <div aria-hidden="true" class="absolute -bottom-12 -left-12 w-40 h-40 bg-accent-500/15 rounded-full blur-3xl"></div>
+
+                    <div class="relative">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-glass w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center shadow-md shadow-brand-500/30">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg md:text-xl font-bold text-white leading-snug">Propuesta con IA</h2>
+                        </div>
+                        <p class="text-base text-slate-300 leading-relaxed mb-5">
+                            Gemini analiza los datos de la solicitud y arma una propuesta estructurada (alcance, cronograma, inversión y siguientes pasos). Se descarga como PDF profesional listo para enviar.
+                        </p>
+
+                        <ul class="space-y-2 mb-5">
+                            <li class="flex items-start gap-2 text-base text-slate-200">
+                                <svg class="w-4 h-4 text-green-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                Resumen ejecutivo personalizado
+                            </li>
+                            <li class="flex items-start gap-2 text-base text-slate-200">
+                                <svg class="w-4 h-4 text-green-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                Cronograma con hitos
+                            </li>
+                            <li class="flex items-start gap-2 text-base text-slate-200">
+                                <svg class="w-4 h-4 text-green-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                PDF con tu marca, listo para enviar
+                            </li>
+                        </ul>
+
+                        <form method="post" action="{% url 'administration:franchise_generate_proposal' pk=inquiry.pk %}">
+                            {% csrf_token %}
+                            <button type="submit"
+                                    onclick="return confirm('¿Generar nueva propuesta con IA para {{ inquiry.full_name|escapejs }}?');"
+                                    class="group w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white font-bold text-base md:text-lg px-5 py-3.5 rounded-xl transition-all shadow-xl shadow-accent-500/40 hover:shadow-2xl hover:shadow-accent-500/50">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                                </svg>
+                                Generar propuesta con IA
+                            </button>
+                        </form>
+                        <p class="text-base text-slate-400 mt-3 text-center">
+                            Si Gemini no responde, generamos una plantilla base que puedes editar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick reply CTA -->
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-md shadow-slate-200/30 p-5 text-center">
+                    <p class="text-base text-slate-600 leading-relaxed mb-3">
+                        ¿Necesitas responder de manera personal?
+                    </p>
+                    <a href="mailto:{{ inquiry.email }}?subject=Tu%20propuesta%20de%20Equinox Finance" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-base px-5 py-2.5 rounded-lg transition-colors w-full">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        Abrir cliente de correo
+                    </a>
+                    <p class="text-sm text-slate-500 leading-relaxed mt-3">
+                        Para enviar la propuesta con el PDF adjunto desde la plataforma, usa el botón <strong>Enviar por correo</strong> en cada propuesta.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

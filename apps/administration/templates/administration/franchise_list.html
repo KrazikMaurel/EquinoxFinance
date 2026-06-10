@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block title %}Solicitudes de licencia · Administración · Equinox Finance{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <!-- Hero -->
+    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-10 w-64 h-64 bg-accent-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <div class="flex items-center gap-4 mb-2">
+                <div class="icon-glass w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/30">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold">Solicitudes de Licencia</h1>
+                    {% comment %}
+                    v3.52: subtitle rewritten so it reads as a clean admin caption
+                    instead of leaking the URL slug "/franquicia/contacto/". Conveys
+                    the same two facts (these are inbound leads + admin can generate
+                    a proposal with the IA helper) in user-facing language.
+                    {% endcomment %}
+                    <p class="text-brand-200 text-base sm:text-lg">Solicitudes recibidas desde el formulario público y propuestas personalizadas generadas con el asistente de IA.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'administration/_admin_nav.html' with active='franchise' %}
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Stats strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+                <p class="text-base text-slate-500 font-medium">Total</p>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">{{ total_count }}</p>
+                <p class="text-base text-slate-400 mt-0.5">solicitudes recibidas</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+                <p class="text-base text-slate-500 font-medium">Sin atender</p>
+                <p class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">{{ unhandled_count }}</p>
+                <p class="text-base text-slate-400 mt-0.5">esperan respuesta</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+                <p class="text-base text-slate-500 font-medium">Con propuesta</p>
+                <p class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-1">{{ with_proposal_count }}</p>
+                <p class="text-base text-slate-400 mt-0.5">propuestas generadas</p>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-4 mb-6">
+            <form method="get" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+                <div class="flex-1">
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">Plan</label>
+                    <select name="plan" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-base">
+                        <option value="">Todos los planes</option>
+                        {% for value, label in plan_choices %}
+                            <option value="{{ value }}" {% if active_plan_filter == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">Estado</label>
+                    <select name="handled" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-base">
+                        <option value="">Todos</option>
+                        <option value="no" {% if active_handled_filter == 'no' %}selected{% endif %}>Sin atender</option>
+                        <option value="yes" {% if active_handled_filter == 'yes' %}selected{% endif %}>Atendidas</option>
+                    </select>
+                </div>
+                <button type="submit" class="bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-semibold text-base px-6 py-2 rounded-lg transition-all shadow-md shadow-brand-500/30">
+                    Filtrar
+                </button>
+            </form>
+        </div>
+
+        <!-- Inquiries list -->
+        {% if inquiries %}
+        <div class="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-200 overflow-hidden">
+            <!-- Desktop table -->
+            <div class="hidden md:block overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-gradient-to-r from-slate-50 to-slate-100">
+                        <tr>
+                            <th class="px-5 py-3 text-left text-base font-semibold text-slate-600 uppercase tracking-wider">Solicitante</th>
+                            <th class="px-5 py-3 text-left text-base font-semibold text-slate-600 uppercase tracking-wider">Organización</th>
+                            <th class="px-5 py-3 text-left text-base font-semibold text-slate-600 uppercase tracking-wider">Plan</th>
+                            <th class="px-5 py-3 text-left text-base font-semibold text-slate-600 uppercase tracking-wider">Estado</th>
+                            <th class="px-5 py-3 text-left text-base font-semibold text-slate-600 uppercase tracking-wider">Recibida</th>
+                            <th class="px-5 py-3 text-right text-base font-semibold text-slate-600 uppercase tracking-wider">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        {% for inquiry in inquiries %}
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-5 py-4">
+                                <p class="font-semibold text-slate-900">{{ inquiry.full_name }}</p>
+                                <p class="text-base text-slate-500">{{ inquiry.email }}</p>
+                            </td>
+                            <td class="px-5 py-4">
+                                <p class="text-base text-slate-700">{{ inquiry.organization|default:"Sin especificar"|stringformat:"s" }}</p>
+                                {% if inquiry.organization_type %}
+                                    <p class="text-base text-slate-500">{{ inquiry.get_organization_type_display }}</p>
+                                {% endif %}
+                            </td>
+                            <td class="px-5 py-4">
+                                <span class="inline-flex items-center gap-1.5 bg-brand-50 text-brand-700 text-base font-semibold px-2.5 py-0.5 rounded-md border border-brand-200">
+                                    {{ inquiry.get_plan_interest_display }}
+                                </span>
+                            </td>
+                            <td class="px-5 py-4">
+                                {% if inquiry.handled %}
+                                <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 text-base font-semibold px-2 py-0.5 rounded-full border border-emerald-200">
+                                    <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>Atendida
+                                </span>
+                                {% else %}
+                                <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-700 text-base font-semibold px-2 py-0.5 rounded-full border border-amber-200">
+                                    <span class="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>Sin atender
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td class="px-5 py-4 text-base text-slate-500">{{ inquiry.created_at|date:"d M Y, H:i" }}</td>
+                            <td class="px-5 py-4 text-right">
+                                <a href="{% url 'administration:franchise_detail' pk=inquiry.pk %}" class="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 font-semibold text-base">
+                                    Ver detalle
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile cards -->
+            <div class="md:hidden divide-y divide-slate-200">
+                {% for inquiry in inquiries %}
+                <a href="{% url 'administration:franchise_detail' pk=inquiry.pk %}" class="block p-4 hover:bg-slate-50 transition-colors">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-semibold text-slate-900 truncate">{{ inquiry.full_name }}</p>
+                            <p class="text-base text-slate-500 truncate">{{ inquiry.email }}</p>
+                        </div>
+                        {% if inquiry.handled %}
+                        <span class="flex-shrink-0 inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 text-base font-semibold px-2 py-0.5 rounded-full border border-emerald-200">
+                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>Atendida
+                        </span>
+                        {% else %}
+                        <span class="flex-shrink-0 inline-flex items-center gap-1 bg-amber-100 text-amber-700 text-base font-semibold px-2 py-0.5 rounded-full border border-amber-200">
+                            <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>Sin atender
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="inline-flex items-center bg-brand-50 text-brand-700 text-base font-semibold px-2 py-0.5 rounded-md border border-brand-200">{{ inquiry.get_plan_interest_display }}</span>
+                        {% if inquiry.organization %}
+                            <span class="text-base text-slate-500">· {{ inquiry.organization }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-base text-slate-400 mt-2">{{ inquiry.created_at|date:"d M Y, H:i" }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="flex items-center justify-center gap-2 mt-6">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if active_plan_filter %}&plan={{ active_plan_filter }}{% endif %}{% if active_handled_filter %}&handled={{ active_handled_filter }}{% endif %}" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:text-brand-600 hover:border-brand-300 px-4 py-2 rounded-lg font-semibold text-base transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/></svg>
+                    Anterior
+                </a>
+            {% endif %}
+            <span class="px-4 py-2 text-base text-slate-600">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if active_plan_filter %}&plan={{ active_plan_filter }}{% endif %}{% if active_handled_filter %}&handled={{ active_handled_filter }}{% endif %}" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:text-brand-600 hover:border-brand-300 px-4 py-2 rounded-lg font-semibold text-base transition-all">
+                    Siguiente
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </a>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-12 text-center">
+            <div class="inline-flex w-16 h-16 bg-slate-100 rounded-full items-center justify-center mb-4">
+                <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            </div>
+            <p class="text-lg font-semibold text-slate-700">No hay solicitudes que coincidan con los filtros.</p>
+            <p class="text-base text-slate-500 mt-1">Cambia los filtros o espera a que entren nuevas solicitudes.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,658 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Asistente IA - Equinox Finance{% endblock %}
+
+{% block content %}
+<style>
+/* Smooth scrolling for chat area */
+#chat-messages {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Custom scrollbar styling */
+#chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#chat-messages::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+#chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Hide scrollbar on mobile for cleaner look */
+@media (max-width: 640px) {
+    #chat-messages::-webkit-scrollbar {
+        width: 3px;
+    }
+}
+
+/* Mobile-responsive message content styles */
+.message-content {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.message-content pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.message-content code {
+    word-break: break-word;
+}
+
+/* Ensure prose content doesn't overflow on mobile */
+@media (max-width: 640px) {
+    .prose {
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    .prose pre {
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
+        border-radius: 0.5rem;
+    }
+
+    .prose p {
+        margin-bottom: 0.75rem;
+    }
+}
+</style>
+<div class="flex flex-col h-[calc(100vh-64px)] h-[calc(100dvh-64px)] bg-slate-50 overflow-hidden">
+    <!-- Mobile Header with Navigation (v3.12: sparkles brand chip + status pill) -->
+    <header class="bg-white border-b border-slate-200 px-3 py-3 flex items-center justify-between lg:hidden">
+        <div class="flex items-center gap-3 min-w-0">
+            <button id="chat-mobile-menu-btn" class="p-2 -ml-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0" aria-label="Abrir menú de conversaciones">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="icon-glass w-9 h-9 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-brand-500/30">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <span class="font-bold text-slate-900 text-base block leading-tight truncate">Equinox Finance AI</span>
+                    <span class="inline-flex items-center gap-1 text-xs text-green-700">
+                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" aria-hidden="true"></span>
+                        En línea
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+            <span class="inline-flex items-center gap-1 text-base text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full font-medium" title="Mensajes hoy">
+                <svg class="w-3.5 h-3.5 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                </svg>
+                {{ remaining_messages }}/{{ daily_limit }}
+            </span>
+            <a href="{% url 'content:dashboard' %}" class="p-2 text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors flex-shrink-0" title="Volver al Dashboard" aria-label="Volver al Dashboard">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Mobile Sidebar Overlay -->
+        <div id="mobile-overlay" class="fixed inset-0 bg-slate-900/50 z-40 lg:hidden hidden"></div>
+
+        <!-- Sidebar - Chat History -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 lg:w-64 flex-col bg-gradient-to-b from-slate-900 to-slate-800 text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out hidden lg:flex">
+            <!-- Sidebar Header -->
+            <div class="p-4 border-b border-slate-700/50">
+                <div class="flex items-center justify-between mb-4 lg:hidden">
+                    <span class="font-semibold">Conversaciones</span>
+                    <button onclick="closeMobileSidebar()" class="p-1 text-slate-400 hover:text-white rounded">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="{% url 'assistant:new_session' %}"
+                   class="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white font-medium py-2.5 px-4 rounded-xl transition-all shadow-lg shadow-accent-500/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Nueva Conversación
+                </a>
+            </div>
+
+            <!-- Conversations List -->
+            <div class="flex-1 overflow-y-auto p-3">
+                <p class="text-base text-slate-500 uppercase tracking-wider px-2 py-2 font-medium">Recientes</p>
+                {% for sess in user_sessions %}
+                <a href="{% url 'assistant:chat' session_id=sess.id %}"
+                   class="block px-3 py-2.5 rounded-xl mb-1 text-base truncate transition-all
+                          {% if sess.id == session.id %}bg-brand-600/30 text-white border border-brand-500/30{% else %}text-slate-300 hover:bg-slate-700/50 hover:text-white{% endif %}">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 flex-shrink-0 {% if sess.id == session.id %}text-brand-400{% else %}text-slate-500{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                        <span class="truncate">{{ sess.title|default:"Nueva conversación" }}</span>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="text-center py-8 px-4">
+                    <div class="w-12 h-12 bg-slate-700/50 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+                    <p class="text-slate-500 text-base">Sin conversaciones</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="p-4 border-t border-slate-700/50 space-y-2">
+                <a href="{% url 'assistant:history' %}" class="flex items-center gap-2 text-slate-400 hover:text-white text-base px-2 py-2 rounded-lg hover:bg-slate-700/50 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Ver Historial
+                </a>
+                <a href="{% url 'content:dashboard' %}" class="flex items-center gap-2 text-slate-400 hover:text-accent-400 text-base px-2 py-2 rounded-lg hover:bg-slate-700/50 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    Volver al Dashboard
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="flex-1 flex flex-col min-w-0">
+            <!-- Desktop Header (v3.12: sparkles + En línea pill + lightning quota indicator) -->
+            <header class="hidden lg:flex bg-white border-b border-slate-200 px-6 py-4 items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="icon-glass w-12 h-12 bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/30 ring-2 ring-white/50">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-bold text-slate-900 text-lg leading-tight">Equinox Finance AI</h1>
+                            <span class="inline-flex items-center gap-1 bg-green-50 text-green-700 text-base font-semibold px-2 py-0.5 rounded-full border border-green-200">
+                                <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" aria-hidden="true"></span>
+                                En línea
+                            </span>
+                        </div>
+                        <p class="text-base text-slate-500 mt-0.5">Tu tutor personal disponible 24/7</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 bg-brand-50 border border-brand-200 px-4 py-2 rounded-full">
+                        <svg class="w-4 h-4 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                        </svg>
+                        <span class="text-base font-medium text-brand-700">
+                            {{ remaining_messages }}/{{ daily_limit }} mensajes hoy
+                        </span>
+                    </div>
+                    <a href="{% url 'assistant:history' %}" class="p-2.5 text-slate-500 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors" title="Ver historial" aria-label="Ver historial">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Messages Area -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-3 sm:p-6 space-y-3 sm:space-y-4">
+                {% if not messages %}
+                <!-- Welcome message (v3.12: sparkles brand chip + colored quick-action buttons with icons) -->
+                <div id="welcome-section" class="text-center py-6 sm:py-12 max-w-2xl mx-auto px-4">
+                    <div class="icon-glass w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-xl shadow-brand-500/30 ring-4 ring-white">
+                        <svg class="w-9 h-9 sm:w-11 sm:h-11 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 sm:mb-3">¡Hola! Soy Equinox Finance AI</h2>
+                    <p class="text-slate-600 mb-6 sm:mb-8 text-base sm:text-lg leading-relaxed max-w-md mx-auto">
+                        Pregúntame sobre Python, automatización, Excel, o cualquier tema del curso. Te respondo en segundos.
+                    </p>
+
+                    <p class="text-base text-slate-500 mb-3 sm:mb-4 font-medium">Empieza con una de estas:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 max-w-xl mx-auto">
+                        <button onclick="sendQuickMessage('¿Cómo instalo Python en mi computadora?')"
+                                class="group flex items-center gap-2 px-3 sm:px-4 py-3 bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 rounded-xl text-base text-slate-700 hover:text-brand-700 transition-all shadow-sm hover:shadow-md text-left">
+                            <span class="icon-glass w-8 h-8 bg-gradient-to-br from-brand-500 to-brand-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm shadow-brand-500/30">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>
+                                </svg>
+                            </span>
+                            <span class="font-medium leading-tight">Instalar Python</span>
+                        </button>
+                        <button onclick="sendQuickMessage('¿Qué es pip y para qué sirve?')"
+                                class="group flex items-center gap-2 px-3 sm:px-4 py-3 bg-white hover:bg-purple-50 border border-slate-200 hover:border-purple-300 rounded-xl text-base text-slate-700 hover:text-purple-700 transition-all shadow-sm hover:shadow-md text-left">
+                            <span class="icon-glass w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm shadow-purple-500/30">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+                                </svg>
+                            </span>
+                            <span class="font-medium leading-tight">¿Qué es pip?</span>
+                        </button>
+                        <button onclick="sendQuickMessage('¿Cómo automatizo Excel con Python?')"
+                                class="group flex items-center gap-2 px-3 sm:px-4 py-3 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl text-base text-slate-700 hover:text-emerald-700 transition-all shadow-sm hover:shadow-md text-left">
+                            <span class="icon-glass w-8 h-8 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm shadow-emerald-500/30">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/>
+                                </svg>
+                            </span>
+                            <span class="font-medium leading-tight">Automatizar Excel</span>
+                        </button>
+                    </div>
+                </div>
+                {% else %}
+                {% for msg in messages %}
+                <div class="flex {% if msg.role == 'user' %}justify-end{% else %}justify-start{% endif %}">
+                    <div class="max-w-[85%] sm:max-w-[75%] {% if msg.role == 'user' %}bg-gradient-to-r from-brand-600 to-brand-700 text-white shadow-lg shadow-brand-500/20{% else %}bg-white border border-slate-200 shadow-sm{% endif %} rounded-2xl px-4 py-3">
+                        {% if msg.role == 'assistant' %}
+                        <div class="flex items-center gap-2 mb-2 pb-2 border-b border-slate-100">
+                            <div class="icon-glass w-6 h-6 bg-gradient-to-br from-brand-500 to-brand-600 rounded-lg flex items-center justify-center shadow-sm shadow-brand-500/30">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/>
+                                </svg>
+                            </div>
+                            <span class="text-base font-semibold text-brand-600">Equinox Finance AI</span>
+                        </div>
+                        {% endif %}
+                        <div class="prose prose-sm {% if msg.role == 'user' %}prose-invert{% endif %} max-w-none message-content break-words" data-raw-content="{{ msg.content|escapejs }}">
+                            {{ msg.content|linebreaks }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                <!-- Loading indicator (hidden by default) -->
+                <div id="loading-indicator" class="hidden flex justify-start">
+                    <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-gradient-to-br from-brand-500 to-brand-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-4 h-4 text-white animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-base text-slate-600 font-medium">Pensando...</span>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 0ms;"></div>
+                                <div class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 150ms;"></div>
+                                <div class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 300ms;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scroll to bottom button -->
+                <button id="scroll-to-bottom-btn"
+                        class="fixed bottom-24 right-4 sm:right-8 z-30 w-10 h-10 sm:w-12 sm:h-12 bg-white border border-slate-200 rounded-full shadow-lg flex items-center justify-center text-slate-600 hover:text-brand-600 hover:border-brand-300 hover:shadow-xl transition-all duration-300 opacity-0 invisible transform translate-y-4"
+                        title="Ir al final">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Input Area -->
+            <div class="border-t border-slate-200 bg-white p-2 sm:p-4">
+                <form id="chat-form" class="flex gap-2 sm:gap-3 max-w-4xl mx-auto">
+                    {% csrf_token %}
+                    <input type="hidden" id="session-id" value="{{ session.id }}">
+
+                    <div class="flex-1 relative">
+                        <textarea id="message-input"
+                                  rows="1"
+                                  placeholder="Escribe tu pregunta..."
+                                  class="w-full px-3 py-2.5 sm:px-4 sm:py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 resize-none text-base transition-colors"
+                                  {% if not can_send %}disabled{% endif %}></textarea>
+                    </div>
+
+                    <button type="submit"
+                            id="send-button"
+                            {% if not can_send %}disabled{% endif %}
+                            aria-label="Enviar pregunta"
+                            class="px-4 sm:px-6 py-3 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 disabled:from-slate-300 disabled:to-slate-400 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all shadow-lg shadow-accent-500/30 hover:shadow-xl hover:shadow-accent-500/40 disabled:shadow-none flex items-center gap-2 hover:scale-[1.02] disabled:hover:scale-100">
+                        <span class="hidden sm:inline whitespace-nowrap">Enviar</span>
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 12L3.269 3.125A59.769 59.769 0 0121.485 12 59.768 59.768 0 013.27 20.875L5.999 12zm0 0h7.5"/>
+                        </svg>
+                    </button>
+                </form>
+
+                {% if not can_send %}
+                <p class="text-base text-red-600 mt-2 text-center">
+                    Has alcanzado tu límite diario de {{ daily_limit }} mensajes. Vuelve mañana.
+                </p>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+// Remove any toast messages from the assistant page
+document.querySelectorAll('.message-toast').forEach(el => el.remove());
+
+const chatMessages = document.getElementById('chat-messages');
+const chatForm = document.getElementById('chat-form');
+const messageInput = document.getElementById('message-input');
+const sendButton = document.getElementById('send-button');
+const loadingIndicator = document.getElementById('loading-indicator');
+const sessionId = document.getElementById('session-id').value;
+const sidebar = document.getElementById('sidebar');
+const mobileOverlay = document.getElementById('mobile-overlay');
+const mobileMenuBtn = document.getElementById('chat-mobile-menu-btn');
+const welcomeSection = document.getElementById('welcome-section');
+const scrollToBottomBtn = document.getElementById('scroll-to-bottom-btn');
+
+// Mobile sidebar toggle
+function openMobileSidebar() {
+    sidebar.classList.remove('-translate-x-full', 'hidden');
+    sidebar.classList.add('flex');
+    mobileOverlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeMobileSidebar() {
+    sidebar.classList.add('-translate-x-full');
+    mobileOverlay.classList.add('hidden');
+    document.body.style.overflow = '';
+    // Wait for animation to complete before hiding
+    setTimeout(() => {
+        if (sidebar.classList.contains('-translate-x-full')) {
+            sidebar.classList.add('hidden');
+            sidebar.classList.remove('flex');
+        }
+    }, 300);
+}
+
+// Attach event listener to mobile menu button
+if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', openMobileSidebar);
+}
+
+// Close sidebar when clicking overlay
+if (mobileOverlay) {
+    mobileOverlay.addEventListener('click', closeMobileSidebar);
+}
+
+// Hide welcome section when first message is sent
+function hideWelcomeSection() {
+    if (welcomeSection) {
+        welcomeSection.style.display = 'none';
+    }
+}
+
+// Auto-resize textarea
+messageInput.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+});
+
+// v3.14: client-side PII/secret detector (per Yocode_agent.md §4 priority 2 item 8).
+// Catches the most common things students paste accidentally:
+//   - OpenAI/Anthropic-style API keys (sk-..., sk-ant-...)
+//   - Google API keys (AIza...)
+//   - Stripe live keys (sk_live_..., pk_live_...)
+//   - Credit card numbers (16 digits with separators)
+//   - RFC (Mexican tax ID): 4 letters + 6 digits + 3 alphanumeric
+//   - CURP (Mexican ID): 4 letters + 6 digits + 6 letters + 2 alphanumeric
+// Returns {hit: true, label: '...'} or {hit: false}. False positives are
+// possible but the warning is dismissible. better noisy than silent.
+function detectSensitiveContent(text) {
+    const patterns = [
+        {label: 'una llave de API', regex: /\bsk-(?:ant-)?[A-Za-z0-9_-]{20,}\b/},
+        {label: 'una llave de Google', regex: /\bAIza[0-9A-Za-z_-]{30,}\b/},
+        {label: 'una llave de Stripe', regex: /\b(?:sk|pk)_(?:live|test)_[A-Za-z0-9]{20,}\b/},
+        {label: 'un número de tarjeta', regex: /\b(?:\d[\s-]?){15,16}\d\b/},
+        {label: 'un RFC mexicano', regex: /\b[A-ZÑ&]{3,4}\d{6}[A-Z\d]{3}\b/},
+        {label: 'una CURP mexicana', regex: /\b[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z\d]{2}\b/},
+    ];
+    for (const p of patterns) {
+        if (p.regex.test(text)) {
+            return {hit: true, label: p.label};
+        }
+    }
+    return {hit: false};
+}
+
+// Handle form submission
+chatForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const message = messageInput.value.trim();
+    if (!message) return;
+
+    // Pre-send sensitive content check
+    const detection = detectSensitiveContent(message);
+    if (detection.hit) {
+        const proceed = confirm(
+            `Tu mensaje parece incluir ${detection.label}. Por seguridad, ` +
+            'evita compartir información sensible con el asistente. ' +
+            '\n\n¿Quieres enviarlo de todas formas?'
+        );
+        if (!proceed) {
+            messageInput.focus();
+            return;
+        }
+    }
+
+    await sendMessage(message);
+});
+
+// Handle Enter key (Shift+Enter for new line)
+messageInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.dispatchEvent(new Event('submit'));
+    }
+});
+
+async function sendMessage(message) {
+    // Hide welcome section on first message
+    hideWelcomeSection();
+
+    // Add user message to UI
+    addMessageToUI(message, 'user');
+
+    // Clear input
+    messageInput.value = '';
+    messageInput.style.height = 'auto';
+
+    // Show loading
+    loadingIndicator.classList.remove('hidden');
+    sendButton.disabled = true;
+    scrollToBottom();
+
+    try {
+        const response = await fetch('{% url "assistant:send_message" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({
+                message: message,
+                session_id: sessionId
+            })
+        });
+
+        const data = await response.json();
+
+        // Hide loading
+        loadingIndicator.classList.add('hidden');
+
+        if (data.success) {
+            addMessageToUI(data.response, 'assistant');
+
+            // Update remaining messages counter
+            document.querySelector('[class*="remaining"]')?.closest('span')?.
+                replaceWith(createTextNode(`${data.remaining_messages}/50 mensajes hoy`));
+        } else {
+            addMessageToUI(data.error || 'Error al procesar tu mensaje.', 'error');
+        }
+
+    } catch (error) {
+        loadingIndicator.classList.add('hidden');
+        addMessageToUI('Error de conexión. Intenta de nuevo.', 'error');
+    }
+
+    sendButton.disabled = false;
+    scrollToBottom();
+}
+
+function addMessageToUI(content, role) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+
+    const isError = role === 'error';
+    const bgClass = role === 'user' ? 'bg-gradient-to-r from-brand-600 to-brand-700 text-white shadow-lg shadow-brand-500/20' :
+                   isError ? 'bg-red-50 border border-red-200 text-red-800' :
+                   'bg-white border border-slate-200 shadow-sm';
+
+    let avatarHTML = '';
+    if (role === 'assistant') {
+        avatarHTML = `
+            <div class="flex items-center gap-2 mb-2 pb-2 border-b border-slate-100">
+                <div class="w-6 h-6 bg-gradient-to-br from-brand-500 to-brand-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <span class="text-base font-semibold text-brand-600">Equinox Finance AI</span>
+            </div>
+        `;
+    }
+
+    messageDiv.innerHTML = `
+        <div class="max-w-[85%] sm:max-w-[75%] ${bgClass} rounded-2xl px-4 py-3">
+            ${avatarHTML}
+            <div class="prose prose-sm ${role === 'user' ? 'prose-invert' : ''} max-w-none message-content break-words">
+                ${formatMessage(content)}
+            </div>
+        </div>
+    `;
+
+    // Insert before loading indicator
+    chatMessages.insertBefore(messageDiv, loadingIndicator);
+}
+
+function formatMessage(content) {
+    // Basic markdown-like formatting with mobile-responsive styles
+    return content
+        // Code blocks first (before newline conversion)
+        .replace(/```(\w+)?\n?([\s\S]*?)```/g, '<pre class="bg-slate-800 text-slate-100 p-2 sm:p-3 rounded-lg overflow-x-auto text-base my-2 max-w-full"><code class="whitespace-pre-wrap break-words">$2</code></pre>')
+        // Inline code
+        .replace(/`([^`]+)`/g, '<code class="bg-slate-100 text-slate-800 px-1 sm:px-1.5 py-0.5 rounded text-base break-all">$1</code>')
+        // Markdown links [text](url)
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-700 underline break-all">$1</a>')
+        // Bold text
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        // Italic text
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+        // Newlines last
+        .replace(/\n/g, '<br>');
+}
+
+function scrollToBottom(smooth = true) {
+    if (smooth) {
+        chatMessages.scrollTo({
+            top: chatMessages.scrollHeight,
+            behavior: 'smooth'
+        });
+    } else {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    hideScrollToBottomBtn();
+}
+
+function showScrollToBottomBtn() {
+    scrollToBottomBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+    scrollToBottomBtn.classList.add('opacity-100', 'visible', 'translate-y-0');
+}
+
+function hideScrollToBottomBtn() {
+    scrollToBottomBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+    scrollToBottomBtn.classList.remove('opacity-100', 'visible', 'translate-y-0');
+}
+
+// Track scroll position to show/hide scroll-to-bottom button
+let scrollTimeout;
+chatMessages.addEventListener('scroll', function() {
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+        const scrollPosition = chatMessages.scrollTop;
+        const scrollHeight = chatMessages.scrollHeight;
+        const clientHeight = chatMessages.clientHeight;
+        const distanceFromBottom = scrollHeight - scrollPosition - clientHeight;
+
+        // Show button if user has scrolled up more than 200px from bottom
+        if (distanceFromBottom > 200) {
+            showScrollToBottomBtn();
+        } else {
+            hideScrollToBottomBtn();
+        }
+    }, 100);
+});
+
+// Handle scroll-to-bottom button click
+scrollToBottomBtn.addEventListener('click', function() {
+    scrollToBottom(true);
+});
+
+function sendQuickMessage(message) {
+    messageInput.value = message;
+    chatForm.dispatchEvent(new Event('submit'));
+}
+
+// Decode escaped JavaScript string (from Django's escapejs filter)
+function decodeEscapedContent(escapedContent) {
+    try {
+        // JSON.parse can decode unicode escape sequences like \u000A
+        return JSON.parse('"' + escapedContent + '"');
+    } catch (e) {
+        // If parsing fails, return original content
+        return escapedContent;
+    }
+}
+
+// Apply formatting to server-rendered messages on page load
+function formatServerRenderedMessages() {
+    const messageContents = document.querySelectorAll('.message-content[data-raw-content]');
+    messageContents.forEach(element => {
+        const rawContent = element.getAttribute('data-raw-content');
+        if (rawContent) {
+            // Decode the escaped content first, then format it
+            const decodedContent = decodeEscapedContent(rawContent);
+            element.innerHTML = formatMessage(decodedContent);
+        }
+    });
+}
+
+// Run formatting on page load
+formatServerRenderedMessages();
+
+// Initial scroll (immediate, not smooth)
+scrollToBottom(false);
+</script>
+{% endblock %}

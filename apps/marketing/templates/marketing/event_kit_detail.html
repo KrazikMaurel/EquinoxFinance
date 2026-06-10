@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ kit.title }} · Eventos en vivo · Equinox Finance{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <!-- Hero -->
+    <div class="bg-gradient-to-br from-pink-700 via-rose-700 to-fuchsia-800 text-white relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-10 w-64 h-64 bg-accent-500/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <a href="{% url 'marketing:event_studio' %}" class="inline-flex items-center gap-2 text-pink-100 hover:text-white text-base font-semibold mb-4 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+                </svg>
+                Volver a eventos
+            </a>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="inline-flex items-center bg-white/15 backdrop-blur-sm rounded-full px-3 py-1 text-base font-semibold">{{ kit.get_event_format_display }}</span>
+                <span class="inline-flex items-center bg-white/15 backdrop-blur-sm rounded-full px-3 py-1 text-base">{{ kit.get_audience_display }}</span>
+                {% if kit.used_fallback %}<span class="inline-flex items-center bg-amber-400/30 text-amber-100 rounded-full px-3 py-1 text-base font-semibold">Respaldo</span>{% endif %}
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold">{{ kit.title }}</h1>
+            {% if kit.value_proposition %}<p class="text-pink-100 text-base sm:text-lg mt-2 max-w-2xl">{{ kit.value_proposition }}</p>{% endif %}
+        </div>
+    </div>
+
+    {% include 'administration/_admin_nav.html' with active='marketing' %}
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
+
+        {% if messages %}
+        <div class="space-y-2">
+            {% for message in messages %}
+            <div class="rounded-xl px-4 py-3 text-base font-medium border
+                {% if message.tags == 'success' %}bg-green-50 border-green-200 text-green-900
+                {% elif message.tags == 'warning' %}bg-amber-50 border-amber-200 text-amber-900
+                {% elif message.tags == 'error' %}bg-red-50 border-red-200 text-red-900
+                {% else %}bg-blue-50 border-blue-200 text-blue-900{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Download invitation brochure -->
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:justify-between">
+            <div class="flex items-center gap-3">
+                <div class="icon-glass w-11 h-11 bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl flex items-center justify-center shadow-md shadow-pink-500/30 flex-shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Invitación en PDF</h2>
+                    <p class="text-base text-slate-500">Folleto profesional, listo para enviar a los invitados.</p>
+                </div>
+            </div>
+            <a href="{% url 'marketing:event_pdf' pk=kit.pk %}" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-bold rounded-xl shadow-md shadow-pink-500/30 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-6L12 15m0 0l4.5-4.5M12 15V3"/></svg>
+                Descargar invitación
+            </a>
+        </div>
+
+        <!-- Summary -->
+        {% if kit.summary %}
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+            <h2 class="text-base font-bold text-pink-700 uppercase tracking-wide mb-3">El evento</h2>
+            <p class="text-slate-700 text-base md:text-lg leading-relaxed whitespace-pre-line">{{ kit.summary }}</p>
+            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+                <div class="bg-slate-50 rounded-xl p-3"><dt class="text-base text-slate-500">Lugar</dt><dd class="text-base font-semibold text-slate-900">{{ kit.location|default:"Por definir" }}</dd></div>
+                <div class="bg-slate-50 rounded-xl p-3"><dt class="text-base text-slate-500">Fecha</dt><dd class="text-base font-semibold text-slate-900">{{ kit.event_date|default:"Por definir" }}</dd></div>
+                <div class="bg-slate-50 rounded-xl p-3"><dt class="text-base text-slate-500">Cupo</dt><dd class="text-base font-semibold text-slate-900">{{ kit.target_size|default:"5-10" }}</dd></div>
+                <div class="bg-slate-50 rounded-xl p-3"><dt class="text-base text-slate-500">Objetivo</dt><dd class="text-base font-semibold text-slate-900">{{ kit.get_goal_display }}</dd></div>
+            </dl>
+        </div>
+        {% endif %}
+
+        <!-- Agenda -->
+        {% if kit.agenda %}
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+            <h2 class="text-base font-bold text-pink-700 uppercase tracking-wide mb-4">Agenda</h2>
+            <div class="space-y-2">
+                {% for step in kit.agenda %}
+                <div class="flex items-start gap-4 p-3 rounded-xl border border-slate-200 bg-slate-50">
+                    <span class="inline-flex items-center justify-center min-w-[3.5rem] px-2 py-1 rounded-lg bg-pink-100 text-pink-700 font-bold text-base flex-shrink-0">{{ step.time }}</span>
+                    <p class="text-slate-700 text-base md:text-lg">{{ step.activity }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Demos + audience sources -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {% if kit.demos %}
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+                <h2 class="text-base font-bold text-pink-700 uppercase tracking-wide mb-4">Qué demostrar</h2>
+                <ul class="space-y-3">
+                    {% for demo in kit.demos %}
+                    <li class="flex items-start gap-3">
+                        <span class="icon-glass w-6 h-6 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-slate-700 text-base md:text-lg">{{ demo }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            {% if kit.audience_sources %}
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+                <h2 class="text-base font-bold text-pink-700 uppercase tracking-wide mb-4">Dónde encontrar gente</h2>
+                <ul class="space-y-3">
+                    {% for src in kit.audience_sources %}
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-pink-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                        <span class="text-slate-700 text-base md:text-lg">{{ src }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Invitations -->
+        {% if invitations %}
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+            <h2 class="text-base font-bold text-pink-700 uppercase tracking-wide mb-4">Mensajes de invitación</h2>
+            <div class="space-y-4">
+                {% if invitations.linkedin_connection %}
+                <div class="rounded-xl border border-slate-200 p-4">
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <h3 class="text-base font-bold text-slate-800">LinkedIn: nota de conexión</h3>
+                        <button type="button" class="copy-btn px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 text-base font-semibold rounded-lg" data-copy="inv-li-conn">Copiar</button>
+                    </div>
+                    <p id="inv-li-conn" class="text-slate-700 text-base leading-relaxed whitespace-pre-line">{{ invitations.linkedin_connection }}</p>
+                </div>
+                {% endif %}
+                {% if invitations.linkedin_post %}
+                <div class="rounded-xl border border-slate-200 p-4">
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <h3 class="text-base font-bold text-slate-800">LinkedIn: publicación</h3>
+                        <button type="button" class="copy-btn px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 text-base font-semibold rounded-lg" data-copy="inv-li-post">Copiar</button>
+                    </div>
+                    <p id="inv-li-post" class="text-slate-700 text-base leading-relaxed whitespace-pre-line">{{ invitations.linkedin_post }}</p>
+                </div>
+                {% endif %}
+                {% if invitations.instagram_dm %}
+                <div class="rounded-xl border border-slate-200 p-4">
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <h3 class="text-base font-bold text-slate-800">Instagram: mensaje directo</h3>
+                        <button type="button" class="copy-btn px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 text-base font-semibold rounded-lg" data-copy="inv-ig">Copiar</button>
+                    </div>
+                    <p id="inv-ig" class="text-slate-700 text-base leading-relaxed whitespace-pre-line">{{ invitations.instagram_dm }}</p>
+                </div>
+                {% endif %}
+                {% if invitations.whatsapp %}
+                <div class="rounded-xl border border-slate-200 p-4">
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <h3 class="text-base font-bold text-slate-800">WhatsApp</h3>
+                        <button type="button" class="copy-btn px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 text-base font-semibold rounded-lg" data-copy="inv-wa">Copiar</button>
+                    </div>
+                    <p id="inv-wa" class="text-slate-700 text-base leading-relaxed whitespace-pre-line">{{ invitations.whatsapp }}</p>
+                </div>
+                {% endif %}
+                {% if invitations.email_body %}
+                <div class="rounded-xl border border-slate-200 p-4">
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <h3 class="text-base font-bold text-slate-800">Correo de invitación</h3>
+                        <button type="button" class="copy-btn px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 text-base font-semibold rounded-lg" data-copy="inv-email">Copiar</button>
+                    </div>
+                    {% if invitations.email_subject %}<p class="text-base text-slate-500 mb-1"><strong>Asunto:</strong> {{ invitations.email_subject }}</p>{% endif %}
+                    <p id="inv-email" class="text-slate-700 text-base leading-relaxed whitespace-pre-line">{% if invitations.email_subject %}Asunto: {{ invitations.email_subject }}
+
+{% endif %}{{ invitations.email_body }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Campaign timeline -->
+        {% if kit.campaign_timeline %}
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+            <h2 class="text-base font-bold text-pink-700 uppercase tracking-wide mb-4">Cronograma de campaña</h2>
+            <div class="space-y-2">
+                {% for step in kit.campaign_timeline %}
+                <div class="flex items-start gap-4 p-3 rounded-xl border border-slate-200 bg-slate-50">
+                    <span class="inline-flex items-center px-3 py-1 rounded-lg bg-pink-100 text-pink-700 font-bold text-base flex-shrink-0">{{ step.when }}</span>
+                    <p class="text-slate-700 text-base md:text-lg">{{ step.action }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Follow up + checklist -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {% if kit.follow_up %}
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <h2 class="text-base font-bold text-accent-700 uppercase tracking-wide">Seguimiento post-evento</h2>
+                    <button type="button" class="copy-btn px-3 py-1.5 bg-accent-50 hover:bg-accent-100 text-accent-700 text-base font-semibold rounded-lg" data-copy="follow-up">Copiar</button>
+                </div>
+                <p id="follow-up" class="text-slate-700 text-base md:text-lg leading-relaxed whitespace-pre-line">{{ kit.follow_up }}</p>
+            </div>
+            {% endif %}
+            {% if kit.logistics_checklist %}
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 md:p-7">
+                <h2 class="text-base font-bold text-pink-700 uppercase tracking-wide mb-4">Checklist de logística</h2>
+                <ul class="space-y-3">
+                    {% for item in kit.logistics_checklist %}
+                    <li class="flex items-start gap-3">
+                        <span class="w-5 h-5 rounded border-2 border-slate-300 flex-shrink-0 mt-0.5"></span>
+                        <span class="text-slate-700 text-base md:text-lg">{{ item }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Delete -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
+            <form method="post" action="{% url 'marketing:delete_event' pk=kit.pk %}" onsubmit="return confirm('¿Eliminar este kit de evento? No se puede deshacer.');">
+                {% csrf_token %}
+                <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 text-base font-semibold text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                    Eliminar kit
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    function flash(btn) {
+        var original = btn.innerHTML;
+        btn.innerHTML = 'Copiado';
+        setTimeout(function () { btn.innerHTML = original; }, 1500);
+    }
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var el = document.getElementById(btn.getAttribute('data-copy'));
+            if (!el) return;
+            var text = el.innerText;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () { flash(btn); });
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); flash(btn); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+        });
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Mensaje recibido · Equinox Finance{% endblock %}
+
+{% block content %}
+<section class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white relative overflow-hidden">
+    <div aria-hidden="true" class="absolute top-0 left-0 w-full h-full">
+        <div class="absolute top-10 left-10 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-10 w-64 h-64 bg-accent-500/10 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10 text-center">
+        <div class="icon-glass w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center shadow-xl shadow-green-500/40">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/>
+            </svg>
+        </div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-3">Mensaje recibido</h1>
+        <p class="text-brand-100 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-8">
+            Gracias por escribirnos. Te respondemos a tu correo en menos de 48 horas hábiles. Si es urgente, también puedes escribirnos directo a <a href="mailto:admin@equinoxfinance.mx" class="text-accent-400 underline font-semibold">admin@equinoxfinance.mx</a>.
+        </p>
+        <a href="{% url 'landing:index' %}" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-sm text-white font-bold px-7 py-3 rounded-xl border border-white/20 transition-colors">
+            Volver al inicio
+        </a>
+    </div>
+</section>
+{% endblock %}

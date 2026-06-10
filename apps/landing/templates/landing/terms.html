@@ -1,0 +1,320 @@
+{% extends 'base.html' %}
+
+{% block title %}Términos y Condiciones{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50">
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 pt-6 sm:pt-8 pb-12 sm:pb-16 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-20 right-20 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <a href="{% url 'landing:index' %}" class="group inline-flex items-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-5 py-2.5 rounded-full font-semibold text-base md:text-lg mb-6 transition-all shadow-lg shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-105">
+                <svg class="w-5 h-5 flex-shrink-0 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Volver al inicio
+            </a>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white">Términos y Condiciones</h1>
+            <p class="text-brand-300 font-medium mt-2 text-base md:text-lg">Contrato de uso de la plataforma Equinox Finance</p>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-8 md:p-10">
+
+            <!-- Last Updated -->
+            <div class="mb-8 pb-6 border-b border-slate-200">
+                <p class="text-base text-slate-500">Última actualización: Mayo 2026</p>
+            </div>
+
+            {# v3.60: mobile-friendly service chips. Same pattern as privacy.html so the two legal pages feel consistent on phone. #}
+            <div class="mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-brand-50 border border-brand-100 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-900 text-base leading-tight">Plataforma de curso</p>
+                        <p class="text-base text-slate-600 leading-snug">Secciones 2 a 5</p>
+                    </div>
+                </div>
+                <div class="bg-accent-50 border border-accent-100 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-9 h-9 bg-accent-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-900 text-base leading-tight">Construcción de Prototipo</p>
+                        <p class="text-base text-slate-600 leading-snug">Sección 7</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-900 text-base leading-tight">Programa de Licencia</p>
+                        <p class="text-base text-slate-600 leading-snug">Sección 6</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Notice -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-8">
+                <div class="flex gap-3">
+                    <svg class="w-6 h-6 text-amber-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    <div>
+                        <h3 class="font-semibold text-amber-800 mb-1">Aviso Importante</h3>
+                        <p class="text-amber-700 text-base">Al registrarte y/o realizar una compra en Equinox Finance, aceptas estos Términos y Condiciones. Te recomendamos leerlos detenidamente.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- General Info -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">1. Información General</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p><strong>Equinox Finance</strong> es una marca mexicana que opera tres servicios complementarios:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Plataforma de aprendizaje Equinox Finance</strong>: plataforma educativa en línea que ofrece cursos de automatización con inteligencia artificial para usuarios finales.</li>
+                        <li><strong>Servicio de construcción de Prototipo Equinox Finance</strong>: desarrollo "hecho para ti" de productos web funcionales para founders y emprendedores que necesitan llevar su idea a producción.</li>
+                        <li><strong>Programa de Licencia Equinox Finance</strong>: licenciamiento de la plataforma a empresas, universidades, asociaciones y emprendedores que desean lanzar su propia academia digital con agente IA bajo su marca.</li>
+                    </ul>
+                    <p class="mt-3">Estos Términos aplican a los tres servicios. Las secciones 2 a 5 aplican principalmente a usuarios de la plataforma de aprendizaje; la sección 6 aplica al Programa de Licencia; la sección 7 aplica al Servicio de construcción de Prototipo. Las secciones 8 (Propiedad Intelectual) y siguientes aplican a todos.</p>
+                    <p><strong>Correo de contacto:</strong> <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 hover:underline">admin@equinoxfinance.mx</a></p>
+                </div>
+            </section>
+
+            <!-- Access Duration -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">2. Vigencia del Acceso al Curso</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <div class="bg-brand-50 border border-brand-200 rounded-lg p-5">
+                        <p class="text-brand-900 font-semibold mb-2">Acceso de por vida</p>
+                        <p class="text-brand-800">Al adquirir el curso "Automatiza tu Trabajo con IA", obtendrás acceso permanente e ilimitado a todo el contenido mientras la plataforma esté activa.</p>
+                    </div>
+                    <p class="mt-4">Esto incluye:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Todas las lecciones y materiales actuales</li>
+                        <li>Actualizaciones futuras del contenido del curso</li>
+                        <li>Acceso al asistente de IA integrado</li>
+                        <li>Derecho a obtener tu certificado de finalización</li>
+                        <li>Recursos descargables incluidos en cada lección</li>
+                    </ul>
+                    <p class="mt-4 text-base bg-slate-50 p-4 rounded-lg">En caso de cierre definitivo de la plataforma, se notificará a los usuarios con al menos 60 días de anticipación y se proporcionarán los materiales en formato descargable.</p>
+                </div>
+            </section>
+
+            <!-- Refund Policy -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">3. Política de Reembolso</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-5 mb-4">
+                        <div class="flex gap-3">
+                            <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <div>
+                                <p class="text-green-900 font-semibold mb-1">Garantía de 7 días</p>
+                                <p class="text-green-800 text-base">Tienes 7 días naturales a partir de la fecha de compra para solicitar un reembolso completo, sin preguntas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Condiciones para el reembolso:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>La solicitud debe realizarse dentro de los primeros 7 días naturales después de la compra</li>
+                        <li>El reembolso se procesará en un plazo de 5 a 10 días hábiles</li>
+                        <li>El monto será devuelto al mismo método de pago utilizado en la compra</li>
+                    </ul>
+
+                    <p class="mt-4"><strong>Casos en que NO aplica reembolso:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Solicitudes después de los 7 días de garantía</li>
+                        <li>Cuentas que hayan descargado más del 50% de los recursos</li>
+                        <li>Cuentas que hayan solicitado y obtenido el certificado de finalización</li>
+                        <li>Compras realizadas con códigos de descuento especiales que indicaban "sin reembolso"</li>
+                    </ul>
+
+                    <div class="mt-4 p-4 bg-slate-50 rounded-lg">
+                        <p class="text-base"><strong>Para solicitar un reembolso:</strong> Envía un correo a <a href="mailto:admin@equinoxfinance.mx" class="text-brand-600 hover:underline">admin@equinoxfinance.mx</a> con el asunto "Solicitud de Reembolso" incluyendo tu nombre y correo electrónico registrado.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prohibited Activities -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">4. Uso Permitido y Prohibido</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p><strong>Uso permitido:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Acceder a tu cuenta personal para aprender</li>
+                        <li>Descargar los recursos para uso personal</li>
+                        <li>Aplicar lo aprendido en tu trabajo o proyectos personales</li>
+                    </ul>
+
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-5 mt-4">
+                        <p class="text-red-900 font-semibold mb-2">Actividades estrictamente prohibidas:</p>
+                        <ul class="list-disc pl-5 space-y-2 text-red-800">
+                            <li><strong>Compartir cuenta:</strong> Tu cuenta es personal e intransferible. Está prohibido compartir tus credenciales de acceso con terceros.</li>
+                            <li><strong>Revender contenido:</strong> Queda prohibido copiar, distribuir, vender o revender cualquier material del curso.</li>
+                            <li><strong>Piratería:</strong> Está prohibido grabar, descargar mediante herramientas no autorizadas, o redistribuir los videos y materiales.</li>
+                            <li><strong>Uso comercial:</strong> No puedes usar el contenido para crear cursos, talleres o materiales educativos que compitan con Equinox Finance.</li>
+                        </ul>
+                    </div>
+
+                    <p class="mt-4 text-base"><strong>Consecuencias:</strong> El incumplimiento de estas reglas resultará en la suspensión inmediata de tu cuenta sin derecho a reembolso, y podrá dar lugar a acciones legales conforme a la Ley Federal del Derecho de Autor.</p>
+                </div>
+            </section>
+
+            <!-- Liability -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">5. Límites de Responsabilidad</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Equinox Finance se compromete a:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Proporcionar contenido educativo de calidad</li>
+                        <li>Mantener la plataforma disponible y funcional</li>
+                        <li>Responder a dudas y brindar soporte técnico</li>
+                        <li>Proteger tus datos personales conforme a nuestro Aviso de Privacidad</li>
+                    </ul>
+
+                    <p class="mt-4"><strong>Equinox Finance NO será responsable por:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Resultados específicos en tu carrera o ingresos derivados del curso</li>
+                        <li>Interrupciones temporales del servicio por mantenimiento o causas de fuerza mayor</li>
+                        <li>Problemas de conexión a internet o compatibilidad de dispositivos del usuario</li>
+                        <li>El uso que hagas de las herramientas y técnicas aprendidas</li>
+                        <li>Cambios en las plataformas de terceros (OpenAI, Google, etc.) que afecten el contenido del curso</li>
+                    </ul>
+
+                    <p class="mt-4 text-base bg-slate-50 p-4 rounded-lg">El contenido del curso es educativo e informativo. Los resultados dependen del esfuerzo y aplicación individual de cada estudiante.</p>
+                </div>
+            </section>
+
+            <!-- Franchise Program -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">6. Programa de Licencia Equinox Finance</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>El Programa de Licencia Equinox Finance permite a empresas, universidades, asociaciones, emprendedores y otras organizaciones licenciar la plataforma Equinox Finance para lanzar su propia academia digital con agente IA bajo su marca.</p>
+
+                    <p class="mt-3"><strong>Solicitud y propuesta comercial:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Cualquier interesado puede solicitar una propuesta a través del formulario en <a href="{% url 'landing:franchise_contact' %}" class="text-brand-600 hover:underline">/franquicia/contacto/</a> o escribiendo a admin@equinoxfinance.mx.</li>
+                        <li>Respondemos cada solicitud en menos de 48 horas hábiles con una propuesta comercial personalizada que incluye alcance, cronograma e inversión sugerida.</li>
+                        <li>La propuesta es <strong>indicativa y no vinculante</strong> hasta que ambas partes firmen un contrato formal. Los precios, cronogramas y alcances finales se confirman en la llamada de descubrimiento.</li>
+                        <li>La propuesta inicial puede ser generada con asistencia de modelos de inteligencia artificial; en todos los casos un humano de Equinox Finance la revisa antes de enviarla y antes de firmar contrato.</li>
+                    </ul>
+
+                    <p class="mt-3"><strong>Modelo comercial:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Cada plan incluye un <strong>pago inicial (setup)</strong> y una <strong>mensualidad de operación y soporte</strong>. Los precios se publican en <a href="{% url 'landing:franchise' %}" class="text-brand-600 hover:underline">/franquicia/</a> con carácter indicativo.</li>
+                        <li>El <strong>hosting y dominio</strong> los contrata el cliente directamente con su proveedor (PythonAnywhere, AWS u otro). Equinox Finance no factura ni gestiona estos servicios.</li>
+                        <li>Cada plan incluye un <strong>cupo mensual de consultas al agente IA</strong>. El uso por encima del cupo se cobra en paquetes adicionales o se ajusta en la siguiente facturación.</li>
+                        <li>El cliente puede <strong>cancelar la mensualidad cuando lo desee</strong>; la cancelación toma efecto al final del período facturado.</li>
+                    </ul>
+
+                    <p class="mt-3"><strong>Responsabilidades del cliente franquiciado:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Proveer el contenido y materiales del curso que se cargarán en la plataforma.</li>
+                        <li>Cumplir con la legislación aplicable a su audiencia (LFPDPPP en México, GDPR en Europa, etc.) en relación con los datos de sus propios alumnos.</li>
+                        <li>Mantener al día los pagos de hosting, dominio y mensualidad de operación.</li>
+                        <li>Respetar la marca registrada Equinox Finance y los créditos "Powered by Equinox Finance" cuando apliquen al plan contratado.</li>
+                    </ul>
+
+                    <p class="mt-3 text-base bg-slate-50 p-4 rounded-lg">El detalle completo de cada relación de licencia se establece en el contrato individual firmado entre Equinox Finance y el cliente. Estos Términos son complementarios al contrato y prevalecerán los términos del contrato en caso de contradicción.</p>
+                </div>
+            </section>
+
+            {# v3.60: dedicated MVP-build clause inserted as §7. Subsequent sections renumbered. #}
+            <!-- MVP Service -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">7. Servicio de Construcción de Prototipo Equinox Finance</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>El Servicio de construcción de Prototipo Equinox Finance es un servicio "hecho para ti" en el que nuestro equipo desarrolla un producto web funcional listo para producción a partir de tu idea, etapa y presupuesto. No es un curso ni una licencia: es la entrega del Prototipo terminado.</p>
+
+                    <p class="mt-3"><strong>Solicitud y propuesta:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Cualquier founder o equipo interesado puede solicitar una propuesta a través del formulario en <a href="{% url 'landing:mvp_contact' %}" class="text-brand-600 hover:underline">/mvp/contacto/</a>.</li>
+                        <li>Respondemos cada solicitud en menos de 48 horas hábiles con una propuesta personalizada en PDF que incluye alcance, cronograma e inversión sugerida.</li>
+                        <li>La propuesta puede ser generada con asistencia de modelos de inteligencia artificial; en todos los casos un humano de Equinox Finance la revisa antes de enviarla y antes de firmar contrato.</li>
+                        <li>La propuesta es <strong>indicativa y no vinculante</strong> hasta que ambas partes firmen el contrato de prestación de servicios. Los precios, cronogramas y alcances finales se confirman en la llamada de descubrimiento.</li>
+                    </ul>
+
+                    <p class="mt-3"><strong>Modelo comercial:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Tres planes con inversión clara por proyecto: <strong>Validación</strong> (desde $2,500 USD, 3 a 4 semanas), <strong>Crecimiento</strong> (desde $6,500 USD, 5 a 7 semanas) y <strong>A medida</strong> (desde $15,000 USD, alcance personalizado).</li>
+                        <li>Los pagos se programan en hitos del proyecto (típicamente 40% al firmar, pagos intermedios al cumplir hitos clave y un pago final al entregar). El esquema exacto se establece en tu contrato.</li>
+                        <li>El <strong>hosting y dominio</strong> los contrata el cliente directamente con su proveedor. Equinox Finance no factura ni gestiona estos servicios.</li>
+                        <li>Cada plan incluye un periodo de <strong>soporte y ajustes menores</strong> tras el lanzamiento (30 días en Validación, 60 días en Crecimiento, 90 días en A medida). Pasado ese periodo, el cliente puede contratar mantenimiento mensual o asumir la operación internamente.</li>
+                    </ul>
+
+                    <p class="mt-3"><strong>Propiedad del producto entregado:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Al finalizar el pago de la fase de desarrollo, la <strong>propiedad intelectual del producto entregado (código, diseño visual, copy específicos a tu marca)</strong> pertenece al cliente.</li>
+                        <li>Los componentes de software de terceros y de código abierto utilizados conservan sus licencias originales; te entregamos un inventario claro en el repositorio.</li>
+                        <li>Equinox Finance puede mencionar el proyecto entregado en su portafolio (con captura de pantalla y descripción de alto nivel) salvo que el contrato indique lo contrario.</li>
+                    </ul>
+
+                    <p class="mt-3"><strong>Responsabilidades del cliente:</strong></p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Proveer en tiempo y forma los contenidos, accesos de terceros (Stripe, Google, etc.) y feedback necesarios para avanzar el cronograma.</li>
+                        <li>Cumplir con la legislación aplicable a su producto y sus usuarios finales (LFPDPPP en México, GDPR en Europa, normativa fiscal, etc.).</li>
+                        <li>Realizar los pagos acordados en los hitos definidos.</li>
+                    </ul>
+
+                    <p class="mt-3 text-base bg-slate-50 p-4 rounded-lg">El detalle completo de cada proyecto de Prototipo se establece en el contrato de prestación de servicios firmado entre Equinox Finance y el cliente. Estos Términos son complementarios al contrato y prevalecerán los términos del contrato en caso de contradicción.</p>
+                </div>
+            </section>
+
+            <!-- Intellectual Property -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">8. Propiedad Intelectual</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Todo el contenido de la plataforma Equinox Finance, incluyendo pero no limitado a videos, textos, imágenes, gráficos, logotipos, código fuente y materiales descargables, es propiedad exclusiva de Equinox Finance y está protegido por las leyes de propiedad intelectual de México y tratados internacionales.</p>
+                    <p>Al adquirir el curso, obtienes una licencia personal, no exclusiva e intransferible para acceder y visualizar el contenido con fines de aprendizaje personal.</p>
+                    <p class="mt-3"><strong>Para clientes del Programa de Licencia:</strong> el contrato firmado con Equinox Finance otorga una licencia de uso de la plataforma (software y diseño) bajo los términos negociados. El contenido educativo que tú cargues en tu instancia es y permanece tuyo; el código y la arquitectura de la plataforma son y permanecen de Equinox Finance.</p>
+                </div>
+            </section>
+
+            <!-- Modifications -->
+            <section class="mb-8">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">9. Modificaciones a los Términos</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 space-y-3">
+                    <p>Equinox Finance se reserva el derecho de modificar estos Términos y Condiciones en cualquier momento. Los cambios serán efectivos desde su publicación en esta página.</p>
+                    <p>En caso de cambios sustanciales que afecten tus derechos como usuario, te notificaremos por correo electrónico con al menos 15 días de anticipación.</p>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section class="bg-slate-50 rounded-xl p-5 sm:p-6">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">10. Contacto</h2>
+                <p class="text-slate-600 mb-4">Si tienes preguntas sobre estos Términos y Condiciones, contáctanos:</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="mailto:admin@equinoxfinance.mx" class="inline-flex items-center gap-2 text-brand-600 hover:text-brand-700 font-semibold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        admin@equinoxfinance.mx
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Back to Home (§31.1 standalone variant) -->
+        <div class="mt-8 text-center">
+            <a href="{% url 'landing:index' %}" class="group inline-flex items-center gap-2 bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white px-6 py-3 rounded-full font-semibold text-base md:text-lg transition-all shadow-lg shadow-accent-500/30 hover:shadow-accent-500/40 hover:scale-105">
+                <svg class="w-5 h-5 flex-shrink-0 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Volver al inicio
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
